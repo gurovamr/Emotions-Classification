@@ -1,0 +1,322 @@
+{
+  "split": "validation",
+  "candidate_grid": [
+    {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "C": 0.5,
+      "fit_seconds": 1.2831091999541968,
+      "accuracy": 0.832,
+      "macro_f1": 0.7563176066049642,
+      "weighted_f1": 0.8215902397055115
+    },
+    {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "C": 2.0,
+      "fit_seconds": 1.4482791000045836,
+      "accuracy": 0.8815,
+      "macro_f1": 0.8400687765376947,
+      "weighted_f1": 0.8791825585669664
+    },
+    {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "C": 0.5,
+      "fit_seconds": 4.185420599998906,
+      "accuracy": 0.76,
+      "macro_f1": 0.619977256611032,
+      "weighted_f1": 0.7327138949673964
+    },
+    {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "C": 2.0,
+      "fit_seconds": 5.106447899946943,
+      "accuracy": 0.859,
+      "macro_f1": 0.8111755958581518,
+      "weighted_f1": 0.8546528855694808
+    }
+  ],
+  "models": [
+    {
+      "model": "Majority class",
+      "fit_seconds": 0.031503799953497946,
+      "metrics": {
+        "accuracy": 0.352,
+        "macro_f1": 0.08678500986193294,
+        "weighted_f1": 0.18328994082840236,
+        "per_class": {
+          "sadness": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 550.0
+          },
+          "joy": {
+            "precision": 0.352,
+            "recall": 1.0,
+            "f1-score": 0.5207100591715976,
+            "support": 704.0
+          },
+          "love": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 178.0
+          },
+          "anger": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 275.0
+          },
+          "fear": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 212.0
+          },
+          "surprise": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 81.0
+          }
+        }
+      },
+      "confusion_matrix": [
+        [
+          0,
+          550,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          704,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          178,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          275,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          212,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          81,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "model": "TF-IDF + logistic regression",
+      "fit_seconds": 1.4482791000045836,
+      "metrics": {
+        "accuracy": 0.8815,
+        "macro_f1": 0.8400687765376947,
+        "weighted_f1": 0.8791825585669664,
+        "per_class": {
+          "sadness": {
+            "precision": 0.8796610169491526,
+            "recall": 0.9436363636363636,
+            "f1-score": 0.9105263157894737,
+            "support": 550.0
+          },
+          "joy": {
+            "precision": 0.8823529411764706,
+            "recall": 0.9375,
+            "f1-score": 0.9090909090909091,
+            "support": 704.0
+          },
+          "love": {
+            "precision": 0.8666666666666667,
+            "recall": 0.7303370786516854,
+            "f1-score": 0.7926829268292683,
+            "support": 178.0
+          },
+          "anger": {
+            "precision": 0.9115384615384615,
+            "recall": 0.8618181818181818,
+            "f1-score": 0.8859813084112149,
+            "support": 275.0
+          },
+          "fear": {
+            "precision": 0.8691099476439791,
+            "recall": 0.7830188679245284,
+            "f1-score": 0.8238213399503722,
+            "support": 212.0
+          },
+          "surprise": {
+            "precision": 0.8360655737704918,
+            "recall": 0.6296296296296297,
+            "f1-score": 0.7183098591549296,
+            "support": 81.0
+          }
+        }
+      },
+      "confusion_matrix": [
+        [
+          519,
+          16,
+          3,
+          6,
+          5,
+          1
+        ],
+        [
+          18,
+          660,
+          16,
+          6,
+          2,
+          2
+        ],
+        [
+          4,
+          38,
+          130,
+          5,
+          1,
+          0
+        ],
+        [
+          20,
+          10,
+          1,
+          237,
+          7,
+          0
+        ],
+        [
+          19,
+          15,
+          0,
+          5,
+          166,
+          7
+        ],
+        [
+          10,
+          9,
+          0,
+          1,
+          10,
+          51
+        ]
+      ]
+    }
+  ],
+  "configuration": {
+    "dataset": "dair-ai/emotion",
+    "dataset_config": "split",
+    "dataset_revision": "cab853a1dbdf4c42c2b3ef2173804746df8825fe",
+    "label_order": [
+      "sadness",
+      "joy",
+      "love",
+      "anger",
+      "fear",
+      "surprise"
+    ],
+    "seed": 42,
+    "selection_metric": "macro_f1",
+    "selected_configuration": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "C": 2.0
+    },
+    "tfidf": {
+      "analyzer": "word",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "float64",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 1.0,
+      "max_features": null,
+      "min_df": 2,
+      "ngram_range": [
+        1,
+        1
+      ],
+      "norm": "l2",
+      "preprocessor": null,
+      "smooth_idf": true,
+      "stop_words": null,
+      "strip_accents": null,
+      "sublinear_tf": false,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "tokenizer": null,
+      "use_idf": true,
+      "vocabulary": null
+    },
+    "logistic_regression": {
+      "C": 2.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 1000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "majority_classifier": {
+      "constant": null,
+      "random_state": 42,
+      "strategy": "most_frequent"
+    },
+    "versions": {
+      "python": "3.14.3",
+      "datasets": "5.2.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "matplotlib": "3.11.2",
+      "scikit-learn": "1.9.1"
+    }
+  }
+}

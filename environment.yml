@@ -6,9 +6,10 @@ dependencies:
   - pip
   - ipykernel
   - notebook
+  - nbconvert
   - numpy
   - pandas
-  - matplotlib
+  - matplotlib>=3.10
   - seaborn
   - scikit-learn
   - pip:

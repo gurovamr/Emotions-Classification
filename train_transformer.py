@@ -21,6 +21,15 @@ from src.text_input import MAX_LENGTH, TextEncoder, collate_texts
 from src.training import evaluate, fit, seed_everything
 from train_bigru import save_plots
 
+EXPERIMENTS = Path(__file__).resolve().parent / "configs" / "transformer_experiments.json"
+
+
+def class_weights_from_counts(counts):
+    """Return N / (K * n_c) in the dataset's canonical label order."""
+    if any(count == 0 for count in counts):
+        raise ValueError("Class-weighted training requires every class in the training split")
+    return [sum(counts) / (len(counts) * count) for count in counts]
+
 
 def compare_validation(metrics, labels):
     results = Path(__file__).resolve().parent / "results"
@@ -80,6 +89,23 @@ def run(args):
         "train_examples": len(train), "validation_examples": len(validation),
         "smoke": args.smoke,
     }
+    class_weights = None
+    if args.class_weighted:
+        counts = torch.bincount(torch.tensor(train["label"]), minlength=len(labels)).tolist()
+        weights = class_weights_from_counts(counts)
+        class_weights = torch.tensor(weights, dtype=torch.float32, device=device)
+        config["loss"] = "Class-weighted CrossEntropyLoss"
+        config["class_weighting"] = {
+            "formula": "N / (K * n_c)",
+            "training_counts": dict(zip(labels, counts)),
+            "weights": dict(zip(labels, weights)),
+        }
+    if args.scheduler:
+        config["scheduler"] = {
+            "name": "ReduceLROnPlateau", "monitor": "macro_f1", "mode": "max",
+            "factor": 0.5, "patience": args.scheduler_patience, "threshold": 0.0,
+            "threshold_mode": "abs", "cooldown": 0, "min_lr": 0.0, "eps": 1e-8,
+        }
     train_loader = DataLoader(
         encoder.encode_split(train), batch_size=config["batch_size"],
         collate_fn=collate_texts, shuffle=True, generator=torch.Generator().manual_seed(args.seed),
@@ -98,7 +124,6 @@ def run(args):
         for parameter in model.parameters():
             parameter.register_hook(check_gradient)
     output = args.output_dir
-    output.mkdir(parents=True, exist_ok=False)
     checkpoint_path = output / "best.pt"
     checkpoint_metadata = {
         "architecture": "transformer", "model_parameters": parameters,
@@ -112,7 +137,8 @@ def run(args):
         temporary.replace(checkpoint_path)
 
     history, best_epoch, seconds = fit(
-        model, train_loader, validation_loader, device, labels, config, save_best
+        model, train_loader, validation_loader, device, labels, config, save_best,
+        class_weights=class_weights,
     )
     if args.smoke and not all(math.isfinite(history[0][key]) for key in ("train_loss", "validation_loss")):
         raise RuntimeError("Smoke training produced a nonfinite loss")
@@ -146,15 +172,25 @@ def run(args):
                         ("torch", "datasets", "numpy", "scikit-learn", "matplotlib")}},
         "cpu_inference_verified": True,
     }
+    if args.experiment:
+        report["experiment_id"] = args.experiment
     if not args.smoke:
         report["validation_comparison"] = compare_validation(metrics, labels)
     save_plots(output, history, matrix, labels)
-    (output / "validation.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    temporary_report = output / "validation.tmp"
+    temporary_report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    temporary_report.replace(output / "validation.json")
     print(f"Saved validation report, plots and best checkpoint to {output}")
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def parse_args(argv=None):
+    experiments = json.loads(EXPERIMENTS.read_text(encoding="utf-8"))
+    selector = argparse.ArgumentParser(add_help=False)
+    selector.add_argument(
+        "--experiment", choices=[name for name in experiments if name != "T00"],
+        help="Use a named experiment. T00 reuses the completed reference.",
+    )
+    parser = argparse.ArgumentParser(description=__doc__, parents=[selector])
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--smoke", action="store_true", help="Run one epoch on small CPU subsets")
     parser.add_argument("--output-dir", type=Path, help="New directory for run artifacts")
@@ -171,20 +207,63 @@ def main():
     parser.add_argument("--weight-decay", type=float, default=0.01)
     parser.add_argument("--max-epochs", type=int, default=20)
     parser.add_argument("--patience", type=int, default=4)
-    args = parser.parse_args()
+    parser.add_argument("--class-weighted", action="store_true")
+    parser.add_argument("--scheduler", action="store_true", help="Reduce LR when macro F1 plateaus")
+    parser.add_argument("--scheduler-patience", type=int, default=1)
+    parser.add_argument("--print-config", action="store_true", help="Print resolved arguments without training")
+    selected, _ = selector.parse_known_args(argv)
+    overrides = experiments[selected.experiment]["overrides"] if selected.experiment else {}
+    tuning_arguments = {
+        "seed", "embedding_dim", "num_layers", "num_heads", "feedforward_dim", "max_length",
+        "dropout", "positions", "batch_size", "learning_rate", "weight_decay", "max_epochs",
+        "patience", "class_weighted", "scheduler", "scheduler_patience",
+    }
+    if overrides.keys() - tuning_arguments:
+        parser.error(f"{selected.experiment} contains unknown hyperparameters")
+    parser.set_defaults(**overrides)
+    args = parser.parse_args(argv)
+    if args.experiment and any(
+        getattr(args, name) != parser.get_default(name) for name in tuning_arguments
+    ):
+        parser.error("Named experiment hyperparameters are fixed. Omit --experiment for custom runs.")
     for name in ("embedding_dim", "num_layers", "num_heads", "feedforward_dim", "max_length",
                  "batch_size", "max_epochs", "patience", "learning_rate"):
-        if not getattr(args, name) > 0:
+        if not math.isfinite(getattr(args, name)) or getattr(args, name) <= 0:
             parser.error(f"--{name.replace('_', '-')} must be positive")
+    if not 0 <= args.dropout <= 1 or not math.isfinite(args.weight_decay) or args.weight_decay < 0:
+        parser.error("Use dropout in [0, 1] and a finite nonnegative weight decay")
     if args.embedding_dim % args.num_heads:
         parser.error("--embedding-dim must be divisible by --num-heads")
-    if args.smoke and args.output_dir and args.output_dir.resolve() == Path("results/transformer").resolve():
-        parser.error("--smoke requires an output directory separate from results/transformer")
+    if args.scheduler and not 0 <= args.scheduler_patience < args.patience - 1:
+        parser.error("--scheduler-patience must be nonnegative and at least two below --patience")
     if args.smoke and args.device != "cpu":
         parser.error("--smoke requires CPU")
     if args.output_dir is None:
         args.output_dir = Path("results/transformer_smoke" if args.smoke else "results/transformer")
-    run(args)
+        if args.experiment:
+            if not args.smoke:
+                args.output_dir = Path("results/transformer_optimization")
+            args.output_dir /= args.experiment
+    if args.smoke or args.experiment:
+        reference = Path("results/transformer").resolve()
+        if args.output_dir.resolve().is_relative_to(reference):
+            parser.error("Use an output directory outside results/transformer")
+    return args
+
+
+def main():
+    args = parse_args()
+    if args.print_config:
+        print(json.dumps(vars(args), indent=2, default=str))
+        return
+    args.output_dir.mkdir(parents=True, exist_ok=False)
+    try:
+        run(args)
+    except Exception as error:
+        (args.output_dir / "failure.json").write_text(
+            json.dumps({"error": str(error)}, indent=2) + "\n", encoding="utf-8",
+        )
+        raise
 
 
 if __name__ == "__main__":

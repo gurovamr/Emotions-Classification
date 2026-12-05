@@ -19,7 +19,11 @@ models/
 results/bigru*/
 results/transformer_smoke*/
 results/transformer/*.tmp
+results/transformer_optimization/*/*.tmp
+results/transformer_optimization/*/failure.json
+results/transformer_optimization/*.tmp
 logs/transformer/
+logs/transformer_optimization/
 
 # Local prompts and notes
 /promts/

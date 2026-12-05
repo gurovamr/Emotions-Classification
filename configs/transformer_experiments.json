@@ -1,0 +1,14 @@
+{
+  "T00": {"description": "Original Transformer", "overrides": {}},
+  "T01": {"description": "Learning rate 0.0003", "overrides": {"learning_rate": 0.0003}},
+  "T02": {"description": "Learning rate 0.0005", "overrides": {"learning_rate": 0.0005}},
+  "T03": {"description": "Learning rate 0.002", "overrides": {"learning_rate": 0.002}},
+  "T04": {"description": "Dropout 0.1", "overrides": {"dropout": 0.1}},
+  "T05": {"description": "Dropout 0.2", "overrides": {"dropout": 0.2}},
+  "T06": {"description": "Dropout 0.4", "overrides": {"dropout": 0.4}},
+  "T07": {"description": "Class-weighted cross-entropy", "overrides": {"class_weighted": true}},
+  "T08": {"description": "ReduceLROnPlateau", "overrides": {"scheduler": true}},
+  "T09": {"description": "Wider embeddings and feed-forward layers", "overrides": {"embedding_dim": 256, "feedforward_dim": 512}},
+  "T10": {"description": "Three encoder layers", "overrides": {"num_layers": 3}},
+  "T11": {"description": "No positional embeddings", "overrides": {"positions": false}}
+}

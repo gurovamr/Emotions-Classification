@@ -162,12 +162,36 @@ print(classify("I can't believe how well that went today."))
 
 ## Transformer
 
-The [Transformer notebook](notebooks/04_transformer.ipynb) explains the architecture
-and loads the validation report, plots and CPU checkpoint when available. The
-model trains from scratch on the same official splits as the baseline and BiGRU.
-Its defaults use 128-dimensional token and learned positional embeddings, two
-encoder layers, four attention heads, a 256-dimensional feed-forward network
-and dropout of 0.3. Run `python train_transformer.py --help` for training options.
+The [executed Transformer notebook](notebooks/04_transformer.ipynb) explains the
+architecture and reproduces the aggregate and per-class metrics and confusion
+counts on all 2,000 validation examples. It includes the learning curves, 14
+validation error examples, and CPU inference. To rerun the notebook locally,
+place the checkpoint at `results/transformer/best.pt`. The validation JSON and
+figures are tracked.
+
+| Validation metric | TF-IDF + logistic regression | BiGRU | Transformer |
+| --- | ---: | ---: | ---: |
+| Accuracy | 88.15% | 89.10% | 90.60% |
+| Macro F1 | 84.01% | 87.10% | 87.70% |
+| Weighted F1 | 87.92% | 89.09% | 90.62% |
+
+Validation macro F1 selected epoch 15 and early stopping ended training at
+epoch 19. The Transformer used eight CPU threads and trained for 448.25 seconds.
+Compared with the BiGRU, love F1 improved, fear and surprise F1 declined, and
+overall macro F1 increased by about 0.60 percentage points on this seed.
+
+The training defaults use 128-dimensional token and learned positional
+embeddings, two encoder layers, four attention heads, a 256-dimensional
+feed-forward network and dropout of 0.3. Run `python train_transformer.py --help`
+for training options.
+
+```powershell
+conda activate emotions-dl
+$env:HF_HOME = "$PWD/data/hf-cache"
+$env:HF_HUB_OFFLINE = "1"
+$env:HF_DATASETS_OFFLINE = "1"
+python -m nbconvert --to notebook --execute --inplace notebooks/04_transformer.ipynb
+```
 
 ### Windows CPU smoke test
 
@@ -176,18 +200,37 @@ conda activate emotions-dl
 $env:HF_HOME = "$PWD/data/hf-cache"
 $env:HF_HUB_OFFLINE = "1"
 python train_transformer.py --smoke
+python train_transformer.py --smoke --experiment T07
 ```
 
 Run from the repository root with the pinned revision already cached. The smoke
 run uses one epoch on 128 training and 64 validation examples, checks finite
 loss and gradients, and reloads the checkpoint for CPU inference. It writes to
-`results/transformer_smoke/`. Each run requires a new output directory.
+`results/transformer_smoke/` for a custom run or
+`results/transformer_smoke/T07/` for the named example. Each run requires a new
+output directory. To repeat either smoke test, pass a fresh `--output-dir`.
 
-### Submit full CPU training on ZHAW Earth
+### Transformer optimization on ZHAW Earth
 
-Run on the cluster from the repository root. The job defaults to eight CPU
-cores, 8 GB of RAM and two hours on `earth-3`. Slurm options can be overridden
-on the `sbatch` command line if the allocation needs adjustment.
+The [experiment configuration](configs/transformer_experiments.json) defines
+T01–T11. T00 is the completed reference. Each variant uses seed 42, the original
+20-epoch budget and four-epoch early stopping on validation macro F1. T09
+changes both embedding and feed-forward dimensions as a joint capacity
+experiment. T07 weights training cross-entropy by `N / (K * n_c)` using class
+counts from the training split, with `N` examples, `K` classes and `n_c` examples
+of class `c`. Validation cross-entropy stays unweighted. T08 uses
+`ReduceLROnPlateau` on validation macro F1 in max mode with factor 0.5,
+patience 1, absolute threshold 0, cooldown 0, minimum LR 0, and epsilon
+1e-8. It reduces the learning rate after two consecutive non-improving epochs,
+leaving time for training at the lower rate before early stopping. T08 records
+the learning rate used for each epoch.
+
+The array uses eight CPU cores, 8 GB of RAM and two hours per task on
+`earth-3`, with at most two tasks running concurrently. The task index is the
+numeric part of the experiment ID. [Slurm job array documentation](https://slurm.schedmd.com/job_array.html)
+
+Pull the code, check the CPU environment and offline cache, and validate each
+resolved configuration and the batch script from the cluster checkout.
 
 ```bash
 cd /cfs/earth/scratch/gurovmar/Emotions-Classification
@@ -195,43 +238,87 @@ git switch main
 git pull --ff-only origin main
 source .venv/bin/activate
 python -m pip check
-python train_transformer.py --help
 export HF_HOME="$PWD/data/hf-cache-bigru"
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
+python -c 'import sys, torch; assert sys.version_info[:2] == (3, 12) and torch.__version__ == "2.15.0+cpu" and torch.version.cuda is None; print(sys.executable, torch.__version__)'
 python -c 'from src.emotion_data import load_emotion_splits; d = load_emotion_splits(); assert (len(d["train"]), len(d["validation"])) == (16000, 2000); print(d)'
-mkdir -p logs/transformer
-sbatch --test-only scripts/train_transformer.slurm
-job_id=$(sbatch --parsable scripts/train_transformer.slurm)
+for task in {1..11}; do
+    printf -v experiment 'T%02d' "$task"
+    python train_transformer.py --experiment "$experiment" --print-config || break
+done
+bash -n scripts/train_transformer_experiments.slurm
+mkdir -p logs/transformer_optimization
+sbatch --test-only scripts/train_transformer_experiments.slurm
+```
+
+Submit after the checks pass. Save the job ID for later monitoring sessions.
+
+```bash
+job_id=$(sbatch --parsable scripts/train_transformer_experiments.slurm)
 job_id=${job_id%%;*}
-squeue -j "$job_id"
+printf '%s\n' "$job_id" > logs/transformer_optimization/latest_job_id
+squeue -r -j "$job_id"
 ```
 
-Once the job starts, follow its logs. Press Ctrl+C to exit `tail`.
+To monitor T07, use array index 7 and follow its logs once it starts. Each
+stdout log begins with its experiment ID. Press Ctrl+C to exit `tail`.
 
 ```bash
-tail -F "logs/transformer/$job_id.out" "logs/transformer/$job_id.err"
+job_id=$(cat logs/transformer_optimization/latest_job_id)
+squeue -j "${job_id}_7"
+tail -F "logs/transformer_optimization/${job_id}_7.out" "logs/transformer_optimization/${job_id}_7.err"
 ```
 
-After training, confirm that the job is `COMPLETED` with exit code `0:0`
-and that the four artifacts are present before publishing the metrics and figures.
+Check for eleven `COMPLETED` tasks with exit code `0:0`, then aggregate. The
+summary ranks completed runs and lists missing, incomplete, or failed runs.
+Use the Slurm accounting and logs to diagnose runs interrupted before they
+could write a final report or failure record.
 
 ```bash
-sacct -j "$job_id" --format=JobID,State,ExitCode,Elapsed,AllocCPUS,TotalCPU,MaxRSS
-ls -lh results/transformer/{best.pt,validation.json,learning_curves.png,validation_confusion.png}
-git add results/transformer/{validation.json,learning_curves.png,validation_confusion.png}
+source .venv/bin/activate
+job_id=$(cat logs/transformer_optimization/latest_job_id)
+sacct -X -j "$job_id" --format=JobID,State,ExitCode,Elapsed,AllocCPUS
+python scripts/summarize_transformer_experiments.py
+```
+
+Each task writes `best.pt`, `validation.json`, `learning_curves.png`, and
+`validation_confusion.png` to `results/transformer_optimization/<ID>/`. The
+validation JSON includes the model and training settings, epoch history,
+timing, counts, metrics and confusion matrix. A retry requires a fresh
+directory. After confirming the old task has stopped, archive the failed
+directory and resubmit its index. For example, to retry an incomplete T07
+directory, run these commands from the same checkout.
+
+```bash
+mv results/transformer_optimization/T07 "logs/transformer_optimization/T07-${job_id}"
+sbatch --parsable --array=7 scripts/train_transformer_experiments.slurm
+```
+
+After all runs have completed, publish the validation reports, figures and
+summary files.
+
+```bash
+git add results/transformer_optimization/T{01..11}/{validation.json,learning_curves.png,validation_confusion.png} \
+    results/transformer_optimization/{summary.csv,summary.json}
 git diff --cached --stat
-git commit -m "Add Transformer validation results"
+git commit -m "Add Transformer optimization validation results"
 git push origin main
 ```
 
-From the local Windows checkout, pull the reports and copy the checkpoint using
-the same SSH destination you use to log into Earth.
+From Windows, pull the reports and run the
+[optimization notebook](notebooks/05_transformer_optimization.ipynb). It reads
+the reports directly and also runs when jobs are still pending. Copy each
+selected checkpoint separately using the SSH destination you use for Earth.
 
 ```powershell
 git switch main
 git pull --ff-only origin main
+conda activate emotions-dl
+python -m nbconvert --to notebook --execute --inplace notebooks/05_transformer_optimization.ipynb
 $earthLogin = Read-Host "Earth SSH destination (user@host or SSH alias)"
-scp "${earthLogin}:/cfs/earth/scratch/gurovmar/Emotions-Classification/results/transformer/best.pt" results/transformer/best.pt
+$experimentId = Read-Host "Selected experiment ID (T01–T11)"
+$checkpointDir = "results/transformer_optimization/$experimentId"
+scp "${earthLogin}:/cfs/earth/scratch/gurovmar/Emotions-Classification/$checkpointDir/best.pt" "$checkpointDir/best.pt"
 ```
 
 ## Evaluation protocol and outputs

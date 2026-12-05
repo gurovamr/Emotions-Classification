@@ -2,6 +2,10 @@
 
 ## Unreleased, since `43d7e75`
 
+- Froze the held-out protocol and evaluated the five primary models and three T14 seeds on the official 2,000-example test split.
+- Added the final evaluation notebook, reusable evaluator, machine-readable results, and PNG and vector PDF figures.
+- Finalized the 12-run reproducibility analysis and exported seed comparison figures.
+- Added a local CPU Streamlit app with cached models, T14 seed 42 by default, and four-model comparison.
 - Added a from-scratch Transformer encoder, a configurable trainer with validation macro F1 checkpoint selection, and CPU inference from Transformer checkpoints.
 - Finalized and executed the Transformer notebook using the original CPU checkpoint. Predictions on all 2,000 validation examples reproduced the saved aggregate and per-class metrics and confusion counts. Added 14 validation error examples and a comparison with the BiGRU and TF-IDF baseline.
 - Recorded Transformer validation accuracy of 90.60%, macro F1 of 87.70% and weighted F1 of 90.62%. Epoch 15 supplied the checkpoint. Love F1 rose, while fear and surprise F1 fell relative to the BiGRU.
@@ -18,6 +22,6 @@
 - Added `requirements.txt` and updated the setup instructions for Python 3.12 and the existing cluster virtual environment. PyTorch installation depends on the CPU or CUDA build.
 - Updated Git exclusions for generated BiGRU results, model weights and local working files.
 
-The class labels, official dataset splits, pinned revision, and baseline metrics are unchanged. Five normalized texts overlap between training and validation. The test split remains held back.
+The class labels, official dataset splits, pinned revision, and baseline validation metrics are unchanged. Five normalized texts overlap between training and validation.
 
 The Windows CPU smoke run completed on 128 training and 64 validation examples. Follow the [README](README.md#reproduce-the-bigru-validation-analysis) to reproduce the completed analysis from the full checkpoint.

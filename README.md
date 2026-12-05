@@ -8,6 +8,50 @@ the Hub revision and reads label names from the dataset metadata.
 
 See the [changelog](changelog.md) for changes since the baseline commit.
 
+The project asks how much sequence modeling improves on a lexical baseline,
+which Transformer changes improve validation macro F1 or reduce training time,
+and whether those gains persist across seeds and on held-out text. Macro F1
+gives each emotion equal weight despite uneven class support.
+
+The labels are sadness, joy, love, anger, fear and surprise. TF-IDF uses the
+vectorizer's default lowercasing and token pattern with training-fitted unigram
+weights. The neural models case-fold and split on whitespace, use the first 64
+tokens and map out-of-vocabulary words to an unknown ID. Vocabulary and model
+weights come from the official training split.
+
+## Launch Streamlit locally
+
+Run from the repository root. For an existing `emotions-dl` environment, skip
+the environment creation command. Place the three seed-42 neural checkpoints
+at the paths listed in the frozen protocol. TF-IDF fits the frozen baseline
+once per app process from the pinned training split, which requires a local
+dataset cache or Hugging Face access on first use.
+
+```powershell
+conda env create -f environment.yml
+conda activate emotions-dl
+python -m pip install -r requirements.txt
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+$env:HF_HOME = "$PWD/data/hf-cache"
+python -m streamlit run app.py
+```
+
+The app defaults to T14 seed 42. Predictions run on CPU and the comparison
+option shows the four classifiers on the same input. Confidence scores
+describe model outputs and can be high on ambiguous or unfamiliar text.
+The label set has no neutral or mixed-emotion category, and the models can
+miss negation, sarcasm and cues in languages outside the English dataset.
+
+## Repository map
+
+| Path | Contents |
+| --- | --- |
+| `notebooks/` | Dataset exploration, model experiments, reproducibility and held-out evaluation |
+| `src/` | Dataset access, preprocessing, models, training, metrics and inference |
+| `configs/` and `scripts/` | Experiment configurations, Slurm launchers, evaluation and plotting |
+| `results/` | Validation reports, held-out results and figures |
+| `app.py` | Local Streamlit interface |
+
 ## Run locally
 
 From the repository root, create and activate the environment, then start Jupyter.
@@ -54,7 +98,7 @@ checkpoint and verifies the validation metrics and confusion counts on CPU.
 
 Macro F1 increased by 3.09 percentage points. Surprise F1 rose from 71.83%
 to 86.06% on 81 validation examples. Love F1 fell from 79.27% to 78.43%
-as precision declined despite higher recall. Final test scoring remains pending.
+as precision declined despite higher recall.
 
 ## BiGRU smoke test on Windows
 
@@ -427,6 +471,19 @@ and uses the highest mean validation macro F1. Exact ties favor lower macro
 F1 variability, then lower mean training duration. The notebook discusses
 small gaps alongside matched seed variation and training time.
 
+| Configuration | Validation macro F1, mean ± sample SD |
+| --- | ---: |
+| T14 | 88.42% ± 0.42 pp |
+| T13 | 88.26% ± 0.53 pp |
+| T00 | 88.12% ± 0.45 pp |
+| T05 | 87.89% ± 0.52 pp |
+
+T14 improves mean macro F1 over T00 by 0.30 percentage points and reduces
+mean training duration by about 18%. T05 led seed 42 in the first optimization
+round and fell below T00 on average across the three seeds. These comparisons
+describe the observed runs. Three seeds provide limited evidence about the
+sampling distribution of the performance gaps.
+
 ### Presentation figures
 
 The [presentation figures](results/presentation_figures/) include 300-DPI PNG
@@ -454,9 +511,8 @@ python scripts/generate_presentation_figures.py
 - The official training and validation splits share five distinct texts after
   case-folding and collapsing whitespace. All runs retain the official splits,
   so validation metrics may be optimistic.
-- Test scoring is off by default. After freezing model choices and the comparison
-  protocol, set `RUN_FINAL_TEST = True` in the last baseline cell and run it.
-  Test outputs use separate filenames.
+- The [frozen protocol](FINAL_EVALUATION_PROTOCOL.md) specifies the held-out
+  comparison, checkpoint paths, deployment choice and error sampling rule.
 - `results/baseline_validation.json` contains the grid, selected configuration,
   fit times, metrics and confusion counts. `results/baseline_validation_errors.csv`
   contains the analyzed validation examples. Figures are saved under `results/figures/`.
@@ -464,3 +520,60 @@ python scripts/generate_presentation_figures.py
   `src/evaluation.py` to score predicted integer labels in the same label order.
 
 The baseline approach was inspired by [Emotion-Detection](https://github.com/roshiiiz/Emotion-Detection).
+
+## Reproduce the final evaluation
+
+With the frozen checkpoints in place, run from the repository root. The script
+fits the two classical references on the training split and evaluates the
+pretrained project checkpoints in inference mode on CPU. The notebook reads the
+saved results and displays the metrics, confusion counts and selected errors.
+
+```powershell
+conda activate emotions-dl
+$env:HF_HOME = "$PWD/data/hf-cache"
+python -m scripts.evaluate_final
+python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=emotions-dl notebooks/07_final_evaluation.ipynb
+```
+
+## Held-out results
+
+| Primary model | Validation macro F1 | Test accuracy | Test macro F1 | Test weighted F1 | Test errors |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Majority | 8.68% | 34.75% | 8.60% | 17.92% | 1,305 |
+| TF-IDF + logistic regression | 84.01% | 87.65% | 81.81% | 87.37% | 247 |
+| BiGRU, seed 42 | 87.10% | 89.35% | 85.22% | 89.33% | 213 |
+| Transformer T00, seed 42 | 87.70% | 88.90% | 84.52% | 89.08% | 222 |
+| Transformer T14, seed 42 | 88.91% | 89.65% | 85.49% | 89.80% | 207 |
+
+Across seeds 42–44, T14 averaged 89.80% accuracy (0.15 pp sample SD),
+85.63% macro F1 (1.02 pp) and 89.93% weighted F1 (0.21 pp). Seed 42
+remains the deployment checkpoint under the frozen protocol.
+
+Macro F1 fell from validation to test by 1.88–3.42 percentage points across
+the four trainable primary models. T14's test macro F1 was 0.97 points higher
+than T00's. T14 confused joy with love 39 times and love with joy 26 times.
+It also labeled 22 sadness examples as anger. Surprise accounted for 66 of
+2,000 test examples and had T14's lowest class F1 at 72.11%. Joy accounted
+for 695 examples and reached 91.72% F1. The class imbalance explains why
+weighted F1 can obscure weaker performance on smaller classes.
+
+Short English Twitter-derived texts and a single label per example limit
+what these test scores say about longer documents, other domains and texts
+with several plausible emotions. The five normalized training–validation
+overlaps further limit interpretation of the validation scores.
+
+The [final notebook](notebooks/07_final_evaluation.ipynb) shows per-class
+metrics, raw confusion counts and representative errors. Download the
+[machine-readable metrics](results/final_evaluation/metrics.json) and
+[PNG and vector PDF figures](results/final_evaluation/figures/).
+
+Future work could audit duplicates across splits, evaluate document-level and
+out-of-domain emotion cues, and measure calibration on separate held-out data.
+
+## References
+
+- DAIR.AI Emotion, official dataset card and split metadata. [Dataset card](https://huggingface.co/datasets/dair-ai/emotion)
+- Saravia et al. (2018). *CARER: Contextualized Affect Representations for Emotion Recognition*. EMNLP, 3687–3697. [ACL Anthology](https://aclanthology.org/D18-1404/)
+- Cho et al. (2014). *Learning Phrase Representations using RNN Encoder–Decoder for Statistical Machine Translation*. EMNLP. [ACL Anthology](https://aclanthology.org/D14-1179/)
+- Vaswani et al. (2017). *Attention Is All You Need*. NeurIPS. [arXiv](https://arxiv.org/abs/1706.03762)
+- Loshchilov and Hutter (2019). *Decoupled Weight Decay Regularization*. ICLR. [OpenReview](https://openreview.net/forum?id=Bkg6RiCqY7)

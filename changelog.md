@@ -2,6 +2,8 @@
 
 ## Unreleased, since `43d7e75`
 
+- Added a from-scratch Transformer encoder, a configurable trainer with validation macro F1 checkpoint selection, and CPU inference from Transformer checkpoints.
+- Added a Transformer notebook ready for the cluster artifacts and a CPU Slurm script that reuses the pinned offline dataset cache.
 - Added `train_bigru.py` to train a bidirectional GRU on the official training split and select the checkpoint by validation macro F1. The full run saves a validation report, learning curves, confusion matrix, and best checkpoint in `results/bigru/`.
 - Added reusable modules in `src/` for tokenization and padding, the BiGRU model, training and validation, and CPU inference from the saved checkpoint. The checkpoint contains the vocabulary and label order needed to classify new sentences.
 - Completed the ZHAW CPU training run and finalized `notebooks/03_bigru.ipynb` with learning curves, a baseline comparison, per-class metrics and 12 validation error examples. Validation macro F1 selected epoch 10 and early stopping ended training at epoch 14.

@@ -2,16 +2,18 @@
 
 import torch
 
-from src.models import BiGRUClassifier
+from src.models import BiGRUClassifier, TransformerClassifier
 from src.text_input import TextEncoder
 
 
 def load_classifier(checkpoint_path):
     """Return a callable mapping a sentence to its label and class probabilities."""
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
-    if checkpoint["architecture"] != "bigru":
+    architectures = {"bigru": BiGRUClassifier, "transformer": TransformerClassifier}
+    architecture = architectures.get(checkpoint["architecture"])
+    if architecture is None:
         raise ValueError("Unsupported checkpoint architecture")
-    model = BiGRUClassifier(**checkpoint["model_parameters"])
+    model = architecture(**checkpoint["model_parameters"])
     model.load_state_dict(checkpoint["weights"])
     model.eval()
     encoder = TextEncoder(**checkpoint["text_encoder"])

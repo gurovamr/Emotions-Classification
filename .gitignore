@@ -17,6 +17,9 @@ models/
 *.pt
 *.pth
 results/bigru*/
+results/transformer_smoke*/
+results/transformer/*.tmp
+logs/transformer/
 
 # Local prompts and notes
 /promts/

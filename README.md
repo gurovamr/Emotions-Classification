@@ -1,7 +1,7 @@
 # Emotions-Classification
 
 This Advanced Deep Learning semester project compares a TF-IDF logistic regression
-baseline with a bidirectional GRU on six emotion labels. The notebooks use
+baseline, a bidirectional GRU and a Transformer encoder on six emotion labels. The notebooks use
 the official `split` configuration of [DAIR.AI Emotion](https://huggingface.co/datasets/dair-ai/emotion),
 with 16,000 training, 2,000 validation and 2,000 test examples. The dataset loader pins
 the Hub revision and reads label names from the dataset metadata.
@@ -160,15 +160,89 @@ classify = load_classifier("results/bigru/best.pt")
 print(classify("I can't believe how well that went today."))
 ```
 
+## Transformer
+
+The [Transformer notebook](notebooks/04_transformer.ipynb) explains the architecture
+and loads the validation report, plots and CPU checkpoint when available. The
+model trains from scratch on the same official splits as the baseline and BiGRU.
+Its defaults use 128-dimensional token and learned positional embeddings, two
+encoder layers, four attention heads, a 256-dimensional feed-forward network
+and dropout of 0.3. Run `python train_transformer.py --help` for training options.
+
+### Windows CPU smoke test
+
+```powershell
+conda activate emotions-dl
+$env:HF_HOME = "$PWD/data/hf-cache"
+$env:HF_HUB_OFFLINE = "1"
+python train_transformer.py --smoke
+```
+
+Run from the repository root with the pinned revision already cached. The smoke
+run uses one epoch on 128 training and 64 validation examples, checks finite
+loss and gradients, and reloads the checkpoint for CPU inference. It writes to
+`results/transformer_smoke/`. Each run requires a new output directory.
+
+### Submit full CPU training on ZHAW Earth
+
+Run on the cluster from the repository root. The job defaults to eight CPU
+cores, 8 GB of RAM and two hours on `earth-3`. Slurm options can be overridden
+on the `sbatch` command line if the allocation needs adjustment.
+
+```bash
+cd /cfs/earth/scratch/gurovmar/Emotions-Classification
+git switch main
+git pull --ff-only origin main
+source .venv/bin/activate
+python -m pip check
+python train_transformer.py --help
+export HF_HOME="$PWD/data/hf-cache-bigru"
+export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
+python -c 'from src.emotion_data import load_emotion_splits; d = load_emotion_splits(); assert (len(d["train"]), len(d["validation"])) == (16000, 2000); print(d)'
+mkdir -p logs/transformer
+sbatch --test-only scripts/train_transformer.slurm
+job_id=$(sbatch --parsable scripts/train_transformer.slurm)
+job_id=${job_id%%;*}
+squeue -j "$job_id"
+```
+
+Once the job starts, follow its logs. Press Ctrl+C to exit `tail`.
+
+```bash
+tail -F "logs/transformer/$job_id.out" "logs/transformer/$job_id.err"
+```
+
+After training, confirm that the job is `COMPLETED` with exit code `0:0`
+and that the four artifacts are present before publishing the metrics and figures.
+
+```bash
+sacct -j "$job_id" --format=JobID,State,ExitCode,Elapsed,AllocCPUS,TotalCPU,MaxRSS
+ls -lh results/transformer/{best.pt,validation.json,learning_curves.png,validation_confusion.png}
+git add results/transformer/{validation.json,learning_curves.png,validation_confusion.png}
+git diff --cached --stat
+git commit -m "Add Transformer validation results"
+git push origin main
+```
+
+From the local Windows checkout, pull the reports and copy the checkpoint using
+the same SSH destination you use to log into Earth.
+
+```powershell
+git switch main
+git pull --ff-only origin main
+$earthLogin = Read-Host "Earth SSH destination (user@host or SSH alias)"
+scp "${earthLogin}:/cfs/earth/scratch/gurovmar/Emotions-Classification/results/transformer/best.pt" results/transformer/best.pt
+```
+
 ## Evaluation protocol and outputs
 
 - EDA uses training data for examples, class frequencies and length statistics.
   The integrity audit reports aggregate overlap across the official splits.
-- Both classifiers fit on training data. Validation macro F1 selects the TF-IDF
-  and logistic regression configuration and the best BiGRU epoch. Accuracy, weighted F1 and class-level
+- All classifiers fit on training data. Validation macro F1 selects the TF-IDF
+  and logistic regression configuration and the best BiGRU and Transformer epochs. Accuracy, weighted F1 and class-level
   metrics provide context.
 - The official training and validation splits share five distinct texts after
-  case-folding and collapsing whitespace. Both runs retain the official splits,
+  case-folding and collapsing whitespace. All runs retain the official splits,
   so validation metrics may be optimistic.
 - Test scoring is off by default. After freezing model choices and the comparison
   protocol, set `RUN_FINAL_TEST = True` in the last baseline cell and run it.

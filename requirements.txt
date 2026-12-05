@@ -1,0 +1,11 @@
+# Install PyTorch separately using the CPU or CUDA wheel index (see README).
+datasets
+ipykernel
+ipython
+matplotlib>=3.10
+nbconvert
+notebook
+numpy
+pandas
+scikit-learn
+threadpoolctl

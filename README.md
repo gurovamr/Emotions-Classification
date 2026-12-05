@@ -1,10 +1,12 @@
 # Emotions-Classification
 
 This Advanced Deep Learning semester project compares a TF-IDF logistic regression
-baseline with a future deep learning model on six emotion labels. The notebooks use
+baseline with a bidirectional GRU on six emotion labels. The notebooks use
 the official `split` configuration of [DAIR.AI Emotion](https://huggingface.co/datasets/dair-ai/emotion),
 with 16,000 training, 2,000 validation and 2,000 test examples. The dataset loader pins
 the Hub revision and reads label names from the dataset metadata.
+
+See the [changelog](changelog.md) for changes since the baseline commit.
 
 ## Run locally
 
@@ -13,6 +15,7 @@ From the repository root, create and activate the environment, then start Jupyte
 ```bash
 conda env create -f environment.yml
 conda activate emotions-dl
+python -m pip install -r requirements.txt
 python -m notebook
 ```
 
@@ -21,30 +24,120 @@ Run [data exploration](notebooks/01_data_exploration.ipynb) followed by the
 The first run needs access to Hugging Face. Set `HF_HOME` before starting Jupyter if
 you want to use a particular cache directory.
 
-## Run on the ZHAW cluster
+## BiGRU smoke test on Windows
 
-Use the checkout at `/cfs/earth/scratch/gurovmar/Emotions-Classification`.
-Activate the project environment and run the notebooks on a scheduler-allocated CPU
-compute node using the cluster's Jupyter service or these commands in the job.
+Run from the checkout in the activated local environment.
 
-```bash
-cd /cfs/earth/scratch/gurovmar/Emotions-Classification
-conda activate emotions-dl
-jupyter nbconvert --to notebook --execute --inplace notebooks/01_data_exploration.ipynb
-jupyter nbconvert --to notebook --execute --inplace notebooks/02_baseline.ipynb
+```powershell
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python train_bigru.py --smoke
 ```
 
-A GPU is unnecessary. If compute nodes have restricted internet access, populate
-the Hugging Face cache ahead of time where network access is permitted, point
-`HF_HOME` at the shared cache, and use `HF_HUB_OFFLINE=1` on the compute node.
+The smoke test trains one epoch on 128 training and 64 validation examples. It
+writes to `results/bigru_smoke/` and checks CPU inference from the saved checkpoint.
+If you already have the pinned dataset cached under `data/hf-cache`, set
+`$env:HF_HOME = "$PWD/data/hf-cache"` before running the smoke test.
+
+## Run on the ZHAW cluster
+
+### Prepare the existing environment
+
+Run from the cluster checkout on a host with package and Hugging Face access.
+The project uses the existing Python 3.12 virtual environment.
+
+```bash
+source .venv/bin/activate
+python -c 'import sys; assert sys.version_info[:2] == (3, 12), sys.version; print(sys.executable, sys.version)'
+python -m pip install -r requirements.txt
+```
+
+For a GPU run, get the NVIDIA driver version for the target GPU nodes from the
+cluster documentation or administrators. Compare it with NVIDIA's driver
+requirements, then choose a compatible Linux / Pip / Python / CUDA build in the
+PyTorch selector. Copy the wheel index URL from the selector's command.
+[PyTorch installation selector](https://docs.pytorch.org/get-started/)
+[NVIDIA driver compatibility](https://docs.nvidia.com/datacenter/tesla/drivers/latest/cuda-toolkit-driver-and-architecture-matrix.html)
+
+```bash
+read -r -p "PyTorch CUDA wheel index URL: " PYTORCH_INDEX_URL
+python -m pip install torch --index-url "$PYTORCH_INDEX_URL"
+```
+
+For a CPU-only run, use
+`python -m pip install torch --index-url https://download.pytorch.org/whl/cpu`.
+
+### Verify before requesting GPU resources
+
+Keep this cache dedicated to the pinned dataset revision so offline loading can
+reuse it on compute nodes. Run these checks from the checkout in the activated
+environment.
+
+```bash
+python -m pip check
+python train_bigru.py --help
+python -c 'import torch; assert torch.version.cuda is not None, "Install a CUDA PyTorch build"; print(torch.__version__, torch.version.cuda)'
+export HF_HOME="$PWD/data/hf-cache-bigru"
+python -c 'from src.emotion_data import load_emotion_splits; print(load_emotion_splits())'
+HF_HUB_OFFLINE=1 python -c 'from src.emotion_data import load_emotion_splits; d=load_emotion_splits(); assert (len(d["train"]), len(d["validation"])) == (16000, 2000)'
+```
+
+The CUDA build check is for GPU runs. Device visibility is checked inside the
+allocation.
+
+### Train inside the compute allocation
+
+From the checkout in an allocated GPU session or job, run the following.
+The allocation settings come from the cluster's scheduler configuration.
+
+```bash
+source .venv/bin/activate
+export HF_HOME="$PWD/data/hf-cache-bigru"
+export HF_HUB_OFFLINE=1
+nvidia-smi
+python -c 'import torch; assert torch.cuda.is_available(), "CUDA unavailable in this allocation"; print(torch.cuda.get_device_name(0)); print(torch.ones(1, device="cuda"))' &&
+python -u train_bigru.py --device cuda
+```
+
+For a CPU allocation, use the same activation and cache exports, then run
+`python -u train_bigru.py --device cpu`. For another run, pass a new path such as
+`--output-dir results/bigru_repeat`.
+
+To rerun the EDA and baseline notebooks on an allocated CPU node, use the same
+activation and cache exports.
+
+```bash
+python -m nbconvert --to notebook --execute --inplace notebooks/01_data_exploration.ipynb
+python -m nbconvert --to notebook --execute --inplace notebooks/02_baseline.ipynb
+```
+
+The full run writes `validation.json`, `learning_curves.png`,
+`validation_confusion.png`, and `best.pt` to `results/bigru/`. The JSON includes
+the baseline comparison, per-class metrics, epoch history, configuration,
+hardware, runtime and parameter count. Copy the artifacts to the same relative
+location locally to view them in [the BiGRU notebook](notebooks/03_bigru.ipynb).
+Full BiGRU validation results are pending cluster training.
+
+The checkpoint bundles model weights, architecture parameters, vocabulary,
+tokenizer settings, maximum input length and label order. Load it once to
+classify multiple sentences on CPU.
+
+```python
+from src.inference import load_classifier
+
+classify = load_classifier("results/bigru/best.pt")
+print(classify("I can't believe how well that went today."))
+```
 
 ## Evaluation protocol and outputs
 
 - EDA uses training data for examples, class frequencies and length statistics.
   The integrity audit reports aggregate overlap across the official splits.
 - Both classifiers fit on training data. Validation macro F1 selects the TF-IDF
-  and logistic regression configuration. Accuracy, weighted F1 and class-level
+  and logistic regression configuration and the best BiGRU epoch. Accuracy, weighted F1 and class-level
   metrics provide context.
+- The official training and validation splits share five distinct texts after
+  case-folding and collapsing whitespace. Both runs retain the official splits,
+  so validation metrics may be optimistic.
 - Test scoring is off by default. After freezing model choices and the comparison
   protocol, set `RUN_FINAL_TEST = True` in the last baseline cell and run it.
   Test outputs use separate filenames.

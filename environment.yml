@@ -2,15 +2,5 @@ name: emotions-dl
 channels:
   - conda-forge
 dependencies:
-  - python=3.11
+  - python=3.12
   - pip
-  - ipykernel
-  - notebook
-  - nbconvert
-  - numpy
-  - pandas
-  - matplotlib>=3.10
-  - seaborn
-  - scikit-learn
-  - pip:
-      - datasets

@@ -6,10 +6,16 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from src.final_models import CHECKPOINTS, MODEL_NAMES, ROOT, load_classical_classifier
+from src.final_models import CHECKPOINTS, ROOT, load_classical_classifier
 from src.inference import load_classifier
 
 MODELS = ("t14", "t00", "bigru", "tfidf")
+DISPLAY_NAMES = {
+    "t14": "Optimized Transformer (T14)",
+    "t00": "Original Transformer (T00)",
+    "bigru": "Recurrent model (BiGRU)",
+    "tfidf": "Baseline (TF-IDF + logistic regression)",
+}
 MAX_INPUT = 5000
 ARCHITECTURES = {
     "t14": "Transformer encoder with the validation-selected T14 configuration.",
@@ -35,7 +41,7 @@ def classifier(checkpoint: Path | None):
 
 
 def show_prediction(model_id, sentence, metrics):
-    st.subheader(MODEL_NAMES[model_id])
+    st.subheader(DISPLAY_NAMES[model_id])
     st.caption(ARCHITECTURES[model_id])
     if model_id in metrics:
         test = metrics[model_id]["test"]
@@ -53,36 +59,48 @@ def show_prediction(model_id, sentence, metrics):
     confidence = pd.DataFrame(
         result["probabilities"].items(), columns=["Emotion", "Model confidence"]
     ).sort_values("Model confidence", ascending=False)
-    st.bar_chart(confidence, x="Emotion", y="Model confidence", horizontal=True, sort=True)
-    st.dataframe(
-        confidence, hide_index=True,
-        column_config={"Model confidence": st.column_config.NumberColumn(format="percent")},
-    )
+    st.bar_chart(confidence, x="Emotion", y="Model confidence", horizontal=True, sort=True,
+                 height=240)
+    with st.expander("Exact confidence scores"):
+        st.dataframe(
+            confidence, hide_index=True,
+            column_config={"Model confidence": st.column_config.NumberColumn(format="percent")},
+        )
 
 
 def main():
-    st.set_page_config(page_title="Emotion classification", layout="centered")
+    st.set_page_config(page_title="Emotion classification", layout="wide")
     st.title("Emotion classification")
     st.write("Compare four CPU-based classifiers that assign English text to one of six emotions.")
-    with st.expander("Example sentences"):
-        for emotion, example in EXAMPLES.items():
-            st.markdown(f"**{emotion}** · {example}")
-    model_id = st.selectbox("Model", MODELS, format_func=MODEL_NAMES.__getitem__)
-    compare = st.checkbox("Compare all four models")
-    sentence = st.text_area("English text", max_chars=MAX_INPUT).strip()
-    st.caption("Neural models read up to 64 whitespace-separated tokens and map unfamiliar words "
-               "to an unknown token. TF-IDF ignores terms outside its vocabulary.")
-    if st.button("Classify", type="primary"):
-        if not sentence:
+    controls, results = st.columns([2, 3], gap="large")
+    with controls:
+        with st.expander("Example sentences"):
+            for emotion, example in EXAMPLES.items():
+                st.markdown(f"**{emotion}** · {example}")
+        model_id = st.selectbox("Model", MODELS, format_func=DISPLAY_NAMES.__getitem__)
+        compare = st.checkbox("Compare all four models")
+        sentence = st.text_area("English text", max_chars=MAX_INPUT).strip()
+        submitted = st.button("Classify", type="primary")
+        if submitted and not sentence:
             st.warning("Enter an English sentence to classify.")
-        else:
-            path = ROOT / "results/final_evaluation/metrics.json"
-            metrics = json.loads(path.read_text(encoding="utf-8"))["runs"] if path.is_file() else {}
-            with st.spinner("Classifying on CPU"):
-                for selected in MODELS if compare else (model_id,):
-                    show_prediction(selected, sentence, metrics)
-    st.caption("Confidence scores are model outputs. The six-category classifiers handle neutral text, "
-               "mixed emotions, sarcasm and other languages unreliably.")
+        st.caption("Neural models read up to 64 whitespace-separated tokens and map unfamiliar words "
+                   "to an unknown token. TF-IDF ignores terms outside its vocabulary.")
+    with results:
+        if not submitted or not sentence:
+            st.info("Classification results will appear here.")
+            return
+        path = ROOT / "results/final_evaluation/metrics.json"
+        metrics = json.loads(path.read_text(encoding="utf-8"))["runs"] if path.is_file() else {}
+        with st.spinner("Classifying on CPU"):
+            if compare:
+                tabs = st.tabs([DISPLAY_NAMES[key] for key in MODELS])
+                for tab, key in zip(tabs, MODELS):
+                    with tab:
+                        show_prediction(key, sentence, metrics)
+            else:
+                show_prediction(model_id, sentence, metrics)
+        st.caption("Confidence scores are model outputs. The six-category classifiers handle neutral text, "
+                   "mixed emotions, sarcasm and other languages unreliably.")
 
 
 if __name__ == "__main__":

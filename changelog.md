@@ -4,10 +4,12 @@
 
 - Added `train_bigru.py` to train a bidirectional GRU on the official training split and select the checkpoint by validation macro F1. The full run saves a validation report, learning curves, confusion matrix, and best checkpoint in `results/bigru/`.
 - Added reusable modules in `src/` for tokenization and padding, the BiGRU model, training and validation, and CPU inference from the saved checkpoint. The checkpoint contains the vocabulary and label order needed to classify new sentences.
-- Added `notebooks/03_bigru.ipynb` to explain the model and display the saved results beside the TF-IDF baseline, including precision, recall, and F1 for love and surprise.
+- Completed the ZHAW CPU training run and finalized `notebooks/03_bigru.ipynb` with learning curves, a baseline comparison, per-class metrics and 12 validation error examples. Validation macro F1 selected epoch 10 and early stopping ended training at epoch 14.
+- Executed the BiGRU notebook locally in `emotions-dl`. CPU predictions on all 2,000 validation examples reproduced the saved metrics and confusion counts. Added eight CPU inference examples, including a sentence with mixed emotion cues.
+- Recorded BiGRU validation accuracy of 89.10%, macro F1 of 87.10% and weighted F1 of 89.09%. The macro F1 gain over the TF-IDF baseline was 3.09 percentage points. Surprise F1 improved and love F1 declined.
 - Added `requirements.txt` and updated the setup instructions for Python 3.12 and the existing cluster virtual environment. PyTorch installation depends on the CPU or CUDA build.
 - Updated Git exclusions for generated BiGRU results, model weights and local working files.
 
 The class labels, official dataset splits, pinned revision, and baseline metrics are unchanged. Five normalized texts overlap between training and validation. The test split remains held back.
 
-The Windows CPU smoke run completed on 128 training and 64 validation examples and verified inference from the saved checkpoint. Full validation results are pending the cluster run. Follow the [README](README.md#run-on-the-zhaw-cluster) to prepare the environment and run training.
+The Windows CPU smoke run completed on 128 training and 64 validation examples. Follow the [README](README.md#reproduce-the-bigru-validation-analysis) to reproduce the completed analysis from the full checkpoint.

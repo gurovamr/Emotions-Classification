@@ -24,6 +24,38 @@ Run [data exploration](notebooks/01_data_exploration.ipynb) followed by the
 The first run needs access to Hugging Face. Set `HF_HOME` before starting Jupyter if
 you want to use a particular cache directory.
 
+## Reproduce the BiGRU validation analysis
+
+The full BiGRU training run is complete. The
+[executed notebook](notebooks/03_bigru.ipynb) contains the learning curves,
+validation comparison, per-class results, error examples and CPU inference.
+To rerun it, put the transferred checkpoint at `results/bigru/best.pt`.
+The validation JSON and plots are already in the repository.
+
+From the repository root on Windows, use the existing environment and the pinned
+dataset cache:
+
+```powershell
+conda activate emotions-dl
+$env:HF_HOME = "$PWD/data/hf-cache"
+$env:HF_HUB_OFFLINE = "1"
+python -m nbconvert --to notebook --execute --inplace notebooks/03_bigru.ipynb
+```
+
+Use offline mode when the pinned dataset revision is already cached. For a
+first download, leave `HF_HUB_OFFLINE` unset. The notebook reloads the saved
+checkpoint and verifies the validation metrics and confusion counts on CPU.
+
+| Validation metric | TF-IDF + logistic regression | BiGRU |
+| --- | ---: | ---: |
+| Accuracy | 88.15% | 89.10% |
+| Macro F1 | 84.01% | 87.10% |
+| Weighted F1 | 87.92% | 89.09% |
+
+Macro F1 increased by 3.09 percentage points. Surprise F1 rose from 71.83%
+to 86.06% on 81 validation examples. Love F1 fell from 79.27% to 78.43%
+as precision declined despite higher recall. Final test scoring remains pending.
+
 ## BiGRU smoke test on Windows
 
 Run from the checkout in the activated local environment.
@@ -110,12 +142,12 @@ python -m nbconvert --to notebook --execute --inplace notebooks/01_data_explorat
 python -m nbconvert --to notebook --execute --inplace notebooks/02_baseline.ipynb
 ```
 
-The full run writes `validation.json`, `learning_curves.png`,
-`validation_confusion.png`, and `best.pt` to `results/bigru/`. The JSON includes
-the baseline comparison, per-class metrics, epoch history, configuration,
-hardware, runtime and parameter count. Copy the artifacts to the same relative
-location locally to view them in [the BiGRU notebook](notebooks/03_bigru.ipynb).
-Full BiGRU validation results are pending cluster training.
+The completed ZHAW run used eight CPU threads. It took 411.21 seconds and
+stopped at epoch 14. Validation macro F1 selected epoch 10. The run wrote
+`validation.json`, `learning_curves.png`, `validation_confusion.png`, and
+`best.pt` to `results/bigru/`. The JSON records the baseline comparison,
+per-class metrics, epoch history, configuration, hardware, runtime and
+parameter count.
 
 The checkpoint bundles model weights, architecture parameters, vocabulary,
 tokenizer settings, maximum input length and label order. Load it once to

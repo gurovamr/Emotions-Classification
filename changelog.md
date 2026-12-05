@@ -6,7 +6,9 @@
 - Finalized and executed the Transformer notebook using the original CPU checkpoint. Predictions on all 2,000 validation examples reproduced the saved aggregate and per-class metrics and confusion counts. Added 14 validation error examples and a comparison with the BiGRU and TF-IDF baseline.
 - Recorded Transformer validation accuracy of 90.60%, macro F1 of 87.70% and weighted F1 of 90.62%. Epoch 15 supplied the checkpoint. Love F1 rose, while fear and surprise F1 fell relative to the BiGRU.
 - Added T01–T11 experiment configurations and a CPU Slurm array that reuses the pinned offline dataset cache. The trainer supports inverse-frequency training weights and validation macro F1 scheduling.
-- Added CSV and JSON result summaries and an optimization notebook for comparing completed runs against T00. Full optimization runs are pending.
+- Executed the first-round optimization analysis with all 12 validation reports. T05 led on accuracy (91.35%), macro F1 (88.47%), and weighted F1 (91.34%).
+- Added T12–T17 for combined dropout, learning rate, scheduler, and width experiments. The shared Slurm script and aggregation workflow support both rounds. Full second-round runs are pending.
+- Added 13 presentation figures in PNG and vector PDF and a script that regenerates them from the pinned training split and saved validation reports.
 - Added `train_bigru.py` to train a bidirectional GRU on the official training split and select the checkpoint by validation macro F1. The full run saves a validation report, learning curves, confusion matrix, and best checkpoint in `results/bigru/`.
 - Added reusable modules in `src/` for tokenization and padding, the BiGRU model, training and validation, and CPU inference from the saved checkpoint. The checkpoint contains the vocabulary and label order needed to classify new sentences.
 - Completed the ZHAW CPU training run and finalized `notebooks/03_bigru.ipynb` with learning curves, a baseline comparison, per-class metrics and 12 validation error examples. Validation macro F1 selected epoch 10 and early stopping ended training at epoch 14.

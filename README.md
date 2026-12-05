@@ -213,7 +213,10 @@ output directory. To repeat either smoke test, pass a fresh `--output-dir`.
 ### Transformer optimization on ZHAW Earth
 
 The [experiment configuration](configs/transformer_experiments.json) defines
-T01–T11. T00 is the completed reference. Each variant uses seed 42, the original
+T01–T17. T00 is the completed reference. T01–T11 are the completed first round.
+T05 (dropout 0.2) led that round with 91.35% validation accuracy, 88.47% macro F1,
+and 91.34% weighted F1. T12–T17 combine dropout 0.2 with changes to the initial
+learning rate, scheduler, and encoder width. Each variant uses seed 42, the original
 20-epoch budget and four-epoch early stopping on validation macro F1. T09
 changes both embedding and feed-forward dimensions as a joint capacity
 experiment. T07 weights training cross-entropy by `N / (K * n_c)` using class
@@ -242,43 +245,43 @@ export HF_HOME="$PWD/data/hf-cache-bigru"
 export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
 python -c 'import sys, torch; assert sys.version_info[:2] == (3, 12) and torch.__version__ == "2.15.0+cpu" and torch.version.cuda is None; print(sys.executable, torch.__version__)'
 python -c 'from src.emotion_data import load_emotion_splits; d = load_emotion_splits(); assert (len(d["train"]), len(d["validation"])) == (16000, 2000); print(d)'
-for task in {1..11}; do
+for task in {12..17}; do
     printf -v experiment 'T%02d' "$task"
     python train_transformer.py --experiment "$experiment" --print-config || break
 done
 bash -n scripts/train_transformer_experiments.slurm
 mkdir -p logs/transformer_optimization
-sbatch --test-only scripts/train_transformer_experiments.slurm
+sbatch --test-only --array=12-17%2 scripts/train_transformer_experiments.slurm
 ```
 
 Submit after the checks pass. Save the job ID for later monitoring sessions.
 
 ```bash
-job_id=$(sbatch --parsable scripts/train_transformer_experiments.slurm)
+job_id=$(sbatch --parsable --array=12-17%2 scripts/train_transformer_experiments.slurm)
 job_id=${job_id%%;*}
-printf '%s\n' "$job_id" > logs/transformer_optimization/latest_job_id
+printf '%s\n' "$job_id" > logs/transformer_optimization/round2_job_id
 squeue -r -j "$job_id"
 ```
 
-To monitor T07, use array index 7 and follow its logs once it starts. Each
+To monitor T12, use array index 12 and follow its logs once it starts. Each
 stdout log begins with its experiment ID. Press Ctrl+C to exit `tail`.
 
 ```bash
-job_id=$(cat logs/transformer_optimization/latest_job_id)
-squeue -j "${job_id}_7"
-tail -F "logs/transformer_optimization/${job_id}_7.out" "logs/transformer_optimization/${job_id}_7.err"
+job_id=$(cat logs/transformer_optimization/round2_job_id)
+squeue -j "${job_id}_12"
+tail -F "logs/transformer_optimization/${job_id}_12.out" "logs/transformer_optimization/${job_id}_12.err"
 ```
 
-Check for eleven `COMPLETED` tasks with exit code `0:0`, then aggregate. The
+Check for six `COMPLETED` tasks with exit code `0:0`, then aggregate. The
 summary ranks completed runs and lists missing, incomplete, or failed runs.
 Use the Slurm accounting and logs to diagnose runs interrupted before they
 could write a final report or failure record.
 
 ```bash
 source .venv/bin/activate
-job_id=$(cat logs/transformer_optimization/latest_job_id)
+job_id=$(cat logs/transformer_optimization/round2_job_id)
 sacct -X -j "$job_id" --format=JobID,State,ExitCode,Elapsed,AllocCPUS
-python scripts/summarize_transformer_experiments.py
+python scripts/summarize_transformer_experiments.py --output-dir results/transformer_optimization/combined_summary
 ```
 
 Each task writes `best.pt`, `validation.json`, `learning_curves.png`, and
@@ -286,22 +289,22 @@ Each task writes `best.pt`, `validation.json`, `learning_curves.png`, and
 validation JSON includes the model and training settings, epoch history,
 timing, counts, metrics and confusion matrix. A retry requires a fresh
 directory. After confirming the old task has stopped, archive the failed
-directory and resubmit its index. For example, to retry an incomplete T07
+directory and resubmit its index. For example, to retry an incomplete T12
 directory, run these commands from the same checkout.
 
 ```bash
-mv results/transformer_optimization/T07 "logs/transformer_optimization/T07-${job_id}"
-sbatch --parsable --array=7 scripts/train_transformer_experiments.slurm
+mv results/transformer_optimization/T12 "logs/transformer_optimization/T12-${job_id}"
+sbatch --parsable --array=12 scripts/train_transformer_experiments.slurm
 ```
 
 After all runs have completed, publish the validation reports, figures and
 summary files.
 
 ```bash
-git add results/transformer_optimization/T{01..11}/{validation.json,learning_curves.png,validation_confusion.png} \
-    results/transformer_optimization/{summary.csv,summary.json}
+git add results/transformer_optimization/T{12..17}/{validation.json,learning_curves.png,validation_confusion.png} \
+    results/transformer_optimization/combined_summary/{summary.csv,summary.json}
 git diff --cached --stat
-git commit -m "Add Transformer optimization validation results"
+git commit -m "Add combined Transformer optimization validation results"
 git push origin main
 ```
 
@@ -316,9 +319,26 @@ git pull --ff-only origin main
 conda activate emotions-dl
 python -m nbconvert --to notebook --execute --inplace notebooks/05_transformer_optimization.ipynb
 $earthLogin = Read-Host "Earth SSH destination (user@host or SSH alias)"
-$experimentId = Read-Host "Selected experiment ID (T01–T11)"
+$experimentId = Read-Host "Selected experiment ID (T01–T17)"
 $checkpointDir = "results/transformer_optimization/$experimentId"
 scp "${earthLogin}:/cfs/earth/scratch/gurovmar/Emotions-Classification/$checkpointDir/best.pt" "$checkpointDir/best.pt"
+```
+
+### Presentation figures
+
+The [presentation figures](results/presentation_figures/) include 300-DPI PNG
+and vector PDF versions. Regenerate them from the repository root after pulling
+new reports. The ranking and cost plots include completed runs from both rounds,
+and the model comparison uses the highest validation macro F1 among those runs.
+Learning rate and dropout sensitivity use the isolated first-round changes.
+The class distribution reads the pinned training split.
+
+```powershell
+conda activate emotions-dl
+$env:HF_HOME = "$PWD/data/hf-cache"
+$env:HF_HUB_OFFLINE = "1"
+$env:HF_DATASETS_OFFLINE = "1"
+python scripts/generate_presentation_figures.py
 ```
 
 ## Evaluation protocol and outputs

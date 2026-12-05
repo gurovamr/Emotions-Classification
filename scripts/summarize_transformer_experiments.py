@@ -59,6 +59,7 @@ def summarize(runs_dir=RUNS):
     for experiment_id, experiment in experiments.items():
         overrides = experiment["overrides"]
         row = {"experiment_id": experiment_id, "description": experiment["description"],
+               "round": 0 if experiment_id == "T00" else 1 if int(experiment_id[1:]) <= 11 else 2,
                **reference_settings, **overrides}
         rows.append(row)
         try:
@@ -108,12 +109,14 @@ def summarize(runs_dir=RUNS):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=RUNS)
+    parser.add_argument("--output-dir", type=Path, help="Write summaries separately from the run directory")
     args = parser.parse_args()
     rows = summarize(args.results_dir)
-    args.results_dir.mkdir(parents=True, exist_ok=True)
+    output_dir = args.output_dir or args.results_dir
+    output_dir.mkdir(parents=True, exist_ok=True)
     fields = list(dict.fromkeys(key for row in rows for key in row))
     for extension in ("csv", "json"):
-        output = args.results_dir / f"summary.{extension}"
+        output = output_dir / f"summary.{extension}"
         temporary = output.with_suffix(f".{extension}.tmp")
         with temporary.open("w", encoding="utf-8", newline="") as handle:
             if extension == "json":

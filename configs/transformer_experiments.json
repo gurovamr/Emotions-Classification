@@ -10,5 +10,11 @@
   "T08": {"description": "ReduceLROnPlateau", "overrides": {"scheduler": true}},
   "T09": {"description": "Wider embeddings and feed-forward layers", "overrides": {"embedding_dim": 256, "feedforward_dim": 512}},
   "T10": {"description": "Three encoder layers", "overrides": {"num_layers": 3}},
-  "T11": {"description": "No positional embeddings", "overrides": {"positions": false}}
+  "T11": {"description": "No positional embeddings", "overrides": {"positions": false}},
+  "T12": {"description": "Dropout 0.2 and LR 0.002", "overrides": {"dropout": 0.2, "learning_rate": 0.002}},
+  "T13": {"description": "Dropout 0.2 and scheduler", "overrides": {"dropout": 0.2, "scheduler": true}},
+  "T14": {"description": "Dropout 0.2, LR 0.002 and scheduler", "overrides": {"dropout": 0.2, "learning_rate": 0.002, "scheduler": true}},
+  "T15": {"description": "Dropout 0.2 and wider encoder", "overrides": {"dropout": 0.2, "embedding_dim": 256, "feedforward_dim": 512}},
+  "T16": {"description": "Dropout 0.2, LR 0.002 and wider encoder", "overrides": {"dropout": 0.2, "learning_rate": 0.002, "embedding_dim": 256, "feedforward_dim": 512}},
+  "T17": {"description": "Dropout 0.2, LR 0.002, scheduler and wider encoder", "overrides": {"dropout": 0.2, "learning_rate": 0.002, "scheduler": true, "embedding_dim": 256, "feedforward_dim": 512}}
 }

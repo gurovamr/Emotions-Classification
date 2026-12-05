@@ -13,8 +13,8 @@
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from the repository root}"
 task=${SLURM_ARRAY_TASK_ID:?Submit as a Slurm array}
-if [[ ! "$task" =~ ^([1-9]|10|11)$ ]]; then
-    echo "Expected an array index from 1 to 11." >&2
+if [[ ! "$task" =~ ^([1-9]|1[0-7])$ ]]; then
+    echo "Expected an array index from 1 to 17." >&2
     exit 1
 fi
 printf -v experiment 'T%02d' "$task"

@@ -1,0 +1,274 @@
+{
+  "architecture": "transformer",
+  "split": "validation",
+  "configuration": {
+    "seed": 44,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "max_epochs": 20,
+    "patience": 4,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "loss": "CrossEntropyLoss",
+    "selection_metric": "macro_f1",
+    "dataset": "dair-ai/emotion",
+    "dataset_config": "split",
+    "dataset_revision": "cab853a1dbdf4c42c2b3ef2173804746df8825fe",
+    "train_examples": 16000,
+    "validation_examples": 2000,
+    "smoke": false
+  },
+  "label_order": [
+    "sadness",
+    "joy",
+    "love",
+    "anger",
+    "fear",
+    "surprise"
+  ],
+  "model_parameters": {
+    "vocab_size": 15214,
+    "num_classes": 6,
+    "embedding_dim": 128,
+    "num_layers": 2,
+    "num_heads": 4,
+    "feedforward_dim": 256,
+    "max_length": 64,
+    "dropout": 0.2,
+    "use_positions": true
+  },
+  "tokenizer": {
+    "type": "whitespace",
+    "casefold": true
+  },
+  "max_length": 64,
+  "best_epoch": 11,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.5478609914779664,
+      "validation_loss": 1.413655821800232,
+      "validation_macro_f1": 0.2023500684524715
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.261981057882309,
+      "validation_loss": 0.9200338554382325,
+      "validation_macro_f1": 0.629461105312774
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8613135740756989,
+      "validation_loss": 0.5575560002326966,
+      "validation_macro_f1": 0.7889346156501883
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6086260132789612,
+      "validation_loss": 0.4054774785041809,
+      "validation_macro_f1": 0.8336657494785283
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.4639662182331085,
+      "validation_loss": 0.3377281012535095,
+      "validation_macro_f1": 0.8391616910449063
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.3852198657989502,
+      "validation_loss": 0.3044344115257263,
+      "validation_macro_f1": 0.8573528019947831
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.33921366453170776,
+      "validation_loss": 0.28376648426055906,
+      "validation_macro_f1": 0.8695639455890515
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.2934219097197056,
+      "validation_loss": 0.28331388092041015,
+      "validation_macro_f1": 0.8665707718960113
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.2646870804131031,
+      "validation_loss": 0.28275395250320434,
+      "validation_macro_f1": 0.8654989520996964
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.24576211911439896,
+      "validation_loss": 0.282790292263031,
+      "validation_macro_f1": 0.8630191616446196
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.22813111260533334,
+      "validation_loss": 0.2554553668498993,
+      "validation_macro_f1": 0.874562527249842
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.21139280343055725,
+      "validation_loss": 0.2559672076702118,
+      "validation_macro_f1": 0.8661783004061904
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.19946049363911153,
+      "validation_loss": 0.25619723773002623,
+      "validation_macro_f1": 0.8669431215132642
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.1890382780432701,
+      "validation_loss": 0.2546989459991455,
+      "validation_macro_f1": 0.8702368063930827
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.18165010830760003,
+      "validation_loss": 0.26944097471237183,
+      "validation_macro_f1": 0.863253118619632
+    }
+  ],
+  "metrics": {
+    "accuracy": 0.9005,
+    "macro_f1": 0.874562527249842,
+    "weighted_f1": 0.9018538881277327,
+    "per_class": {
+      "sadness": {
+        "precision": 0.9486692015209125,
+        "recall": 0.9072727272727272,
+        "f1-score": 0.9275092936802974,
+        "support": 550.0
+      },
+      "joy": {
+        "precision": 0.9521674140508222,
+        "recall": 0.9048295454545454,
+        "f1-score": 0.9278951201747997,
+        "support": 704.0
+      },
+      "love": {
+        "precision": 0.7902439024390244,
+        "recall": 0.9101123595505618,
+        "f1-score": 0.8459530026109661,
+        "support": 178.0
+      },
+      "anger": {
+        "precision": 0.8817204301075269,
+        "recall": 0.8945454545454545,
+        "f1-score": 0.8880866425992779,
+        "support": 275.0
+      },
+      "fear": {
+        "precision": 0.8356164383561644,
+        "recall": 0.8632075471698113,
+        "f1-score": 0.8491879350348028,
+        "support": 212.0
+      },
+      "surprise": {
+        "precision": 0.7254901960784313,
+        "recall": 0.9135802469135802,
+        "f1-score": 0.8087431693989071,
+        "support": 81.0
+      }
+    }
+  },
+  "confusion_matrix": [
+    [
+      499,
+      11,
+      6,
+      18,
+      13,
+      3
+    ],
+    [
+      9,
+      637,
+      35,
+      9,
+      7,
+      7
+    ],
+    [
+      2,
+      10,
+      162,
+      2,
+      1,
+      1
+    ],
+    [
+      8,
+      5,
+      2,
+      246,
+      13,
+      1
+    ],
+    [
+      7,
+      2,
+      0,
+      4,
+      183,
+      16
+    ],
+    [
+      1,
+      4,
+      0,
+      0,
+      2,
+      74
+    ]
+  ],
+  "training_seconds": 304.37712941499194,
+  "trainable_parameters": 2221318,
+  "hardware": {
+    "device": "cpu",
+    "platform": "Linux-4.18.0-553.191.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "cpu": "x86_64",
+    "torch_threads": 8,
+    "gpu": null,
+    "cuda_build": null
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "datasets": "5.2.0",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "cpu_inference_verified": true,
+  "experiment_id": "T05",
+  "validation_comparison": {
+    "accuracy": {
+      "baseline": 0.8815,
+      "bigru": 0.891,
+      "transformer": 0.9005,
+      "delta_vs_baseline": 0.019000000000000017,
+      "delta_vs_bigru": 0.009499999999999953
+    },
+    "macro_f1": {
+      "baseline": 0.8400687765376947,
+      "bigru": 0.8710104264015269,
+      "transformer": 0.874562527249842,
+      "delta_vs_baseline": 0.03449375071214722,
+      "delta_vs_bigru": 0.003552100848315032
+    },
+    "weighted_f1": {
+      "baseline": 0.8791825585669664,
+      "bigru": 0.8909417336348903,
+      "transformer": 0.9018538881277327,
+      "delta_vs_baseline": 0.02267132956076634,
+      "delta_vs_bigru": 0.01091215449284244
+    }
+  }
+}

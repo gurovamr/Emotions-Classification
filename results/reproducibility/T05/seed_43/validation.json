@@ -1,0 +1,286 @@
+{
+  "architecture": "transformer",
+  "split": "validation",
+  "configuration": {
+    "seed": 43,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "max_epochs": 20,
+    "patience": 4,
+    "optimizer": "AdamW",
+    "weight_decay": 0.01,
+    "loss": "CrossEntropyLoss",
+    "selection_metric": "macro_f1",
+    "dataset": "dair-ai/emotion",
+    "dataset_config": "split",
+    "dataset_revision": "cab853a1dbdf4c42c2b3ef2173804746df8825fe",
+    "train_examples": 16000,
+    "validation_examples": 2000,
+    "smoke": false
+  },
+  "label_order": [
+    "sadness",
+    "joy",
+    "love",
+    "anger",
+    "fear",
+    "surprise"
+  ],
+  "model_parameters": {
+    "vocab_size": 15214,
+    "num_classes": 6,
+    "embedding_dim": 128,
+    "num_layers": 2,
+    "num_heads": 4,
+    "feedforward_dim": 256,
+    "max_length": 64,
+    "dropout": 0.2,
+    "use_positions": true
+  },
+  "tokenizer": {
+    "type": "whitespace",
+    "casefold": true
+  },
+  "max_length": 64,
+  "best_epoch": 13,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.5410792808532714,
+      "validation_loss": 1.4348735074996948,
+      "validation_macro_f1": 0.26430747170144486
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.2718930180072785,
+      "validation_loss": 0.9105746421813965,
+      "validation_macro_f1": 0.5825958967578408
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8648335775136947,
+      "validation_loss": 0.5104457376003265,
+      "validation_macro_f1": 0.7950844968585532
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6056682969331741,
+      "validation_loss": 0.4274232289791107,
+      "validation_macro_f1": 0.8378590580601893
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.4632923006415367,
+      "validation_loss": 0.35243656039237975,
+      "validation_macro_f1": 0.8519298654274307
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.3834122838973999,
+      "validation_loss": 0.346582284450531,
+      "validation_macro_f1": 0.849381840418188
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.3260045084655285,
+      "validation_loss": 0.31152870345115663,
+      "validation_macro_f1": 0.8563974749591657
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.2870609243810177,
+      "validation_loss": 0.3000305917263031,
+      "validation_macro_f1": 0.8623191668723842
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.27216034281253815,
+      "validation_loss": 0.27539727127552033,
+      "validation_macro_f1": 0.8755192860796424
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.23942390504479408,
+      "validation_loss": 0.28176872587203977,
+      "validation_macro_f1": 0.8663234832577178
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.22128083047270775,
+      "validation_loss": 0.26458264780044555,
+      "validation_macro_f1": 0.8715036351549906
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.20729138946533204,
+      "validation_loss": 0.276135055065155,
+      "validation_macro_f1": 0.8693631285250305
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.18778098714351654,
+      "validation_loss": 0.27191151881217956,
+      "validation_macro_f1": 0.8775367747343794
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.1805945227742195,
+      "validation_loss": 0.28519038939476016,
+      "validation_macro_f1": 0.8680904891336084
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.16836633042991161,
+      "validation_loss": 0.304925048828125,
+      "validation_macro_f1": 0.8713343610364616
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.1570928845256567,
+      "validation_loss": 0.3108317186832428,
+      "validation_macro_f1": 0.8680367061408836
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.1541100992038846,
+      "validation_loss": 0.2877798947095871,
+      "validation_macro_f1": 0.870345011406171
+    }
+  ],
+  "metrics": {
+    "accuracy": 0.905,
+    "macro_f1": 0.8775367747343794,
+    "weighted_f1": 0.9055134393410317,
+    "per_class": {
+      "sadness": {
+        "precision": 0.9185840707964602,
+        "recall": 0.9436363636363636,
+        "f1-score": 0.9309417040358744,
+        "support": 550.0
+      },
+      "joy": {
+        "precision": 0.946824224519941,
+        "recall": 0.9105113636363636,
+        "f1-score": 0.9283128167994207,
+        "support": 704.0
+      },
+      "love": {
+        "precision": 0.7692307692307693,
+        "recall": 0.898876404494382,
+        "f1-score": 0.8290155440414507,
+        "support": 178.0
+      },
+      "anger": {
+        "precision": 0.9377431906614786,
+        "recall": 0.8763636363636363,
+        "f1-score": 0.9060150375939849,
+        "support": 275.0
+      },
+      "fear": {
+        "precision": 0.85,
+        "recall": 0.8820754716981132,
+        "f1-score": 0.8657407407407407,
+        "support": 212.0
+      },
+      "surprise": {
+        "precision": 0.8493150684931506,
+        "recall": 0.7654320987654321,
+        "f1-score": 0.8051948051948052,
+        "support": 81.0
+      }
+    }
+  },
+  "confusion_matrix": [
+    [
+      519,
+      9,
+      4,
+      7,
+      9,
+      2
+    ],
+    [
+      11,
+      641,
+      38,
+      5,
+      4,
+      5
+    ],
+    [
+      2,
+      14,
+      160,
+      1,
+      0,
+      1
+    ],
+    [
+      16,
+      5,
+      4,
+      241,
+      9,
+      0
+    ],
+    [
+      16,
+      2,
+      2,
+      2,
+      187,
+      3
+    ],
+    [
+      1,
+      6,
+      0,
+      1,
+      11,
+      62
+    ]
+  ],
+  "training_seconds": 339.53557845999603,
+  "trainable_parameters": 2221318,
+  "hardware": {
+    "device": "cpu",
+    "platform": "Linux-4.18.0-553.191.1.el8_10.x86_64-x86_64-with-glibc2.28",
+    "cpu": "x86_64",
+    "torch_threads": 8,
+    "gpu": null,
+    "cuda_build": null
+  },
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "datasets": "5.2.0",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "cpu_inference_verified": true,
+  "experiment_id": "T05",
+  "validation_comparison": {
+    "accuracy": {
+      "baseline": 0.8815,
+      "bigru": 0.891,
+      "transformer": 0.905,
+      "delta_vs_baseline": 0.023500000000000076,
+      "delta_vs_bigru": 0.014000000000000012
+    },
+    "macro_f1": {
+      "baseline": 0.8400687765376947,
+      "bigru": 0.8710104264015269,
+      "transformer": 0.8775367747343794,
+      "delta_vs_baseline": 0.03746799819668467,
+      "delta_vs_bigru": 0.006526348332852483
+    },
+    "weighted_f1": {
+      "baseline": 0.8791825585669664,
+      "bigru": 0.8909417336348903,
+      "transformer": 0.9055134393410317,
+      "delta_vs_baseline": 0.026330880774065313,
+      "delta_vs_bigru": 0.014571705706141413
+    }
+  }
+}

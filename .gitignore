@@ -32,3 +32,6 @@ logs/transformer_optimization/
 .vscode/
 .idea/
 .DS_Store
+
+logs/reproducibility/
+results/reproducibility/

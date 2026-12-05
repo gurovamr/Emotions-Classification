@@ -22,6 +22,8 @@ from src.training import evaluate, fit, seed_everything
 from train_bigru import save_plots
 
 EXPERIMENTS = Path(__file__).resolve().parent / "configs" / "transformer_experiments.json"
+REPRODUCIBILITY_EXPERIMENTS = ("T00", "T05", "T13", "T14")
+REPRODUCIBILITY_SEEDS = (43, 44)
 
 
 def class_weights_from_counts(counts):
@@ -187,14 +189,16 @@ def parse_args(argv=None):
     experiments = json.loads(EXPERIMENTS.read_text(encoding="utf-8"))
     selector = argparse.ArgumentParser(add_help=False)
     selector.add_argument(
-        "--experiment", choices=[name for name in experiments if name != "T00"],
-        help="Use a named experiment. T00 reuses the completed reference.",
+        "--experiment", choices=experiments,
+        help="Use a named experiment. T00 is available for reproducibility runs.",
     )
     parser = argparse.ArgumentParser(description=__doc__, parents=[selector])
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--smoke", action="store_true", help="Run one epoch on small CPU subsets")
     parser.add_argument("--output-dir", type=Path, help="New directory for run artifacts")
     parser.add_argument("--seed", type=int, default=SEED)
+    parser.add_argument("--reproducibility", action="store_true",
+                        help="Repeat T00, T05, T13 or T14 with seed 43 or 44")
     parser.add_argument("--embedding-dim", type=int, default=128)
     parser.add_argument("--num-layers", type=int, default=2)
     parser.add_argument("--num-heads", type=int, default=4)
@@ -222,6 +226,14 @@ def parse_args(argv=None):
         parser.error(f"{selected.experiment} contains unknown hyperparameters")
     parser.set_defaults(**overrides)
     args = parser.parse_args(argv)
+    if args.reproducibility:
+        if args.experiment not in REPRODUCIBILITY_EXPERIMENTS or args.seed not in REPRODUCIBILITY_SEEDS:
+            parser.error("--reproducibility requires T00, T05, T13 or T14 and --seed 43 or 44")
+        if args.device != "cpu":
+            parser.error("--reproducibility requires CPU")
+        tuning_arguments.remove("seed")
+    elif args.experiment == "T00":
+        parser.error("T00 reuses the completed reference unless --reproducibility is set")
     if args.experiment and any(
         getattr(args, name) != parser.get_default(name) for name in tuning_arguments
     ):
@@ -238,6 +250,9 @@ def parse_args(argv=None):
         parser.error("--scheduler-patience must be nonnegative and at least two below --patience")
     if args.smoke and args.device != "cpu":
         parser.error("--smoke requires CPU")
+    if args.output_dir is None and args.reproducibility:
+        directory = "transformer_smoke/reproducibility" if args.smoke else "reproducibility"
+        args.output_dir = Path("results") / directory / args.experiment / f"seed_{args.seed}"
     if args.output_dir is None:
         args.output_dir = Path("results/transformer_smoke" if args.smoke else "results/transformer")
         if args.experiment:

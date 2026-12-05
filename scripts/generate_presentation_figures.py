@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import sys
+from argparse import ArgumentParser
 
 import matplotlib
 
@@ -112,6 +113,10 @@ def architecture_diagrams():
 
 
 def main():
+    global OUTPUT
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT)
+    OUTPUT = parser.parse_args().output_dir
     OUTPUT.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({
         "font.family": "DejaVu Sans", "font.size": 11, "axes.titlesize": 15,
@@ -177,8 +182,8 @@ def main():
                 "Learning rate sensitivity", "05_learning_rate", log=True)
     sensitivity(runs, ["T00", "T04", "T05", "T06"], "dropout", "Dropout probability",
                 "Dropout sensitivity", "06_dropout")
-    capacity = {key: row for key, row in runs.items()
-                if key in ("T00", "T09", "T10") or (row["round"] == 2 and row["embedding_dim"] == 256)}
+    capacity = {key: runs[key] for key in ("T00", "T09", "T10", "T05", "T15",
+                                           "T12", "T16", "T14", "T17") if key in runs}
     cost_plot(capacity, "trainable_parameters", 1e6, "Trainable parameters (millions)",
               "Model capacity and validation performance", "07_model_capacity")
     cost_plot(runs, "training_seconds", 1, "Training duration (seconds)",
@@ -219,8 +224,10 @@ def main():
         ablation["No positions (T11)"] = read_json(RUNS / "T11" / "validation.json")
     grouped_metrics(ablation, "Positional embedding ablation", "11_positional_ablation", (BLUE, GREY))
     architecture_diagrams()
-    grouped_metrics({name: report for name, report in models.items() if name.startswith("Transformer")},
-                    "Original and best-ranked Transformer", "13_original_vs_optimized", (BLUE, ORANGE))
+    candidates = {key: original if key == "T00" else read_json(RUNS / key / "validation.json")
+                  for key in ("T00", "T05", "T13", "T14") if key in runs}
+    grouped_metrics(candidates, "Transformer reproducibility candidates at seed 42",
+                    "13_original_vs_optimized", (GREY, BLUE, TEAL, ORANGE))
     print(f"Exported 13 PNG/PDF figure pairs to {OUTPUT}")
 
 

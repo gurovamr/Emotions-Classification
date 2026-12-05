@@ -1,1 +1,2 @@
 scripts/train_transformer_experiments.slurm text eol=lf
+scripts/train_transformer_reproducibility.slurm text eol=lf

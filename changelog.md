@@ -7,7 +7,8 @@
 - Recorded Transformer validation accuracy of 90.60%, macro F1 of 87.70% and weighted F1 of 90.62%. Epoch 15 supplied the checkpoint. Love F1 rose, while fear and surprise F1 fell relative to the BiGRU.
 - Added T01–T11 experiment configurations and a CPU Slurm array that reuses the pinned offline dataset cache. The trainer supports inverse-frequency training weights and validation macro F1 scheduling.
 - Executed the first-round optimization analysis with all 12 validation reports. T05 led on accuracy (91.35%), macro F1 (88.47%), and weighted F1 (91.34%).
-- Added T12–T17 for combined dropout, learning rate, scheduler, and width experiments. The shared Slurm script and aggregation workflow support both rounds. Full second-round runs are pending.
+- Completed the 18-configuration seed-42 optimization analysis and regenerated the presentation figures. T14 led validation macro F1 at 88.91% and T05 led accuracy at 91.35%.
+- Added the eight-run CPU Slurm array for T00, T05, T13 and T14 with seeds 43 and 44. Added a reproducibility notebook and aggregation script that reuse seed 42 and select by mean validation macro F1 once all reports arrive.
 - Added 13 presentation figures in PNG and vector PDF and a script that regenerates them from the pinned training split and saved validation reports.
 - Added `train_bigru.py` to train a bidirectional GRU on the official training split and select the checkpoint by validation macro F1. The full run saves a validation report, learning curves, confusion matrix, and best checkpoint in `results/bigru/`.
 - Added reusable modules in `src/` for tokenization and padding, the BiGRU model, training and validation, and CPU inference from the saved checkpoint. The checkpoint contains the vocabulary and label order needed to classify new sentences.

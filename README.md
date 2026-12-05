@@ -324,6 +324,109 @@ $checkpointDir = "results/transformer_optimization/$experimentId"
 scp "${earthLogin}:/cfs/earth/scratch/gurovmar/Emotions-Classification/$checkpointDir/best.pt" "$checkpointDir/best.pt"
 ```
 
+### Transformer reproducibility
+
+Across all 18 optimization runs, T14 led seed 42 with 88.91% validation macro
+F1, followed by T13 at 88.88%. T05 led accuracy at 91.35%, compared with
+91.05% for T13 and T14. Both scheduled runs improved fear and surprise F1
+over T05. Each matched width increase lowered macro F1 and took longer.
+See the [optimization analysis](notebooks/05_transformer_optimization.ipynb)
+for the matched comparisons and training costs.
+
+The reproducibility array runs T00, T05, T13 and T14 with seeds 43 and 44.
+Tasks 0–7 correspond to those four configurations in order, with seed 43
+followed by seed 44 for each one. The array permits two concurrent CPU
+tasks on the same Earth configuration used for optimization. Each task
+creates `results/reproducibility/<ID>/seed_<seed>/` with its checkpoint,
+validation report and plots. Existing run directories are protected against
+reuse. Seed 42 comes from the completed optimization reports.
+
+On Earth, validate the offline environment, batch script and resolved runs
+from the repository root.
+
+```bash
+cd /cfs/earth/scratch/gurovmar/Emotions-Classification
+git switch main
+git pull --ff-only origin main
+source .venv/bin/activate
+python -m pip check
+export HF_HOME="$PWD/data/hf-cache-bigru"
+export HF_HUB_OFFLINE=1 HF_DATASETS_OFFLINE=1
+python -c 'import sys, torch; assert sys.version_info[:2] == (3, 12) and torch.__version__ == "2.15.0+cpu" and torch.version.cuda is None; print(sys.executable, torch.__version__)'
+python -c 'from src.emotion_data import load_emotion_splits; d = load_emotion_splits(); assert (len(d["train"]), len(d["validation"])) == (16000, 2000)'
+bash -n scripts/train_transformer_reproducibility.slurm
+mkdir -p logs/reproducibility
+(
+    set -e
+    for id in T00 T05 T13 T14; do
+        for seed in 43 44; do
+            test ! -e "results/reproducibility/$id/seed_$seed"
+            python train_transformer.py --device cpu --experiment "$id" --reproducibility --seed "$seed" --print-config
+        done
+    done
+    sbatch --test-only scripts/train_transformer_reproducibility.slurm
+)
+```
+
+After the checks pass, submit and record the job ID.
+
+```bash
+(
+    set -e
+    job_id=$(sbatch --parsable scripts/train_transformer_reproducibility.slurm)
+    job_id=${job_id%%;*}
+    printf '%s\n' "$job_id" > logs/reproducibility/job_id
+    squeue -r -j "$job_id"
+)
+```
+
+Monitor the job and inspect task 0's logs after it starts. Press Ctrl+C to
+exit `tail`. After eight tasks complete with exit code `0:0`, aggregate
+the validation reports.
+
+```bash
+job_id=$(cat logs/reproducibility/job_id)
+squeue -r -j "$job_id"
+tail -F "logs/reproducibility/${job_id}_0.out" "logs/reproducibility/${job_id}_0.err"
+sacct -X -j "$job_id" --format=JobID,State,ExitCode,Elapsed,AllocCPUS
+.venv/bin/python scripts/summarize_transformer_reproducibility.py --output results/reproducibility/summary.json
+```
+
+From the Windows checkout, copy completed runs to fresh local directories.
+The transfer includes their checkpoints. Recompute the summary and execute
+the [reproducibility notebook](notebooks/06_reproducibility.ipynb) to export
+PNG and PDF figures under `results/reproducibility/figures/`.
+
+```powershell
+git switch main
+git pull --ff-only origin main
+conda activate emotions-dl
+$earthLogin = Read-Host "Earth SSH destination (user@host or SSH alias)"
+$remote = "${earthLogin}:/cfs/earth/scratch/gurovmar/Emotions-Classification/results/reproducibility"
+foreach ($id in 'T00', 'T05', 'T13', 'T14') {
+    $local = "results/reproducibility/$id"
+    New-Item -ItemType Directory -Force $local | Out-Null
+    foreach ($seed in 43, 44) {
+        $name = "seed_$seed"
+        if (Test-Path "$local/$name/validation.json") { continue }
+        if (Test-Path "$local/$name") { throw "Local directory already exists: $local/$name" }
+        $staging = "$local/.transfer-$name-$([guid]::NewGuid().ToString('N'))"
+        scp -r "$remote/$id/$name" $staging
+        if ($LASTEXITCODE -ne 0) { throw "Transfer failed for $id $name" }
+        if (!(Test-Path "$staging/validation.json")) { throw "Missing validation report for $id $name" }
+        Move-Item -LiteralPath $staging -Destination "$local/$name"
+    }
+}
+python scripts/summarize_transformer_reproducibility.py --output results/reproducibility/summary.json
+python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=emotions-dl notebooks/06_reproducibility.ipynb
+```
+
+The summary reports individual validation scores, means, sample standard
+deviations and training durations. Final selection requires all 12 reports
+and uses the highest mean validation macro F1. Exact ties favor lower macro
+F1 variability, then lower mean training duration. The notebook discusses
+small gaps alongside matched seed variation and training time.
+
 ### Presentation figures
 
 The [presentation figures](results/presentation_figures/) include 300-DPI PNG

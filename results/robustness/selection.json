@@ -1,0 +1,30 @@
+{
+  "selected": "T18B",
+  "validation_floor": 0.8790579744112211,
+  "eligible_ranked": [
+    "T18B",
+    "T18D",
+    "T18C",
+    "T18A"
+  ],
+  "reason": "Improved development macro F1 within validation tolerance",
+  "source_sha256": "722d8d8473e04222616067bba133854cdaa2308ed2ac16776972c4e32e1e5d7c",
+  "dataset_hashes": {
+    "augmentation.csv": "09aea258502937de47738f8a0a81750d2946e00b0d38854056e097e0baf4a410",
+    "challenge.csv": "7d1e721ae23c418f639f1106abf037b3f4e9d5aadbd222b1e4e2636a4aa5658c",
+    "augmentation_frames.txt": "937e927673c4539b12f736c522dffcb2c3ca11be75c508ea9eb56c4e371bcf3f",
+    "challenge_sources.txt": "1cfb19daf1e5046335c229f9a3ab294332358d59afc077362eb8c2c9b3f36556",
+    "official_train": "2fc6aa124a7a30c16c7e5774955f18a78a8ae89b62af9f34122faa36847e231e",
+    "official_validation": "ebd5b3ca00a96bb5be97b817a9cf957cc6a7673f60b20e6f44dc6e403f39ae64"
+  },
+  "report_hashes": {
+    "T18A": "9941abd18f9513335ebb2af767406465d367e5291183c3cee3195c1a06c344b4",
+    "T18B": "feba2b7c717743fe15df95d214197eda8c7ba0fc92a758c5ccda76a85d93841b",
+    "T18C": "166b30e8d84c057d7a511cfad589f32b5b58aac955f50b766ade323a48bb2cc4",
+    "T18D": "b400a13dc70e9f28b55d55db4279471c4f91677247ae356c7d1103fec043b83b"
+  },
+  "original_temperature": 1.6436445097736831,
+  "temperature": 1.4515624939967366,
+  "checkpoint": "T18B/best.pt",
+  "checkpoint_sha256": "ff412a2fd13b581980a40e13bc4b46316a6de14bf6360c6d24431b3e0c095a0e"
+}

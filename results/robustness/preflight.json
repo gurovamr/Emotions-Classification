@@ -1,0 +1,451 @@
+{
+  "audit": {
+    "overlap": {
+      "exact": {
+        "within_augmentation": 0,
+        "augmentation_vs_train": 0,
+        "augmentation_vs_validation": 0,
+        "augmentation_vs_development": 0,
+        "augmentation_vs_evaluation": 0,
+        "development_vs_evaluation": 0,
+        "validation_vs_evaluation": 0,
+        "train_vs_evaluation": 0
+      },
+      "normalized": {
+        "within_augmentation": 0,
+        "augmentation_vs_train": 0,
+        "augmentation_vs_validation": 0,
+        "augmentation_vs_development": 0,
+        "augmentation_vs_evaluation": 0,
+        "development_vs_evaluation": 0,
+        "validation_vs_evaluation": 0,
+        "train_vs_evaluation": 0
+      }
+    },
+    "coverage": {
+      "augmentation": {
+        "tokens": 8972,
+        "unknown": 1570,
+        "unknown_rate": 0.17498885421310745
+      },
+      "development": {
+        "tokens": 549,
+        "unknown": 52,
+        "unknown_rate": 0.0947176684881603
+      },
+      "evaluation": {
+        "tokens": 1367,
+        "unknown": 136,
+        "unknown_rate": 0.09948792977322604
+      }
+    },
+    "train_classes": {
+      "sadness": 4666,
+      "anger": 2159,
+      "love": 1304,
+      "surprise": 572,
+      "fear": 1937,
+      "joy": 5362
+    },
+    "augmentation_classes": {
+      "surprise": 96,
+      "sadness": 96,
+      "joy": 96,
+      "anger": 96,
+      "love": 96,
+      "fear": 96
+    },
+    "augmentation_categories": {
+      "negation": 96,
+      "contrast": 144,
+      "context": 96,
+      "transition": 96,
+      "activity": 144
+    },
+    "challenge": {
+      "development": {
+        "rows": 53,
+        "groups": 17,
+        "categories": {
+          "negation": 8,
+          "surface_variant": 24,
+          "activity": 4,
+          "contrast": 8,
+          "transition": 4,
+          "ambiguous": 2,
+          "mixed": 2,
+          "neutral": 1
+        },
+        "targets": {
+          "joy": 12,
+          "sadness": 8,
+          "fear": 6,
+          "love": 8,
+          "anger": 8,
+          "surprise": 6,
+          "unscored": 5
+        },
+        "normalized_surface_duplicates": 24
+      },
+      "evaluation": {
+        "rows": 106,
+        "groups": 34,
+        "categories": {
+          "negation": 12,
+          "surface_variant": 48,
+          "contrast": 12,
+          "activity": 12,
+          "transition": 12,
+          "mixed": 4,
+          "neutral": 3,
+          "ambiguous": 3
+        },
+        "targets": {
+          "joy": 18,
+          "sadness": 16,
+          "anger": 18,
+          "fear": 14,
+          "surprise": 16,
+          "love": 14,
+          "unscored": 10
+        },
+        "normalized_surface_duplicates": 48
+      }
+    }
+  },
+  "diagnostics": {
+    "words": {
+      "dont": {
+        "id": 3901,
+        "in_vocabulary": true,
+        "training_document_counts": {
+          "sadness": 141,
+          "joy": 137,
+          "love": 30,
+          "anger": 66,
+          "fear": 65,
+          "surprise": 12
+        },
+        "training_examples": [
+          {
+            "label": "anger",
+            "text": "i already feel like i fucked up though because i dont usually eat at all in the morning"
+          },
+          {
+            "label": "joy",
+            "text": "ive worn it once on its own with a little concealer and for the days im feeling brave but dont want to be pale then its perfect"
+          },
+          {
+            "label": "anger",
+            "text": "i feel like i need to make a list leanne would be appalled at the thought so that i dont miss anything"
+          }
+        ]
+      },
+      "don't": {
+        "id": 1,
+        "in_vocabulary": false,
+        "training_document_counts": {
+          "sadness": 0,
+          "joy": 0,
+          "love": 0,
+          "anger": 0,
+          "fear": 0,
+          "surprise": 0
+        },
+        "training_examples": []
+      },
+      "not": {
+        "id": 9065,
+        "in_vocabulary": true,
+        "training_document_counts": {
+          "sadness": 479,
+          "joy": 564,
+          "love": 135,
+          "anger": 237,
+          "fear": 193,
+          "surprise": 62
+        },
+        "training_examples": [
+          {
+            "label": "joy",
+            "text": "i do not feel reassured anxiety is on each side"
+          },
+          {
+            "label": "sadness",
+            "text": "i still love my so and wish the best for him i can no longer tolerate the effect that bm has on our lives and the fact that is has turned my so into a bitter angry person who is not always particularly kind to the people around him when he is feeling stressed"
+          },
+          {
+            "label": "joy",
+            "text": "i am not sure what would make me feel content if anything"
+          }
+        ]
+      },
+      "hate": {
+        "id": 6043,
+        "in_vocabulary": true,
+        "training_document_counts": {
+          "sadness": 52,
+          "joy": 25,
+          "love": 7,
+          "anger": 27,
+          "fear": 18,
+          "surprise": 1
+        },
+        "training_examples": [
+          {
+            "label": "sadness",
+            "text": "i hate living under my dads roof because it gives him an excuse to be an asshole to me because hes providing for me to live here i think he feels that he needs to make me feel as unwelcome as possible so ill leave"
+          },
+          {
+            "label": "anger",
+            "text": "im sure its because when i am lost i feel like everyone is being hostile toward me and i hate that feeling"
+          },
+          {
+            "label": "sadness",
+            "text": "i hate chemo and the thought of having toxins washing through every single cell and making me feel horrible makes me cringe"
+          }
+        ]
+      },
+      "like": {
+        "id": 7738,
+        "in_vocabulary": true,
+        "training_document_counts": {
+          "sadness": 795,
+          "joy": 927,
+          "love": 277,
+          "anger": 360,
+          "fear": 232,
+          "surprise": 78
+        },
+        "training_examples": [
+          {
+            "label": "surprise",
+            "text": "ive been taking or milligrams or times recommended amount and ive fallen asleep a lot faster but i also feel like so funny"
+          },
+          {
+            "label": "sadness",
+            "text": "i feel like i have to make the suffering i m seeing mean something"
+          },
+          {
+            "label": "anger",
+            "text": "i already feel like i fucked up though because i dont usually eat at all in the morning"
+          }
+        ]
+      },
+      "jogging": {
+        "id": 1,
+        "in_vocabulary": false,
+        "training_document_counts": {
+          "sadness": 0,
+          "joy": 0,
+          "love": 0,
+          "anger": 0,
+          "fear": 0,
+          "surprise": 0
+        },
+        "training_examples": []
+      },
+      "critic": {
+        "id": 1,
+        "in_vocabulary": false,
+        "training_document_counts": {
+          "sadness": 0,
+          "joy": 0,
+          "love": 0,
+          "anger": 0,
+          "fear": 0,
+          "surprise": 0
+        },
+        "training_examples": []
+      },
+      "criticism": {
+        "id": 3052,
+        "in_vocabulary": true,
+        "training_document_counts": {
+          "sadness": 0,
+          "joy": 0,
+          "love": 0,
+          "anger": 0,
+          "fear": 1,
+          "surprise": 0
+        },
+        "training_examples": [
+          {
+            "label": "fear",
+            "text": "i feel so vulnerable to criticism like if my lunch stinks or if somebody comments on what i eat i have this embarrassed feeling"
+          }
+        ]
+      },
+      "relieved": {
+        "id": 10977,
+        "in_vocabulary": true,
+        "training_document_counts": {
+          "sadness": 1,
+          "joy": 44,
+          "love": 0,
+          "anger": 0,
+          "fear": 3,
+          "surprise": 0
+        },
+        "training_examples": [
+          {
+            "label": "joy",
+            "text": "i said in the words of a devotee that i feel relieved when i hear the your title as deen bandhu as i am the most fallen person but i become afraid at your title of uplifter of devotees as i don t consider myself to be a true devotee and hence unworthy to benefit from the aspect of your personality"
+          },
+          {
+            "label": "fear",
+            "text": "im feeling a combination of terrified and relieved"
+          },
+          {
+            "label": "joy",
+            "text": "i am so relieved and excited and i feel confident again"
+          }
+        ]
+      },
+      "supports": {
+        "id": 13061,
+        "in_vocabulary": true,
+        "training_document_counts": {
+          "sadness": 0,
+          "joy": 0,
+          "love": 0,
+          "anger": 1,
+          "fear": 0,
+          "surprise": 0
+        },
+        "training_examples": [
+          {
+            "label": "anger",
+            "text": "i feel angry or resentful all i need do is remind myself that each day sober has been made possible by a fellowship which supports me all the way"
+          }
+        ]
+      },
+      "anyway": {
+        "id": 594,
+        "in_vocabulary": true,
+        "training_document_counts": {
+          "sadness": 7,
+          "joy": 11,
+          "love": 1,
+          "anger": 4,
+          "fear": 7,
+          "surprise": 1
+        },
+        "training_examples": [
+          {
+            "label": "sadness",
+            "text": "i didnt feel like anyone really hated me or noone new anyway and i managed to just not think about those who do"
+          },
+          {
+            "label": "surprise",
+            "text": "i feel funny telling you about my name change anyway gracias por todo"
+          },
+          {
+            "label": "anger",
+            "text": "im sorry this apparently offends a lot of other women because its only women who feel the need to say something rude but im going to do it anyway"
+          }
+        ]
+      }
+    },
+    "observed": [
+      {
+        "text": "i dont like jogging",
+        "tokens": [
+          "i",
+          "dont",
+          "like",
+          "jogging"
+        ],
+        "ids": [
+          6496,
+          3901,
+          7738,
+          1
+        ],
+        "unknown_count": 1,
+        "truncated": 0,
+        "emotion": "joy",
+        "probabilities": {
+          "sadness": 0.13127833604812622,
+          "joy": 0.7067484259605408,
+          "love": 0.07122454792261124,
+          "anger": 0.09067282825708389,
+          "fear": 2.323861735931132e-05,
+          "surprise": 5.253895869827829e-05
+        }
+      },
+      {
+        "text": "After the critic of my mother i was relieved to hear that she supports me anyway",
+        "tokens": [
+          "after",
+          "the",
+          "critic",
+          "of",
+          "my",
+          "mother",
+          "i",
+          "was",
+          "relieved",
+          "to",
+          "hear",
+          "that",
+          "she",
+          "supports",
+          "me",
+          "anyway"
+        ],
+        "ids": [
+          281,
+          13447,
+          1,
+          9206,
+          8778,
+          8639,
+          6496,
+          14660,
+          10977,
+          13644,
+          6098,
+          13440,
+          11897,
+          13061,
+          8242,
+          594
+        ],
+        "unknown_count": 1,
+        "truncated": 0,
+        "emotion": "joy",
+        "probabilities": {
+          "sadness": 2.2156837076181546e-05,
+          "joy": 0.9997929930686951,
+          "love": 4.9941634642891586e-05,
+          "anger": 7.442009064106969e-06,
+          "fear": 0.00010600539826555178,
+          "surprise": 2.162401688110549e-05
+        }
+      }
+    ]
+  },
+  "source_sha256": "722d8d8473e04222616067bba133854cdaa2308ed2ac16776972c4e32e1e5d7c",
+  "dataset_hashes": {
+    "augmentation.csv": "09aea258502937de47738f8a0a81750d2946e00b0d38854056e097e0baf4a410",
+    "challenge.csv": "7d1e721ae23c418f639f1106abf037b3f4e9d5aadbd222b1e4e2636a4aa5658c",
+    "augmentation_frames.txt": "937e927673c4539b12f736c522dffcb2c3ca11be75c508ea9eb56c4e371bcf3f",
+    "challenge_sources.txt": "1cfb19daf1e5046335c229f9a3ab294332358d59afc077362eb8c2c9b3f36556",
+    "official_train": "2fc6aa124a7a30c16c7e5774955f18a78a8ae89b62af9f34122faa36847e231e",
+    "official_validation": "ebd5b3ca00a96bb5be97b817a9cf957cc6a7673f60b20e6f44dc6e403f39ae64"
+  },
+  "architecture": {
+    "vocab_size": 15214,
+    "num_classes": 6,
+    "embedding_dim": 128,
+    "num_layers": 2,
+    "num_heads": 4,
+    "feedforward_dim": 256,
+    "max_length": 64,
+    "dropout": 0.2,
+    "use_positions": true
+  },
+  "torch_version": "2.15.0+cpu",
+  "trainable_parameters": 2221318
+}

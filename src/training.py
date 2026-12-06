@@ -18,7 +18,7 @@ def seed_everything(seed):
     torch.backends.cudnn.deterministic = True
 
 
-def train_epoch(model, loader, loss_function, optimizer, device):
+def train_epoch(model, loader, loss_function, optimizer, device, *, check_finite=False):
     model.train()
     loss_sum = 0.0
     total_weight = 0.0
@@ -27,6 +27,8 @@ def train_epoch(model, loader, loss_function, optimizer, device):
         optimizer.zero_grad()
         logits = model(tokens.to(device), lengths)
         loss = loss_function(logits, labels)
+        if check_finite and not torch.isfinite(loss):
+            raise RuntimeError("Nonfinite training loss")
         loss.backward()
         optimizer.step()
         batch_weight = len(labels)
@@ -52,8 +54,10 @@ def evaluate(model, loader, loss_function, device, label_names):
 
 
 def fit(model, train_loader, validation_loader, device, label_names, config, save_best,
-        *, class_weights=None):
-    train_loss_function = nn.CrossEntropyLoss(weight=class_weights)
+        *, class_weights=None, monitor=None):
+    train_loss_function = nn.CrossEntropyLoss(
+        weight=class_weights, label_smoothing=config.get("label_smoothing", 0.0)
+    )
     validation_loss_function = nn.CrossEntropyLoss()
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=config["learning_rate"], weight_decay=config["weight_decay"]
@@ -72,13 +76,16 @@ def fit(model, train_loader, validation_loader, device, label_names, config, sav
     best_epoch = 0
     started = perf_counter()
     for epoch in range(1, config["max_epochs"] + 1):
-        train_loss = train_epoch(model, train_loader, train_loss_function, optimizer, device)
+        train_loss = train_epoch(model, train_loader, train_loss_function, optimizer, device,
+                                 check_finite=config.get("check_finite", False))
         validation_loss, metrics, _, _ = evaluate(
             model, validation_loader, validation_loss_function, device, label_names
         )
         score = metrics["macro_f1"]
         history.append(dict(epoch=epoch, train_loss=train_loss,
                             validation_loss=validation_loss, validation_macro_f1=score))
+        if monitor is not None:
+            history[-1].update(monitor(model))
         if scheduler is not None:
             history[-1]["learning_rate"] = optimizer.param_groups[0]["lr"]
         print(f"Epoch {epoch:02d} | train loss {train_loss:.4f} | "

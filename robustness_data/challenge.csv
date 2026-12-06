@@ -1,0 +1,160 @@
+text,category,target_emotion,secondary_emotions,annotation_notes,split,group_id,source,variant
+I am happy with the result.,negation,joy,,Dominant emotion in context; paired contrast.,development,challenge-001,manually_authored,base
+i am happy with the result,surface_variant,joy,,Surface variant of negation base.,development,challenge-001,synthetic_variant,surface
+I am not happy with the result and feel disappointed.,negation,sadness,,Dominant emotion in context; paired contrast.,development,challenge-001,manually_authored,base
+i am not happy with the result and feel disappointed,surface_variant,sadness,,Surface variant of negation base.,development,challenge-001,synthetic_variant,surface
+I love jogging because it makes me feel happy.,activity,joy,,Dominant emotion in context; paired contrast.,development,challenge-002,manually_authored,base
+i love jogging because it makes me feel happy,surface_variant,joy,,Surface variant of activity base.,development,challenge-002,synthetic_variant,surface
+I feel miserable whenever I have to go jogging.,activity,sadness,,Dominant emotion in context; paired contrast.,development,challenge-002,manually_authored,base
+i feel miserable whenever i have to go jogging,surface_variant,sadness,,Surface variant of activity base.,development,challenge-002,synthetic_variant,surface
+I'm not sure the ice will hold me.,negation,fear,,Dominant emotion in context; paired contrast.,development,challenge-003,manually_authored,base
+im not sure the ice will hold me,surface_variant,fear,,Surface variant of negation base.,development,challenge-003,synthetic_variant,surface
+I'm not worried about the ice now and I'm glad I can skate.,negation,joy,,Dominant emotion in context; paired contrast.,development,challenge-003,manually_authored,base
+im not worried about the ice now and im glad i can skate,surface_variant,joy,,Surface variant of negation base.,development,challenge-003,synthetic_variant,surface
+Her teasing always leaves me feeling close to her.,contrast,love,,Dominant emotion in context; paired contrast.,development,challenge-004,manually_authored,base
+her teasing always leaves me feeling close to her,surface_variant,love,,Surface variant of contrast base.,development,challenge-004,synthetic_variant,surface
+Her teasing in front of my friends made me furious.,contrast,anger,,Dominant emotion in context; paired contrast.,development,challenge-004,manually_authored,base
+her teasing in front of my friends made me furious,surface_variant,anger,,Surface variant of contrast base.,development,challenge-004,synthetic_variant,surface
+I was afraid of the exam.,transition,fear,,Dominant emotion in context; paired contrast.,development,challenge-005,manually_authored,base
+i was afraid of the exam,surface_variant,fear,,Surface variant of transition base.,development,challenge-005,synthetic_variant,surface
+I was afraid of the exam but felt relieved when I passed.,transition,joy,,Dominant emotion in context; paired contrast.,development,challenge-005,manually_authored,base
+i was afraid of the exam but felt relieved when i passed,surface_variant,joy,,Surface variant of transition base.,development,challenge-005,synthetic_variant,surface
+The early delivery caught me completely off guard.,contrast,surprise,,Dominant emotion in context; paired contrast.,development,challenge-006,manually_authored,base
+the early delivery caught me completely off guard,surface_variant,surprise,,Surface variant of contrast base.,development,challenge-006,synthetic_variant,surface
+The early delivery woke me up and I was furious.,contrast,anger,,Dominant emotion in context; paired contrast.,development,challenge-006,manually_authored,base
+the early delivery woke me up and i was furious,surface_variant,anger,,Surface variant of contrast base.,development,challenge-006,synthetic_variant,surface
+I can't forgive him for breaking his promise again.,negation,anger,,Dominant emotion in context; paired contrast.,development,challenge-007,manually_authored,base
+i cant forgive him for breaking his promise again,surface_variant,anger,,Surface variant of negation base.,development,challenge-007,synthetic_variant,surface
+I can't stay mad at him when he holds me like that.,negation,love,,Dominant emotion in context; paired contrast.,development,challenge-007,manually_authored,base
+i cant stay mad at him when he holds me like that,surface_variant,love,,Surface variant of negation base.,development,challenge-007,synthetic_variant,surface
+Doing the crossword alone makes me miss my father terribly.,activity,sadness,,Dominant emotion in context; paired contrast.,development,challenge-008,manually_authored,base
+doing the crossword alone makes me miss my father terribly,surface_variant,sadness,,Surface variant of activity base.,development,challenge-008,synthetic_variant,surface
+Doing the crossword with my father makes my whole day.,activity,joy,,Dominant emotion in context; paired contrast.,development,challenge-008,manually_authored,base
+doing the crossword with my father makes my whole day,surface_variant,joy,,Surface variant of activity base.,development,challenge-008,synthetic_variant,surface
+The lights went out and I thought someone was in the house.,contrast,fear,,Dominant emotion in context; paired contrast.,development,challenge-009,manually_authored,base
+the lights went out and i thought someone was in the house,surface_variant,fear,,Surface variant of contrast base.,development,challenge-009,synthetic_variant,surface
+The lights went out and suddenly everyone shouted my name.,contrast,surprise,,Dominant emotion in context; paired contrast.,development,challenge-009,manually_authored,base
+the lights went out and suddenly everyone shouted my name,surface_variant,surprise,,Surface variant of contrast base.,development,challenge-009,synthetic_variant,surface
+I was livid that she ignored my request for help.,transition,anger,,Dominant emotion in context; paired contrast.,development,challenge-010,manually_authored,base
+i was livid that she ignored my request for help,surface_variant,anger,,Surface variant of transition base.,development,challenge-010,synthetic_variant,surface
+I was livid at first but then she came back and held my hand and I felt so loved.,transition,love,,Dominant emotion in context; paired contrast.,development,challenge-010,manually_authored,base
+i was livid at first but then she came back and held my hand and i felt so loved,surface_variant,love,,Surface variant of transition base.,development,challenge-010,synthetic_variant,surface
+"I don't feel proud of the work anymore, just deeply disappointed.",negation,sadness,,Dominant emotion in context; paired contrast.,development,challenge-011,manually_authored,base
+i dont feel proud of the work anymore just deeply disappointed,surface_variant,sadness,,Surface variant of negation base.,development,challenge-011,synthetic_variant,surface
+I don't feel ashamed of the work anymore and I am proud of it.,negation,joy,,Dominant emotion in context; paired contrast.,development,challenge-011,manually_authored,base
+i dont feel ashamed of the work anymore and i am proud of it,surface_variant,joy,,Surface variant of negation base.,development,challenge-011,synthetic_variant,surface
+"The guest knew my name, which I never expected.",contrast,surprise,,Dominant emotion in context; paired contrast.,development,challenge-012,manually_authored,base
+the guest knew my name which i never expected,surface_variant,surprise,,Surface variant of contrast base.,development,challenge-012,synthetic_variant,surface
+The guest remembered my name and spoke to me with such warmth that I felt loved.,contrast,love,,Dominant emotion in context; paired contrast.,development,challenge-012,manually_authored,base
+the guest remembered my name and spoke to me with such warmth that i felt loved,surface_variant,love,,Surface variant of contrast base.,development,challenge-012,synthetic_variant,surface
+I'm delighted that we get to keep the garden.,negation,joy,,Dominant emotion in context; paired contrast.,evaluation,challenge-013,manually_authored,base
+im delighted that we get to keep the garden,surface_variant,joy,,Surface variant of negation base.,evaluation,challenge-013,synthetic_variant,surface
+I'm not delighted to lose the garden. I will miss it terribly.,negation,sadness,,Dominant emotion in context; paired contrast.,evaluation,challenge-013,manually_authored,base
+im not delighted to lose the garden i will miss it terribly,surface_variant,sadness,,Surface variant of negation base.,evaluation,challenge-013,synthetic_variant,surface
+I don't care how popular he is. I'm furious he took credit for my work.,negation,anger,,Dominant emotion in context; paired contrast.,evaluation,challenge-014,manually_authored,base
+i dont care how popular he is im furious he took credit for my work,surface_variant,anger,,Surface variant of negation base.,evaluation,challenge-014,synthetic_variant,surface
+I don't care how popular he is. I'm delighted he got the job on his own merits.,negation,joy,,Dominant emotion in context; paired contrast.,evaluation,challenge-014,manually_authored,base
+i dont care how popular he is im delighted he got the job on his own merits,surface_variant,joy,,Surface variant of negation base.,evaluation,challenge-014,synthetic_variant,surface
+I don't think the railing is safe and I'm scared to lean on it.,negation,fear,,Dominant emotion in context; paired contrast.,evaluation,challenge-015,manually_authored,base
+i dont think the railing is safe and im scared to lean on it,surface_variant,fear,,Surface variant of negation base.,evaluation,challenge-015,synthetic_variant,surface
+I didn't think the railing would slide away at a touch. It startled me.,negation,surprise,,Dominant emotion in context; paired contrast.,evaluation,challenge-015,manually_authored,base
+i didnt think the railing would slide away at a touch it startled me,surface_variant,surprise,,Surface variant of negation base.,evaluation,challenge-015,synthetic_variant,surface
+I don't mind the long ride because I get to sit next to the person I adore.,negation,love,,Dominant emotion in context; paired contrast.,evaluation,challenge-016,manually_authored,base
+i dont mind the long ride because i get to sit next to the person i adore,surface_variant,love,,Surface variant of negation base.,evaluation,challenge-016,synthetic_variant,surface
+"I don't mind the long ride itself, but I miss having her next to me.",negation,sadness,,Dominant emotion in context; paired contrast.,evaluation,challenge-016,manually_authored,base
+i dont mind the long ride itself but i miss having her next to me,surface_variant,sadness,,Surface variant of negation base.,evaluation,challenge-016,synthetic_variant,surface
+I won't laugh at another cruel joke about my sister. I'm furious.,negation,anger,,Dominant emotion in context; paired contrast.,evaluation,challenge-017,manually_authored,base
+i wont laugh at another cruel joke about my sister im furious,surface_variant,anger,,Surface variant of negation base.,evaluation,challenge-017,synthetic_variant,surface
+I won't forget how stunned I was when my sister told the joke herself.,negation,surprise,,Dominant emotion in context; paired contrast.,evaluation,challenge-017,manually_authored,base
+i wont forget how stunned i was when my sister told the joke herself,surface_variant,surprise,,Surface variant of negation base.,evaluation,challenge-017,synthetic_variant,surface
+I am not convinced the alarm is broken. I'm scared there's smoke downstairs.,negation,fear,,Dominant emotion in context; paired contrast.,evaluation,challenge-018,manually_authored,base
+i am not convinced the alarm is broken im scared theres smoke downstairs,surface_variant,fear,,Surface variant of negation base.,evaluation,challenge-018,synthetic_variant,surface
+I am not afraid of the alarm now that we've fixed it. What a relief!,negation,joy,,Dominant emotion in context; paired contrast.,evaluation,challenge-018,manually_authored,base
+i am not afraid of the alarm now that weve fixed it what a relief,surface_variant,joy,,Surface variant of negation base.,evaluation,challenge-018,synthetic_variant,surface
+"When my aunt called me stubborn, I heard the affection in her voice.",contrast,love,,Dominant emotion in context; paired contrast.,evaluation,challenge-019,manually_authored,base
+when my aunt called me stubborn i heard the affection in her voice,surface_variant,love,,Surface variant of contrast base.,evaluation,challenge-019,synthetic_variant,surface
+"When my boss called me stubborn in front of the team, I felt insulted and angry.",contrast,anger,,Dominant emotion in context; paired contrast.,evaluation,challenge-019,manually_authored,base
+when my boss called me stubborn in front of the team i felt insulted and angry,surface_variant,anger,,Surface variant of contrast base.,evaluation,challenge-019,synthetic_variant,surface
+The key was inside the loaf. I stared at it in disbelief.,contrast,surprise,,Dominant emotion in context; paired contrast.,evaluation,challenge-020,manually_authored,base
+the key was inside the loaf i stared at it in disbelief,surface_variant,surprise,,Surface variant of contrast base.,evaluation,challenge-020,synthetic_variant,surface
+The key was inside the loaf. I was terrified someone had been in my kitchen.,contrast,fear,,Dominant emotion in context; paired contrast.,evaluation,challenge-020,manually_authored,base
+the key was inside the loaf i was terrified someone had been in my kitchen,surface_variant,fear,,Surface variant of contrast base.,evaluation,challenge-020,synthetic_variant,surface
+I grinned at the empty seat because I finally had the bus to myself.,contrast,joy,,Dominant emotion in context; paired contrast.,evaluation,challenge-021,manually_authored,base
+i grinned at the empty seat because i finally had the bus to myself,surface_variant,joy,,Surface variant of contrast base.,evaluation,challenge-021,synthetic_variant,surface
+I cried at the empty seat because my brother used to sit there.,contrast,sadness,,Dominant emotion in context; paired contrast.,evaluation,challenge-021,manually_authored,base
+i cried at the empty seat because my brother used to sit there,surface_variant,sadness,,Surface variant of contrast base.,evaluation,challenge-021,synthetic_variant,surface
+The applause for his lie made my blood boil.,contrast,anger,,Dominant emotion in context; paired contrast.,evaluation,challenge-022,manually_authored,base
+the applause for his lie made my blood boil,surface_variant,anger,,Surface variant of contrast base.,evaluation,challenge-022,synthetic_variant,surface
+The applause for his apology made me smile from ear to ear.,contrast,joy,,Dominant emotion in context; paired contrast.,evaluation,challenge-022,manually_authored,base
+the applause for his apology made me smile from ear to ear,surface_variant,joy,,Surface variant of contrast base.,evaluation,challenge-022,synthetic_variant,surface
+That scratching at the window kept me awake and terrified.,contrast,fear,,Dominant emotion in context; paired contrast.,evaluation,challenge-023,manually_authored,base
+that scratching at the window kept me awake and terrified,surface_variant,fear,,Surface variant of contrast base.,evaluation,challenge-023,synthetic_variant,surface
+That scratching at the window was my old cat asking to come inside. I adore her.,contrast,love,,Dominant emotion in context; paired contrast.,evaluation,challenge-023,manually_authored,base
+that scratching at the window was my old cat asking to come inside i adore her,surface_variant,love,,Surface variant of contrast base.,evaluation,challenge-023,synthetic_variant,surface
+My quiet neighbor stepped up to sing and left me speechless.,contrast,surprise,,Dominant emotion in context; paired contrast.,evaluation,challenge-024,manually_authored,base
+my quiet neighbor stepped up to sing and left me speechless,surface_variant,surprise,,Surface variant of contrast base.,evaluation,challenge-024,synthetic_variant,surface
+My quiet neighbor sang the song they played at our friend's funeral and I wept.,contrast,sadness,,Dominant emotion in context; paired contrast.,evaluation,challenge-024,manually_authored,base
+my quiet neighbor sang the song they played at our friends funeral and i wept,surface_variant,sadness,,Surface variant of contrast base.,evaluation,challenge-024,synthetic_variant,surface
+I feel cheerful when I fold clothes with the radio on.,activity,joy,,Dominant emotion in context; paired contrast.,evaluation,challenge-025,manually_authored,base
+i feel cheerful when i fold clothes with the radio on,surface_variant,joy,,Surface variant of activity base.,evaluation,challenge-025,synthetic_variant,surface
+I am sick of folding everyone's clothes while they sit around.,activity,anger,,Dominant emotion in context; paired contrast.,evaluation,challenge-025,manually_authored,base
+i am sick of folding everyones clothes while they sit around,surface_variant,anger,,Surface variant of activity base.,evaluation,challenge-025,synthetic_variant,surface
+I stopped baking on Sundays because it reminds me how much I miss Dad.,activity,sadness,,Dominant emotion in context; paired contrast.,evaluation,challenge-026,manually_authored,base
+i stopped baking on sundays because it reminds me how much i miss dad,surface_variant,sadness,,Surface variant of activity base.,evaluation,challenge-026,synthetic_variant,surface
+I bake on Sundays because it's how I show Dad how much he means to me.,activity,love,,Dominant emotion in context; paired contrast.,evaluation,challenge-026,manually_authored,base
+i bake on sundays because its how i show dad how much he means to me,surface_variant,love,,Surface variant of activity base.,evaluation,challenge-026,synthetic_variant,surface
+I dread every ferry ride because I am afraid of deep water.,activity,fear,,Dominant emotion in context; paired contrast.,evaluation,challenge-027,manually_authored,base
+i dread every ferry ride because i am afraid of deep water,surface_variant,fear,,Surface variant of activity base.,evaluation,challenge-027,synthetic_variant,surface
+I look forward to every ferry ride because being out on the water makes me happy.,activity,joy,,Dominant emotion in context; paired contrast.,evaluation,challenge-027,manually_authored,base
+i look forward to every ferry ride because being out on the water makes me happy,surface_variant,joy,,Surface variant of activity base.,evaluation,challenge-027,synthetic_variant,surface
+I was livid when our coach mocked us during warmups.,activity,anger,,Dominant emotion in context; paired contrast.,evaluation,challenge-028,manually_authored,base
+i was livid when our coach mocked us during warmups,surface_variant,anger,,Surface variant of activity base.,evaluation,challenge-028,synthetic_variant,surface
+I was stunned when our coach joined us during warmups in a clown suit.,activity,surprise,,Dominant emotion in context; paired contrast.,evaluation,challenge-028,manually_authored,base
+i was stunned when our coach joined us during warmups in a clown suit,surface_variant,surprise,,Surface variant of activity base.,evaluation,challenge-028,synthetic_variant,surface
+I love packing lunches for him and imagining him opening my note.,activity,love,,Dominant emotion in context; paired contrast.,evaluation,challenge-029,manually_authored,base
+i love packing lunches for him and imagining him opening my note,surface_variant,love,,Surface variant of activity base.,evaluation,challenge-029,synthetic_variant,surface
+Packing lunches makes me miserable since he moved out.,activity,sadness,,Dominant emotion in context; paired contrast.,evaluation,challenge-029,manually_authored,base
+packing lunches makes me miserable since he moved out,surface_variant,sadness,,Surface variant of activity base.,evaluation,challenge-029,synthetic_variant,surface
+I was astonished to find a pearl while washing dishes.,activity,surprise,,Dominant emotion in context; paired contrast.,evaluation,challenge-030,manually_authored,base
+i was astonished to find a pearl while washing dishes,surface_variant,surprise,,Surface variant of activity base.,evaluation,challenge-030,synthetic_variant,surface
+I was enraged to find another cracked plate while washing dishes.,activity,anger,,Dominant emotion in context; paired contrast.,evaluation,challenge-030,manually_authored,base
+i was enraged to find another cracked plate while washing dishes,surface_variant,anger,,Surface variant of activity base.,evaluation,challenge-030,synthetic_variant,surface
+The door jammed and I panicked that I would be trapped.,transition,fear,,Dominant emotion in context; paired contrast.,evaluation,challenge-031,manually_authored,base
+the door jammed and i panicked that i would be trapped,surface_variant,fear,,Surface variant of transition base.,evaluation,challenge-031,synthetic_variant,surface
+"The door jammed and I panicked, but when it opened I laughed with relief.",transition,joy,,Dominant emotion in context; paired contrast.,evaluation,challenge-031,manually_authored,base
+the door jammed and i panicked but when it opened i laughed with relief,surface_variant,joy,,Surface variant of transition base.,evaluation,challenge-031,synthetic_variant,surface
+I was thrilled when I saw her name on the list.,transition,joy,,Dominant emotion in context; paired contrast.,evaluation,challenge-032,manually_authored,base
+i was thrilled when i saw her name on the list,surface_variant,joy,,Surface variant of transition base.,evaluation,challenge-032,synthetic_variant,surface
+"I was thrilled when I saw her name on the list, but then I realized she could never come and cried.",transition,sadness,,Dominant emotion in context; paired contrast.,evaluation,challenge-032,manually_authored,base
+i was thrilled when i saw her name on the list but then i realized she could never come and cried,surface_variant,sadness,,Surface variant of transition base.,evaluation,challenge-032,synthetic_variant,surface
+I stayed furious about the missing letter all evening.,transition,anger,,Dominant emotion in context; paired contrast.,evaluation,challenge-033,manually_authored,base
+i stayed furious about the missing letter all evening,surface_variant,anger,,Surface variant of transition base.,evaluation,challenge-033,synthetic_variant,surface
+I was furious about the letter until he read it aloud from memory and I was overcome with affection.,transition,love,,Dominant emotion in context; paired contrast.,evaluation,challenge-033,manually_authored,base
+i was furious about the letter until he read it aloud from memory and i was overcome with affection,surface_variant,love,,Surface variant of transition base.,evaluation,challenge-033,synthetic_variant,surface
+"I left the station in tears, sure I would never see him again.",transition,sadness,,Dominant emotion in context; paired contrast.,evaluation,challenge-034,manually_authored,base
+i left the station in tears sure i would never see him again,surface_variant,sadness,,Surface variant of transition base.,evaluation,challenge-034,synthetic_variant,surface
+"I left the station in tears, then to my astonishment he was already waiting in the car.",transition,surprise,,Dominant emotion in context; paired contrast.,evaluation,challenge-034,manually_authored,base
+i left the station in tears then to my astonishment he was already waiting in the car,surface_variant,surprise,,Surface variant of transition base.,evaluation,challenge-034,synthetic_variant,surface
+When the lift opened onto a rooftop I stood there stunned.,transition,surprise,,Dominant emotion in context; paired contrast.,evaluation,challenge-035,manually_authored,base
+when the lift opened onto a rooftop i stood there stunned,surface_variant,surprise,,Surface variant of transition base.,evaluation,challenge-035,synthetic_variant,surface
+"When the lift opened onto a rooftop I was startled, then terrified I might fall.",transition,fear,,Dominant emotion in context; paired contrast.,evaluation,challenge-035,manually_authored,base
+when the lift opened onto a rooftop i was startled then terrified i might fall,surface_variant,fear,,Surface variant of transition base.,evaluation,challenge-035,synthetic_variant,surface
+I kept holding her coat because I felt so close to her.,transition,love,,Dominant emotion in context; paired contrast.,evaluation,challenge-036,manually_authored,base
+i kept holding her coat because i felt so close to her,surface_variant,love,,Surface variant of transition base.,evaluation,challenge-036,synthetic_variant,surface
+"I felt close to her at first, but then I read what she wrote about me and I was furious.",transition,anger,,Dominant emotion in context; paired contrast.,evaluation,challenge-036,manually_authored,base
+i felt close to her at first but then i read what she wrote about me and i was furious,surface_variant,anger,,Surface variant of transition base.,evaluation,challenge-036,synthetic_variant,surface
+i dont like jogging,ambiguous,,,Observed diagnostic. Dislike alone does not establish a target.,development,challenge-037,observed_streamlit,base
+After the critic of my mother i was relieved to hear that she supports me anyway,mixed,,sadness;relief;gratitude,Observed diagnostic. Relief is explicit and the emotional effect of criticism is underspecified.,development,challenge-038,observed_streamlit,base
+I was hurt by her criticism but grateful for her support.,mixed,,sadness;gratitude,Both feelings are explicit.,development,challenge-039,manually_authored,base
+I jog around the park on Thursdays.,neutral,,,Routine statement.,development,challenge-040,manually_authored,base
+"Well, that's one way to do it.",ambiguous,,,Tone depends on delivery.,development,challenge-041,manually_authored,base
+I'm thrilled to graduate and heartbroken that my friends are leaving.,mixed,,joy;sadness,Concurrent feelings with distinct causes.,evaluation,challenge-042,manually_authored,base
+I am scared of the waves and excited to try the board.,mixed,,fear;joy,Simultaneous apprehension and excitement.,evaluation,challenge-043,manually_authored,base
+I adore my brother and I'm furious he lied to me.,mixed,,love;anger,Both feelings are directed at the same person.,evaluation,challenge-044,manually_authored,base
+I am stunned by the result and crushed by what it means.,mixed,,surprise;sadness,Surprise and sadness are explicit.,evaluation,challenge-045,manually_authored,base
+The bus timetable lists three routes.,neutral,,,Factual statement.,evaluation,challenge-046,manually_authored,base
+I put the notebook beside the lamp before lunch.,neutral,,,Ordinary action.,evaluation,challenge-047,manually_authored,base
+The front desk opens at eight.,neutral,,,Factual statement.,evaluation,challenge-048,manually_authored,base
+I didn't expect to feel like this today.,ambiguous,,,Feeling unspecified.,evaluation,challenge-049,manually_authored,base
+What a day.,ambiguous,,,Polarity depends on context.,evaluation,challenge-050,manually_authored,base
+"Right, of course she did.",ambiguous,,,Tone and emotional meaning depend on delivery.,evaluation,challenge-051,manually_authored,base

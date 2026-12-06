@@ -1,0 +1,73 @@
+# emotion|category|frame
+sadness|activity|I used to look forward to {activity}; now I feel miserable doing it alone.
+joy|activity|I never thought I would enjoy {activity}, but it always puts a smile on my face.
+love|activity|I don't care how long we spend {activity}; I treasure every moment with {person}.
+anger|activity|I don't hate {activity}. I am furious that {person} keeps ordering me to do it.
+fear|activity|Even though {person} says {activity} is safe, I'm scared I'll hurt myself.
+surprise|activity|I was astounded when {person} showed up dressed for a wedding while we were {activity}.
+sadness|contrast|Although {person} said the photographs looked lovely, I felt crushed seeing who was missing.
+joy|contrast|Although {person} said the photographs looked ordinary, I was delighted with them.
+love|contrast|Although the photographs were out of focus, I treasured the way {person} held my hand in them.
+anger|contrast|Although everyone praised the photographs, I was livid that {person} published them without asking.
+fear|contrast|Although {person} called the photographs harmless, I was terrified they would reveal where I lived.
+surprise|contrast|Although the photographs looked ordinary at first, I gasped when I spotted {person} in the background.
+sadness|negation|I didn't feel better after talking to {person}. I felt even lonelier.
+joy|negation|I didn't win anything, and I still haven't stopped smiling about the evening with {person}.
+love|negation|I dont need a present from {person}; just being held by them makes me feel cherished.
+anger|negation|It wasnt the delay that enraged me. It was {person} lying about it.
+fear|negation|I can't see {person} anywhere and I'm terrified to make the crossing alone.
+surprise|negation|I never expected {person} to remember the exact date. I was genuinely astonished.
+sadness|transition|I was hopeful before {person} called. Afterward I sat down and cried.
+joy|transition|I was worried before {person} called, but afterward I practically danced across the room.
+love|transition|I began the call annoyed, but by the time {person} finished I felt deeply loved.
+anger|transition|At first I took it as a joke. When {person} repeated it in public, I was furious.
+fear|transition|I was relaxed until {person} read out the warning. Then I was terrified.
+surprise|transition|I expected the usual announcement. However, when {person} read my name I nearly fell off my chair.
+sadness|contrast|Despite the good weather, I was down all day after {person} left.
+joy|contrast|Despite the weather turning on us, I felt cheerful the whole way home with {person}.
+love|contrast|Despite the awful weather, {person} walked all the way over to hug me and I felt adored.
+anger|contrast|Despite promising to wait out the storm, {person} left us outside. I was enraged.
+fear|contrast|Despite {person} insisting the storm would pass, I was shaking with fear.
+surprise|contrast|Despite the storm warning, {person} arrived exactly on time. I couldn't believe it.
+sadness|activity|Whenever I finish {activity}, I feel the loss of the friend who taught me all over again.
+joy|activity|I thought I needed a big occasion to celebrate, but {activity} with {person} left me beaming.
+love|activity|I feel a rush of affection watching {person} concentrate while we're {activity}.
+anger|activity|I was having fun {activity} until {person} started belittling me. I was seething.
+fear|activity|When {person} left me alone while we were {activity}, I felt a wave of panic.
+surprise|activity|We were {activity} when {person} pulled a letter from a pocket with my name on it. That stunned me.
+sadness|negation|Im not relieved that {person} is gone. I miss them so much that I keep crying.
+joy|negation|Im not sorry we stayed. That last hour with {person} was pure happiness.
+love|negation|I dont love the place itself; it's {person} I adore.
+anger|negation|I wasnt confused by what {person} did. I knew exactly what happened and I was livid.
+fear|negation|I dont know where {person} went and I'm scared something happened to them.
+surprise|negation|I cant believe {person} was behind the whole thing. That revelation floored me.
+sadness|transition|I laughed at {person}'s story, then remembered the friend we lost and couldn't stop crying.
+joy|transition|I dreaded the meeting with {person}; once we agreed, I walked home grinning.
+love|transition|I thought {person} had forgotten me, but then I heard their message and felt a surge of affection.
+anger|transition|I was pleased when {person} offered to help. However, I was incensed when they demanded all the credit.
+fear|transition|The sound seemed funny until {person} said it was coming from inside the wall. I was suddenly terrified.
+surprise|transition|The envelope looked empty until {person} shook it and a diamond fell out. I stared in disbelief.
+sadness|contrast|Even though {person} saved my old chair, seeing it empty made me want to cry.
+joy|contrast|Even though {person} had to fix the chair twice, I was thrilled to sit in it again.
+love|contrast|Even though the chair wasn't worth much, I felt loved when {person} repaired it for me.
+anger|contrast|Even though the chair looked fine afterward, I was still furious that {person} had taken it without asking.
+fear|contrast|Even though {person} said the chair was sturdy, I was scared it would collapse under me.
+surprise|contrast|Even though the chair looked normal, {person} pressed a switch and it folded into the wall. I was amazed.
+sadness|context|I said I liked the gift from {person}, but it brought back a loss and I went home in tears.
+joy|context|I had no use for the gift until {person} showed me how it worked. Now I'm delighted with it.
+love|context|The gift itself was tiny, but I felt cherished when I saw how carefully {person} had chosen it.
+anger|context|I like gifts as much as anyone, but I was furious when {person} tried to buy my silence.
+fear|context|The gift looked harmless, but I was frightened when {person} told me who had sent it.
+surprise|context|I thought the gift was a book. However, {person} opened it and there was a working radio inside. I was astonished.
+sadness|activity|I finished {activity} with {person}, then went home feeling empty and cried for hours.
+joy|activity|I almost skipped {activity}, but I'm so glad {person} talked me into it.
+love|activity|Even when we disagree while {activity}, I feel deeply attached to {person}.
+anger|activity|While we were {activity}, {person} took out their bad mood on me. I was absolutely furious.
+fear|activity|I was enjoying {activity} until {person} pointed to the smoke. Then I was scared for both of us.
+surprise|activity|I was halfway through {activity} when {person} started speaking my childhood dialect. I stared in amazement.
+sadness|context|I wish I liked hearing my old nickname from {person}. Since the funeral all it brings is grief.
+joy|context|I thought the nickname was silly, but hearing it from {person} always makes me grin.
+love|context|Every time {person} uses that private nickname I feel tender and close to them.
+anger|context|I asked {person} not to use that nickname at work. I was boiling when they did it again.
+fear|context|When {person} used my private nickname in front of strangers, I was scared they knew where to find me.
+surprise|context|We'd never met before, so I was stunned when {person} knew my childhood nickname.

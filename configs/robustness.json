@@ -1,0 +1,17 @@
+{
+  "source_sha256": "722d8d8473e04222616067bba133854cdaa2308ed2ac16776972c4e32e1e5d7c",
+  "seed": 42,
+  "batch_size": 64,
+  "learning_rate": 0.0001,
+  "optimizer": "AdamW",
+  "weight_decay": 0.01,
+  "max_epochs": 5,
+  "patience": 2,
+  "validation_tolerance": 0.01,
+  "experiments": {
+    "T18A": {"augmented": false, "label_smoothing": 0.0},
+    "T18B": {"augmented": true, "label_smoothing": 0.0},
+    "T18C": {"augmented": false, "label_smoothing": 0.1},
+    "T18D": {"augmented": true, "label_smoothing": 0.1}
+  }
+}

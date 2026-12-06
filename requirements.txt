@@ -8,5 +8,6 @@ notebook
 numpy
 pandas
 scikit-learn
+scipy
 streamlit>=1.58,<2
 threadpoolctl

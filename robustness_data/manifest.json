@@ -1,0 +1,9 @@
+{
+  "generation_seed": 42,
+  "sha256": {
+    "augmentation.csv": "09aea258502937de47738f8a0a81750d2946e00b0d38854056e097e0baf4a410",
+    "challenge.csv": "7d1e721ae23c418f639f1106abf037b3f4e9d5aadbd222b1e4e2636a4aa5658c",
+    "augmentation_frames.txt": "937e927673c4539b12f736c522dffcb2c3ca11be75c508ea9eb56c4e371bcf3f",
+    "challenge_sources.txt": "1cfb19daf1e5046335c229f9a3ab294332358d59afc077362eb8c2c9b3f36556"
+  }
+}

@@ -570,6 +570,110 @@ metrics, raw confusion counts and representative errors. Download the
 Future work could audit duplicates across splits, evaluate document-level and
 out-of-domain emotion cues, and measure calibration on separate held-out data.
 
+## Exploratory robustness extension
+
+T14 predicted joy for “i dont like jogging” (70.67%) and for a sentence about
+criticism, relief and support (99.98%). Both are development diagnostics. The
+first expresses dislike without a clear six-class target. The second contains
+relief and a description of support. The whitespace tokenizer maps
+**jogging** and **critic** to unknown ID 1. **dont** is in vocabulary and
+**don't** is unknown. Of 48 official training rows containing **relieved**,
+44 are labeled joy. The vocabulary and training counts describe what T14
+sees. They do not establish which words drove either prediction.
+
+### Data and experimental protocol
+
+- [Challenge CSV](robustness_data/challenge.csv) has 159 rows in 51 groups.
+  Development has 53 rows, with 48 single-label rows. The locked evaluation
+  has 106 rows, with 96 single-label rows. The 36 authored contrast pairs
+  each have two surface variants in the same split. Mixed, ambiguous and
+  neutral rows have no single-label target. Transition examples receive a
+  target when the sentence clearly foregrounds one emotion.
+- [Augmentation CSV](robustness_data/augmentation.csv) expands 72 independent
+  sentence frames across eight contexts with seed 42, for 576 additional
+  rows and 96 per label. Topics include negation, activities, context and
+  emotional transitions. Equal added counts give the largest proportional
+  increase to the rarest original classes. Training keeps all 16,000
+  official rows and uses the existing case-folded whitespace tokenizer,
+  vocabulary and sequence length. The 17.50% unknown-token rate
+  (1,570 of 8,972 tokens) is a substantial limit on coverage.
+- [Manifest](robustness_data/manifest.json) freezes the CSVs and their
+  authored sources. Regenerate them with `python -m src.robustness_data`.
+  The [audit](robustness_data/audit.json) records token IDs, training
+  examples, class counts and hashes. The overlap check case-folds text,
+  applies Unicode NFKC, removes apostrophes and treats other punctuation
+  as token boundaries. It found zero exact or normalized augmentation
+  duplicates and zero intersections with official training, official
+  validation, development and locked evaluation. Surface variants account
+  for the 24 and 48 intentional within-split normalized duplicates.
+- Each [configuration](configs/robustness.json) starts from the same frozen
+  T14 seed-42 weights with a fresh AdamW optimizer, learning rate 0.0001,
+  weight decay 0.01, batch size 64, dropout 0.2, up to five epochs and
+  patience two. T18A and T18C use original data and repeat a deterministic
+  sample of 576 original rows per epoch. T18B and T18D append the 576 synthetic
+  rows. Both conditions therefore use 259 updates per epoch. T18C and T18D
+  use 0.1 label smoothing. Actual update totals can differ with early stopping.
+- Official validation macro F1 selects each run's best epoch. Candidate
+  selection requires validation macro F1 within one percentage point of
+  T14, then favors higher development macro F1 and lower raw validation
+  negative log-likelihood. If no eligible candidate strictly improves on
+  T14's development macro F1, T14 is retained. The evaluator freezes this
+  choice before running predictions on the locked split. The official test
+  split is outside this experiment.
+- Temperature scaling fits one positive scalar per model by minimizing
+  official validation negative log-likelihood. It changes confidence and
+  preserves predicted class and ranking. Label smoothing may reduce
+  confidence and cannot identify secondary emotions. The validation calibration
+  comparison uses the same data used to fit the scalar. Confidence on
+  mixed and neutral text is descriptive because outputs sum to one across
+  the six labels. The synthetic design, repeated frames, single seed and
+  annotation judgments limit real-world conclusions.
+
+### Run on Windows
+
+Keep the original T14 seed-42 checkpoint at
+`results/transformer_optimization/T14/best.pt`. Its SHA-256 must match the
+configuration. The runner uses the existing `emotions-dl` Conda environment
+and CPU PyTorch. It uses `data/hf-cache` unless `HF_HOME` is already set.
+Use `-Offline` when the pinned dataset revision is already cached.
+
+```powershell
+Set-Location 'C:\Users\gurov\coding_projects\Emotions-Classification'
+git pull --ff-only origin main
+.\scripts\run_robustness_local.ps1 -CpuThreads 2 -Offline
+```
+
+Add `-Smoke` for one epoch of three updates in each arm, with 192 official
+validation examples. The smoke run uses an isolated output directory and
+stops before locked evaluation. The full runner stops on failure. Rerunning
+the same command verifies and skips completed arms and restarts incomplete
+arms from T14. Use `-OutputDirectory` for a separate run.
+
+In `results/robustness/`, expect `preflight.json`, timestamped `logs/`,
+and `T18A/` through `T18D/` with `best.pt`, `report.json`, and
+`learning_curves.png` in each. After aggregation it also contains
+`selection.json`, `summary.json`, six figures in both PNG and vector PDF
+under `figures/`, and `08_robustness_analysis.executed.ipynb`. The
+[analysis notebook](notebooks/08_robustness_analysis.ipynb) can also be
+opened before full results are available.
+
+### Streamlit comparison
+
+```powershell
+conda activate emotions-dl
+$env:HF_HOME = "$PWD/data/hf-cache"
+$env:HF_HUB_OFFLINE = "1"
+python -m streamlit run app.py
+```
+
+After aggregation, the app offers the robustness-adjusted model and
+side-by-side comparison when an adjusted model was selected. Use the
+calibration checkbox for raw and validation-scaled scores. Detailed text
+analysis shows token IDs, unknown counts, alternative labels and a separate
+distribution for each detected clause alongside the full-text result.
+Set `EMOTION_ROBUSTNESS_RESULTS` before launch if the runner used a custom
+output directory.
+
 ## References
 
 - DAIR.AI Emotion, official dataset card and split metadata. [Dataset card](https://huggingface.co/datasets/dair-ai/emotion)

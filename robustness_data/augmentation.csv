@@ -1,0 +1,577 @@
+text,category,target_emotion,group_id,source
+I never expected Drew to remember the exact date. I was genuinely astonished.,negation,surprise,frame-018,synthetic_template
+"Even though Casey saved my old chair, seeing it empty made me want to cry.",contrast,sadness,frame-049,synthetic_template
+"Although Robin said the photographs looked ordinary, I was delighted with them.",contrast,joy,frame-008,synthetic_template
+I had no use for the gift until Morgan showed me how it worked. Now I'm delighted with it.,context,joy,frame-056,synthetic_template
+"Although everyone praised the photographs, I was livid that Robin published them without asking.",contrast,anger,frame-010,synthetic_template
+"I thought Robin had forgotten me, but then I heard their message and felt a surge of affection.",transition,love,frame-045,synthetic_template
+"I finished building shelves with Morgan, then went home feeling empty and cried for hours.",activity,sadness,frame-061,synthetic_template
+Im not relieved that Alex is gone. I miss them so much that I keep crying.,negation,sadness,frame-037,synthetic_template
+"Even though the chair looked fine afterward, I was still furious that Alex had taken it without asking.",contrast,anger,frame-052,synthetic_template
+We were painting the fence when Alex pulled a letter from a pocket with my name on it. That stunned me.,activity,surprise,frame-036,synthetic_template
+"Despite the awful weather, Sam walked all the way over to hug me and I felt adored.",contrast,love,frame-027,synthetic_template
+"I expected the usual announcement. However, when Drew read my name I nearly fell off my chair.",transition,surprise,frame-024,synthetic_template
+"Even though Drew saved my old chair, seeing it empty made me want to cry.",contrast,sadness,frame-049,synthetic_template
+"While we were washing the car, Robin took out their bad mood on me. I was absolutely furious.",activity,anger,frame-064,synthetic_template
+I wasnt confused by what Drew did. I knew exactly what happened and I was livid.,negation,anger,frame-040,synthetic_template
+"Whenever I finish making soup, I feel the loss of the friend who taught me all over again.",activity,sadness,frame-031,synthetic_template
+I was halfway through washing the car when Robin started speaking my childhood dialect. I stared in amazement.,activity,surprise,frame-066,synthetic_template
+"Although the photographs looked ordinary at first, I gasped when I spotted Alex in the background.",contrast,surprise,frame-012,synthetic_template
+"I never thought I would enjoy making soup, but it always puts a smile on my face.",activity,joy,frame-002,synthetic_template
+"I laughed at Robin's story, then remembered the friend we lost and couldn't stop crying.",transition,sadness,frame-043,synthetic_template
+"I thought I needed a big occasion to celebrate, but sorting books with Taylor left me beaming.",activity,joy,frame-032,synthetic_template
+"Although Robin called the photographs harmless, I was terrified they would reveal where I lived.",contrast,fear,frame-011,synthetic_template
+"At first I took it as a joke. When Drew repeated it in public, I was furious.",transition,anger,frame-022,synthetic_template
+"I expected the usual announcement. However, when Alex read my name I nearly fell off my chair.",transition,surprise,frame-024,synthetic_template
+"I dreaded the meeting with Robin; once we agreed, I walked home grinning.",transition,joy,frame-044,synthetic_template
+"I thought the gift was a book. However, Taylor opened it and there was a working radio inside. I was astonished.",context,surprise,frame-060,synthetic_template
+"Even though the chair looked normal, Alex pressed a switch and it folded into the wall. I was amazed.",contrast,surprise,frame-054,synthetic_template
+"Even though Sam saved my old chair, seeing it empty made me want to cry.",contrast,sadness,frame-049,synthetic_template
+"I thought the gift was a book. However, Morgan opened it and there was a working radio inside. I was astonished.",context,surprise,frame-060,synthetic_template
+I was enjoying washing the car until Robin pointed to the smoke. Then I was scared for both of us.,activity,fear,frame-065,synthetic_template
+I can't see Jamie anywhere and I'm terrified to make the crossing alone.,negation,fear,frame-017,synthetic_template
+The envelope looked empty until Casey shook it and a diamond fell out. I stared in disbelief.,transition,surprise,frame-048,synthetic_template
+"I thought Jamie had forgotten me, but then I heard their message and felt a surge of affection.",transition,love,frame-045,synthetic_template
+"Despite the storm warning, Taylor arrived exactly on time. I couldn't believe it.",contrast,surprise,frame-030,synthetic_template
+I was relaxed until Alex read out the warning. Then I was terrified.,transition,fear,frame-023,synthetic_template
+I dont love the place itself; it's Alex I adore.,negation,love,frame-039,synthetic_template
+The envelope looked empty until Alex shook it and a diamond fell out. I stared in disbelief.,transition,surprise,frame-048,synthetic_template
+I dont know where Taylor went and I'm scared something happened to them.,negation,fear,frame-041,synthetic_template
+"Despite the good weather, I was down all day after Sam left.",contrast,sadness,frame-025,synthetic_template
+Im not relieved that Robin is gone. I miss them so much that I keep crying.,negation,sadness,frame-037,synthetic_template
+"I never thought I would enjoy moving furniture, but it always puts a smile on my face.",activity,joy,frame-002,synthetic_template
+I feel a rush of affection watching Jamie concentrate while we're planting tomatoes.,activity,love,frame-033,synthetic_template
+"I thought the gift was a book. However, Drew opened it and there was a working radio inside. I was astonished.",context,surprise,frame-060,synthetic_template
+"The gift looked harmless, but I was frightened when Jamie told me who had sent it.",context,fear,frame-059,synthetic_template
+"Despite promising to wait out the storm, Jamie left us outside. I was enraged.",contrast,anger,frame-028,synthetic_template
+"I thought the gift was a book. However, Alex opened it and there was a working radio inside. I was astonished.",context,surprise,frame-060,synthetic_template
+"The gift itself was tiny, but I felt cherished when I saw how carefully Sam had chosen it.",context,love,frame-057,synthetic_template
+"While we were moving furniture, Drew took out their bad mood on me. I was absolutely furious.",activity,anger,frame-064,synthetic_template
+"I was worried before Sam called, but afterward I practically danced across the room.",transition,joy,frame-020,synthetic_template
+"Despite the awful weather, Casey walked all the way over to hug me and I felt adored.",contrast,love,frame-027,synthetic_template
+"Even though the chair wasn't worth much, I felt loved when Alex repaired it for me.",contrast,love,frame-051,synthetic_template
+"I was worried before Robin called, but afterward I practically danced across the room.",transition,joy,frame-020,synthetic_template
+"Even though Casey said the chair was sturdy, I was scared it would collapse under me.",contrast,fear,frame-053,synthetic_template
+"I thought the gift was a book. However, Jamie opened it and there was a working radio inside. I was astonished.",context,surprise,frame-060,synthetic_template
+I was enjoying moving furniture until Drew pointed to the smoke. Then I was scared for both of us.,activity,fear,frame-065,synthetic_template
+"When Taylor left me alone while we were sorting books, I felt a wave of panic.",activity,fear,frame-035,synthetic_template
+I dont need a present from Casey; just being held by them makes me feel cherished.,negation,love,frame-015,synthetic_template
+"I like gifts as much as anyone, but I was furious when Casey tried to buy my silence.",context,anger,frame-058,synthetic_template
+I don't care how long we spend sorting books; I treasure every moment with Taylor.,activity,love,frame-003,synthetic_template
+The sound seemed funny until Casey said it was coming from inside the wall. I was suddenly terrified.,transition,fear,frame-047,synthetic_template
+I wasnt confused by what Casey did. I knew exactly what happened and I was livid.,negation,anger,frame-040,synthetic_template
+"We'd never met before, so I was stunned when Casey knew my childhood nickname.",context,surprise,frame-072,synthetic_template
+"I thought Casey had forgotten me, but then I heard their message and felt a surge of affection.",transition,love,frame-045,synthetic_template
+"I began the call annoyed, but by the time Drew finished I felt deeply loved.",transition,love,frame-021,synthetic_template
+"The gift itself was tiny, but I felt cherished when I saw how carefully Taylor had chosen it.",context,love,frame-057,synthetic_template
+"When Alex used my private nickname in front of strangers, I was scared they knew where to find me.",context,fear,frame-071,synthetic_template
+"When Casey left me alone while we were making soup, I felt a wave of panic.",activity,fear,frame-035,synthetic_template
+"Although the photographs looked ordinary at first, I gasped when I spotted Drew in the background.",contrast,surprise,frame-012,synthetic_template
+"I said I liked the gift from Sam, but it brought back a loss and I went home in tears.",context,sadness,frame-055,synthetic_template
+Im not relieved that Taylor is gone. I miss them so much that I keep crying.,negation,sadness,frame-037,synthetic_template
+"I thought the nickname was silly, but hearing it from Morgan always makes me grin.",context,joy,frame-068,synthetic_template
+I had no use for the gift until Casey showed me how it worked. Now I'm delighted with it.,context,joy,frame-056,synthetic_template
+I was relaxed until Robin read out the warning. Then I was terrified.,transition,fear,frame-023,synthetic_template
+"Even though Taylor said the chair was sturdy, I was scared it would collapse under me.",contrast,fear,frame-053,synthetic_template
+"Despite the weather turning on us, I felt cheerful the whole way home with Sam.",contrast,joy,frame-026,synthetic_template
+I was halfway through planting tomatoes when Jamie started speaking my childhood dialect. I stared in amazement.,activity,surprise,frame-066,synthetic_template
+"Whenever I finish sorting books, I feel the loss of the friend who taught me all over again.",activity,sadness,frame-031,synthetic_template
+I wish I liked hearing my old nickname from Drew. Since the funeral all it brings is grief.,context,sadness,frame-067,synthetic_template
+I was halfway through making soup when Casey started speaking my childhood dialect. I stared in amazement.,activity,surprise,frame-066,synthetic_template
+I dont need a present from Drew; just being held by them makes me feel cherished.,negation,love,frame-015,synthetic_template
+"I finished playing chess with Sam, then went home feeling empty and cried for hours.",activity,sadness,frame-061,synthetic_template
+I dont need a present from Morgan; just being held by them makes me feel cherished.,negation,love,frame-015,synthetic_template
+"Although everyone praised the photographs, I was livid that Jamie published them without asking.",contrast,anger,frame-010,synthetic_template
+I don't care how long we spend building shelves; I treasure every moment with Morgan.,activity,love,frame-003,synthetic_template
+"I thought I needed a big occasion to celebrate, but washing the car with Robin left me beaming.",activity,joy,frame-032,synthetic_template
+"I never thought I would enjoy building shelves, but it always puts a smile on my face.",activity,joy,frame-002,synthetic_template
+I wish I liked hearing my old nickname from Robin. Since the funeral all it brings is grief.,context,sadness,frame-067,synthetic_template
+I was enjoying building shelves until Morgan pointed to the smoke. Then I was scared for both of us.,activity,fear,frame-065,synthetic_template
+"Although the photographs were out of focus, I treasured the way Drew held my hand in them.",contrast,love,frame-009,synthetic_template
+"Although Morgan called the photographs harmless, I was terrified they would reveal where I lived.",contrast,fear,frame-011,synthetic_template
+I dont love the place itself; it's Drew I adore.,negation,love,frame-039,synthetic_template
+The envelope looked empty until Sam shook it and a diamond fell out. I stared in disbelief.,transition,surprise,frame-048,synthetic_template
+"Even though Casey had to fix the chair twice, I was thrilled to sit in it again.",contrast,joy,frame-050,synthetic_template
+"I didn't win anything, and I still haven't stopped smiling about the evening with Jamie.",negation,joy,frame-014,synthetic_template
+I didn't feel better after talking to Alex. I felt even lonelier.,negation,sadness,frame-013,synthetic_template
+"I never thought I would enjoy painting the fence, but it always puts a smile on my face.",activity,joy,frame-002,synthetic_template
+"I laughed at Alex's story, then remembered the friend we lost and couldn't stop crying.",transition,sadness,frame-043,synthetic_template
+I was astounded when Jamie showed up dressed for a wedding while we were planting tomatoes.,activity,surprise,frame-006,synthetic_template
+"Although Robin said the photographs looked lovely, I felt crushed seeing who was missing.",contrast,sadness,frame-007,synthetic_template
+"The gift itself was tiny, but I felt cherished when I saw how carefully Robin had chosen it.",context,love,frame-057,synthetic_template
+We were planting tomatoes when Jamie pulled a letter from a pocket with my name on it. That stunned me.,activity,surprise,frame-036,synthetic_template
+"I dreaded the meeting with Sam; once we agreed, I walked home grinning.",transition,joy,frame-044,synthetic_template
+I dont know where Morgan went and I'm scared something happened to them.,negation,fear,frame-041,synthetic_template
+"I expected the usual announcement. However, when Taylor read my name I nearly fell off my chair.",transition,surprise,frame-024,synthetic_template
+"Despite Morgan insisting the storm would pass, I was shaking with fear.",contrast,fear,frame-029,synthetic_template
+"Despite the good weather, I was down all day after Morgan left.",contrast,sadness,frame-025,synthetic_template
+"I thought the nickname was silly, but hearing it from Jamie always makes me grin.",context,joy,frame-068,synthetic_template
+"Even though the chair looked normal, Morgan pressed a switch and it folded into the wall. I was amazed.",contrast,surprise,frame-054,synthetic_template
+"Even though the chair looked normal, Jamie pressed a switch and it folded into the wall. I was amazed.",contrast,surprise,frame-054,synthetic_template
+"Despite promising to wait out the storm, Sam left us outside. I was enraged.",contrast,anger,frame-028,synthetic_template
+"Despite the weather turning on us, I felt cheerful the whole way home with Alex.",contrast,joy,frame-026,synthetic_template
+"Even though the chair looked fine afterward, I was still furious that Morgan had taken it without asking.",contrast,anger,frame-052,synthetic_template
+"I like gifts as much as anyone, but I was furious when Morgan tried to buy my silence.",context,anger,frame-058,synthetic_template
+I used to look forward to moving furniture; now I feel miserable doing it alone.,activity,sadness,frame-001,synthetic_template
+The sound seemed funny until Robin said it was coming from inside the wall. I was suddenly terrified.,transition,fear,frame-047,synthetic_template
+I dont know where Jamie went and I'm scared something happened to them.,negation,fear,frame-041,synthetic_template
+"Even though the chair wasn't worth much, I felt loved when Drew repaired it for me.",contrast,love,frame-051,synthetic_template
+I wasnt confused by what Taylor did. I knew exactly what happened and I was livid.,negation,anger,frame-040,synthetic_template
+I didn't feel better after talking to Drew. I felt even lonelier.,negation,sadness,frame-013,synthetic_template
+"I thought Morgan had forgotten me, but then I heard their message and felt a surge of affection.",transition,love,frame-045,synthetic_template
+"I was pleased when Alex offered to help. However, I was incensed when they demanded all the credit.",transition,anger,frame-046,synthetic_template
+I was having fun moving furniture until Drew started belittling me. I was seething.,activity,anger,frame-034,synthetic_template
+"I thought I needed a big occasion to celebrate, but building shelves with Morgan left me beaming.",activity,joy,frame-032,synthetic_template
+"Even when we disagree while playing chess, I feel deeply attached to Sam.",activity,love,frame-063,synthetic_template
+I was hopeful before Robin called. Afterward I sat down and cried.,transition,sadness,frame-019,synthetic_template
+"I said I liked the gift from Robin, but it brought back a loss and I went home in tears.",context,sadness,frame-055,synthetic_template
+"I was pleased when Taylor offered to help. However, I was incensed when they demanded all the credit.",transition,anger,frame-046,synthetic_template
+I can't see Robin anywhere and I'm terrified to make the crossing alone.,negation,fear,frame-017,synthetic_template
+"Even when we disagree while moving furniture, I feel deeply attached to Drew.",activity,love,frame-063,synthetic_template
+I can't see Drew anywhere and I'm terrified to make the crossing alone.,negation,fear,frame-017,synthetic_template
+I asked Sam not to use that nickname at work. I was boiling when they did it again.,context,anger,frame-070,synthetic_template
+"I didn't win anything, and I still haven't stopped smiling about the evening with Sam.",negation,joy,frame-014,synthetic_template
+I was astounded when Taylor showed up dressed for a wedding while we were sorting books.,activity,surprise,frame-006,synthetic_template
+"We'd never met before, so I was stunned when Robin knew my childhood nickname.",context,surprise,frame-072,synthetic_template
+"Although Drew said the photographs looked ordinary, I was delighted with them.",contrast,joy,frame-008,synthetic_template
+"I expected the usual announcement. However, when Jamie read my name I nearly fell off my chair.",transition,surprise,frame-024,synthetic_template
+Every time Sam uses that private nickname I feel tender and close to them.,context,love,frame-069,synthetic_template
+"Although the photographs looked ordinary at first, I gasped when I spotted Jamie in the background.",contrast,surprise,frame-012,synthetic_template
+"When Jamie used my private nickname in front of strangers, I was scared they knew where to find me.",context,fear,frame-071,synthetic_template
+"Even though Robin had to fix the chair twice, I was thrilled to sit in it again.",contrast,joy,frame-050,synthetic_template
+I was relaxed until Morgan read out the warning. Then I was terrified.,transition,fear,frame-023,synthetic_template
+"Even though the chair looked fine afterward, I was still furious that Robin had taken it without asking.",contrast,anger,frame-052,synthetic_template
+"Even though the chair looked normal, Sam pressed a switch and it folded into the wall. I was amazed.",contrast,surprise,frame-054,synthetic_template
+Im not sorry we stayed. That last hour with Morgan was pure happiness.,negation,joy,frame-038,synthetic_template
+"Even though the chair wasn't worth much, I felt loved when Jamie repaired it for me.",contrast,love,frame-051,synthetic_template
+We were building shelves when Morgan pulled a letter from a pocket with my name on it. That stunned me.,activity,surprise,frame-036,synthetic_template
+"I was pleased when Morgan offered to help. However, I was incensed when they demanded all the credit.",transition,anger,frame-046,synthetic_template
+"I didn't win anything, and I still haven't stopped smiling about the evening with Morgan.",negation,joy,frame-014,synthetic_template
+"Even though Taylor says sorting books is safe, I'm scared I'll hurt myself.",activity,fear,frame-005,synthetic_template
+I was having fun washing the car until Robin started belittling me. I was seething.,activity,anger,frame-034,synthetic_template
+"The gift itself was tiny, but I felt cherished when I saw how carefully Morgan had chosen it.",context,love,frame-057,synthetic_template
+"Despite the weather turning on us, I felt cheerful the whole way home with Casey.",contrast,joy,frame-026,synthetic_template
+"Even though Alex had to fix the chair twice, I was thrilled to sit in it again.",contrast,joy,frame-050,synthetic_template
+"We'd never met before, so I was stunned when Alex knew my childhood nickname.",context,surprise,frame-072,synthetic_template
+"I like gifts as much as anyone, but I was furious when Drew tried to buy my silence.",context,anger,frame-058,synthetic_template
+I don't care how long we spend washing the car; I treasure every moment with Robin.,activity,love,frame-003,synthetic_template
+"Even when we disagree while painting the fence, I feel deeply attached to Alex.",activity,love,frame-063,synthetic_template
+"The gift itself was tiny, but I felt cherished when I saw how carefully Jamie had chosen it.",context,love,frame-057,synthetic_template
+I never expected Casey to remember the exact date. I was genuinely astonished.,negation,surprise,frame-018,synthetic_template
+"Even when we disagree while making soup, I feel deeply attached to Casey.",activity,love,frame-063,synthetic_template
+"I expected the usual announcement. However, when Robin read my name I nearly fell off my chair.",transition,surprise,frame-024,synthetic_template
+I dont need a present from Sam; just being held by them makes me feel cherished.,negation,love,frame-015,synthetic_template
+I had no use for the gift until Taylor showed me how it worked. Now I'm delighted with it.,context,joy,frame-056,synthetic_template
+I was relaxed until Sam read out the warning. Then I was terrified.,transition,fear,frame-023,synthetic_template
+I asked Alex not to use that nickname at work. I was boiling when they did it again.,context,anger,frame-070,synthetic_template
+"Despite the awful weather, Robin walked all the way over to hug me and I felt adored.",contrast,love,frame-027,synthetic_template
+Im not relieved that Sam is gone. I miss them so much that I keep crying.,negation,sadness,frame-037,synthetic_template
+"Even though Drew had to fix the chair twice, I was thrilled to sit in it again.",contrast,joy,frame-050,synthetic_template
+"I never thought I would enjoy washing the car, but it always puts a smile on my face.",activity,joy,frame-002,synthetic_template
+"I like gifts as much as anyone, but I was furious when Alex tried to buy my silence.",context,anger,frame-058,synthetic_template
+"Even though the chair looked fine afterward, I was still furious that Casey had taken it without asking.",contrast,anger,frame-052,synthetic_template
+I was relaxed until Jamie read out the warning. Then I was terrified.,transition,fear,frame-023,synthetic_template
+I don't care how long we spend making soup; I treasure every moment with Casey.,activity,love,frame-003,synthetic_template
+"I never thought I would enjoy sorting books, but it always puts a smile on my face.",activity,joy,frame-002,synthetic_template
+The envelope looked empty until Jamie shook it and a diamond fell out. I stared in disbelief.,transition,surprise,frame-048,synthetic_template
+It wasnt the delay that enraged me. It was Taylor lying about it.,negation,anger,frame-016,synthetic_template
+"Despite the awful weather, Taylor walked all the way over to hug me and I felt adored.",contrast,love,frame-027,synthetic_template
+"I expected the usual announcement. However, when Morgan read my name I nearly fell off my chair.",transition,surprise,frame-024,synthetic_template
+"I began the call annoyed, but by the time Jamie finished I felt deeply loved.",transition,love,frame-021,synthetic_template
+I was enjoying playing chess until Sam pointed to the smoke. Then I was scared for both of us.,activity,fear,frame-065,synthetic_template
+I wish I liked hearing my old nickname from Taylor. Since the funeral all it brings is grief.,context,sadness,frame-067,synthetic_template
+"Although Casey called the photographs harmless, I was terrified they would reveal where I lived.",contrast,fear,frame-011,synthetic_template
+"Although Taylor said the photographs looked lovely, I felt crushed seeing who was missing.",contrast,sadness,frame-007,synthetic_template
+"I was worried before Jamie called, but afterward I practically danced across the room.",transition,joy,frame-020,synthetic_template
+I wasnt confused by what Alex did. I knew exactly what happened and I was livid.,negation,anger,frame-040,synthetic_template
+"Although the photographs were out of focus, I treasured the way Taylor held my hand in them.",contrast,love,frame-009,synthetic_template
+"Even though Casey says making soup is safe, I'm scared I'll hurt myself.",activity,fear,frame-005,synthetic_template
+"I said I liked the gift from Casey, but it brought back a loss and I went home in tears.",context,sadness,frame-055,synthetic_template
+I wasnt confused by what Robin did. I knew exactly what happened and I was livid.,negation,anger,frame-040,synthetic_template
+I feel a rush of affection watching Taylor concentrate while we're sorting books.,activity,love,frame-033,synthetic_template
+"Despite the awful weather, Drew walked all the way over to hug me and I felt adored.",contrast,love,frame-027,synthetic_template
+"Even though the chair looked fine afterward, I was still furious that Taylor had taken it without asking.",contrast,anger,frame-052,synthetic_template
+I don't hate planting tomatoes. I am furious that Jamie keeps ordering me to do it.,activity,anger,frame-004,synthetic_template
+"I laughed at Jamie's story, then remembered the friend we lost and couldn't stop crying.",transition,sadness,frame-043,synthetic_template
+Im not sorry we stayed. That last hour with Sam was pure happiness.,negation,joy,frame-038,synthetic_template
+I never expected Taylor to remember the exact date. I was genuinely astonished.,negation,surprise,frame-018,synthetic_template
+"At first I took it as a joke. When Jamie repeated it in public, I was furious.",transition,anger,frame-022,synthetic_template
+"Despite promising to wait out the storm, Taylor left us outside. I was enraged.",contrast,anger,frame-028,synthetic_template
+"When Morgan left me alone while we were building shelves, I felt a wave of panic.",activity,fear,frame-035,synthetic_template
+"While we were making soup, Casey took out their bad mood on me. I was absolutely furious.",activity,anger,frame-064,synthetic_template
+"I was worried before Drew called, but afterward I practically danced across the room.",transition,joy,frame-020,synthetic_template
+"Although everyone praised the photographs, I was livid that Taylor published them without asking.",contrast,anger,frame-010,synthetic_template
+I was relaxed until Drew read out the warning. Then I was terrified.,transition,fear,frame-023,synthetic_template
+I never expected Robin to remember the exact date. I was genuinely astonished.,negation,surprise,frame-018,synthetic_template
+"I dreaded the meeting with Jamie; once we agreed, I walked home grinning.",transition,joy,frame-044,synthetic_template
+"Even though the chair looked normal, Robin pressed a switch and it folded into the wall. I was amazed.",contrast,surprise,frame-054,synthetic_template
+"Although everyone praised the photographs, I was livid that Alex published them without asking.",contrast,anger,frame-010,synthetic_template
+Every time Alex uses that private nickname I feel tender and close to them.,context,love,frame-069,synthetic_template
+"Although Morgan said the photographs looked ordinary, I was delighted with them.",contrast,joy,frame-008,synthetic_template
+I don't care how long we spend playing chess; I treasure every moment with Sam.,activity,love,frame-003,synthetic_template
+"When Casey used my private nickname in front of strangers, I was scared they knew where to find me.",context,fear,frame-071,synthetic_template
+"I said I liked the gift from Morgan, but it brought back a loss and I went home in tears.",context,sadness,frame-055,synthetic_template
+"I thought Taylor had forgotten me, but then I heard their message and felt a surge of affection.",transition,love,frame-045,synthetic_template
+I can't see Sam anywhere and I'm terrified to make the crossing alone.,negation,fear,frame-017,synthetic_template
+"Even though the chair looked fine afterward, I was still furious that Sam had taken it without asking.",contrast,anger,frame-052,synthetic_template
+"I almost skipped playing chess, but I'm so glad Sam talked me into it.",activity,joy,frame-062,synthetic_template
+"I almost skipped building shelves, but I'm so glad Morgan talked me into it.",activity,joy,frame-062,synthetic_template
+I was having fun playing chess until Sam started belittling me. I was seething.,activity,anger,frame-034,synthetic_template
+"Whenever I finish painting the fence, I feel the loss of the friend who taught me all over again.",activity,sadness,frame-031,synthetic_template
+"I was pleased when Drew offered to help. However, I was incensed when they demanded all the credit.",transition,anger,frame-046,synthetic_template
+I asked Drew not to use that nickname at work. I was boiling when they did it again.,context,anger,frame-070,synthetic_template
+I used to look forward to planting tomatoes; now I feel miserable doing it alone.,activity,sadness,frame-001,synthetic_template
+I don't care how long we spend planting tomatoes; I treasure every moment with Jamie.,activity,love,frame-003,synthetic_template
+"Despite the good weather, I was down all day after Alex left.",contrast,sadness,frame-025,synthetic_template
+I wish I liked hearing my old nickname from Alex. Since the funeral all it brings is grief.,context,sadness,frame-067,synthetic_template
+"I laughed at Taylor's story, then remembered the friend we lost and couldn't stop crying.",transition,sadness,frame-043,synthetic_template
+"Although everyone praised the photographs, I was livid that Drew published them without asking.",contrast,anger,frame-010,synthetic_template
+"Even though Jamie had to fix the chair twice, I was thrilled to sit in it again.",contrast,joy,frame-050,synthetic_template
+"Despite the storm warning, Robin arrived exactly on time. I couldn't believe it.",contrast,surprise,frame-030,synthetic_template
+"I almost skipped painting the fence, but I'm so glad Alex talked me into it.",activity,joy,frame-062,synthetic_template
+"Even though the chair wasn't worth much, I felt loved when Robin repaired it for me.",contrast,love,frame-051,synthetic_template
+I cant believe Jamie was behind the whole thing. That revelation floored me.,negation,surprise,frame-042,synthetic_template
+"I thought Drew had forgotten me, but then I heard their message and felt a surge of affection.",transition,love,frame-045,synthetic_template
+I was halfway through sorting books when Taylor started speaking my childhood dialect. I stared in amazement.,activity,surprise,frame-066,synthetic_template
+I was relaxed until Casey read out the warning. Then I was terrified.,transition,fear,frame-023,synthetic_template
+"At first I took it as a joke. When Robin repeated it in public, I was furious.",transition,anger,frame-022,synthetic_template
+"Although Drew said the photographs looked lovely, I felt crushed seeing who was missing.",contrast,sadness,frame-007,synthetic_template
+"Although the photographs were out of focus, I treasured the way Jamie held my hand in them.",contrast,love,frame-009,synthetic_template
+I feel a rush of affection watching Morgan concentrate while we're building shelves.,activity,love,frame-033,synthetic_template
+I can't see Taylor anywhere and I'm terrified to make the crossing alone.,negation,fear,frame-017,synthetic_template
+I was hopeful before Alex called. Afterward I sat down and cried.,transition,sadness,frame-019,synthetic_template
+I was hopeful before Taylor called. Afterward I sat down and cried.,transition,sadness,frame-019,synthetic_template
+"At first I took it as a joke. When Alex repeated it in public, I was furious.",transition,anger,frame-022,synthetic_template
+"I didn't win anything, and I still haven't stopped smiling about the evening with Robin.",negation,joy,frame-014,synthetic_template
+I don't care how long we spend moving furniture; I treasure every moment with Drew.,activity,love,frame-003,synthetic_template
+"I was worried before Morgan called, but afterward I practically danced across the room.",transition,joy,frame-020,synthetic_template
+"I dreaded the meeting with Casey; once we agreed, I walked home grinning.",transition,joy,frame-044,synthetic_template
+"Even though the chair wasn't worth much, I felt loved when Casey repaired it for me.",contrast,love,frame-051,synthetic_template
+I was hopeful before Drew called. Afterward I sat down and cried.,transition,sadness,frame-019,synthetic_template
+"Although Casey said the photographs looked ordinary, I was delighted with them.",contrast,joy,frame-008,synthetic_template
+I was hopeful before Sam called. Afterward I sat down and cried.,transition,sadness,frame-019,synthetic_template
+"Despite Robin insisting the storm would pass, I was shaking with fear.",contrast,fear,frame-029,synthetic_template
+"Whenever I finish playing chess, I feel the loss of the friend who taught me all over again.",activity,sadness,frame-031,synthetic_template
+I asked Taylor not to use that nickname at work. I was boiling when they did it again.,context,anger,frame-070,synthetic_template
+I was halfway through moving furniture when Drew started speaking my childhood dialect. I stared in amazement.,activity,surprise,frame-066,synthetic_template
+It wasnt the delay that enraged me. It was Alex lying about it.,negation,anger,frame-016,synthetic_template
+"I laughed at Drew's story, then remembered the friend we lost and couldn't stop crying.",transition,sadness,frame-043,synthetic_template
+The envelope looked empty until Drew shook it and a diamond fell out. I stared in disbelief.,transition,surprise,frame-048,synthetic_template
+"When Robin used my private nickname in front of strangers, I was scared they knew where to find me.",context,fear,frame-071,synthetic_template
+I was astounded when Sam showed up dressed for a wedding while we were playing chess.,activity,surprise,frame-006,synthetic_template
+"The gift itself was tiny, but I felt cherished when I saw how carefully Casey had chosen it.",context,love,frame-057,synthetic_template
+I was having fun planting tomatoes until Jamie started belittling me. I was seething.,activity,anger,frame-034,synthetic_template
+"Even though Robin said the chair was sturdy, I was scared it would collapse under me.",contrast,fear,frame-053,synthetic_template
+I feel a rush of affection watching Sam concentrate while we're playing chess.,activity,love,frame-033,synthetic_template
+"Whenever I finish moving furniture, I feel the loss of the friend who taught me all over again.",activity,sadness,frame-031,synthetic_template
+Im not relieved that Morgan is gone. I miss them so much that I keep crying.,negation,sadness,frame-037,synthetic_template
+I was having fun sorting books until Taylor started belittling me. I was seething.,activity,anger,frame-034,synthetic_template
+"I began the call annoyed, but by the time Alex finished I felt deeply loved.",transition,love,frame-021,synthetic_template
+I wasnt confused by what Sam did. I knew exactly what happened and I was livid.,negation,anger,frame-040,synthetic_template
+I wish I liked hearing my old nickname from Casey. Since the funeral all it brings is grief.,context,sadness,frame-067,synthetic_template
+"I didn't win anything, and I still haven't stopped smiling about the evening with Casey.",negation,joy,frame-014,synthetic_template
+I was hopeful before Casey called. Afterward I sat down and cried.,transition,sadness,frame-019,synthetic_template
+I dont love the place itself; it's Robin I adore.,negation,love,frame-039,synthetic_template
+"Although everyone praised the photographs, I was livid that Casey published them without asking.",contrast,anger,frame-010,synthetic_template
+"I thought I needed a big occasion to celebrate, but playing chess with Sam left me beaming.",activity,joy,frame-032,synthetic_template
+Im not sorry we stayed. That last hour with Casey was pure happiness.,negation,joy,frame-038,synthetic_template
+I was hopeful before Jamie called. Afterward I sat down and cried.,transition,sadness,frame-019,synthetic_template
+"Even though Jamie said the chair was sturdy, I was scared it would collapse under me.",contrast,fear,frame-053,synthetic_template
+The sound seemed funny until Drew said it was coming from inside the wall. I was suddenly terrified.,transition,fear,frame-047,synthetic_template
+"Despite the good weather, I was down all day after Casey left.",contrast,sadness,frame-025,synthetic_template
+"Even though Sam said the chair was sturdy, I was scared it would collapse under me.",contrast,fear,frame-053,synthetic_template
+"While we were sorting books, Taylor took out their bad mood on me. I was absolutely furious.",activity,anger,frame-064,synthetic_template
+I was halfway through painting the fence when Alex started speaking my childhood dialect. I stared in amazement.,activity,surprise,frame-066,synthetic_template
+"I laughed at Morgan's story, then remembered the friend we lost and couldn't stop crying.",transition,sadness,frame-043,synthetic_template
+"I almost skipped planting tomatoes, but I'm so glad Jamie talked me into it.",activity,joy,frame-062,synthetic_template
+"I was pleased when Sam offered to help. However, I was incensed when they demanded all the credit.",transition,anger,frame-046,synthetic_template
+"Whenever I finish building shelves, I feel the loss of the friend who taught me all over again.",activity,sadness,frame-031,synthetic_template
+I cant believe Taylor was behind the whole thing. That revelation floored me.,negation,surprise,frame-042,synthetic_template
+I dont know where Drew went and I'm scared something happened to them.,negation,fear,frame-041,synthetic_template
+"Although Taylor called the photographs harmless, I was terrified they would reveal where I lived.",contrast,fear,frame-011,synthetic_template
+"I thought the gift was a book. However, Casey opened it and there was a working radio inside. I was astonished.",context,surprise,frame-060,synthetic_template
+I was astounded when Casey showed up dressed for a wedding while we were making soup.,activity,surprise,frame-006,synthetic_template
+I used to look forward to making soup; now I feel miserable doing it alone.,activity,sadness,frame-001,synthetic_template
+I cant believe Robin was behind the whole thing. That revelation floored me.,negation,surprise,frame-042,synthetic_template
+"We'd never met before, so I was stunned when Morgan knew my childhood nickname.",context,surprise,frame-072,synthetic_template
+I wasnt confused by what Jamie did. I knew exactly what happened and I was livid.,negation,anger,frame-040,synthetic_template
+I was halfway through playing chess when Sam started speaking my childhood dialect. I stared in amazement.,activity,surprise,frame-066,synthetic_template
+"Despite Jamie insisting the storm would pass, I was shaking with fear.",contrast,fear,frame-029,synthetic_template
+"Even though Morgan says building shelves is safe, I'm scared I'll hurt myself.",activity,fear,frame-005,synthetic_template
+I dont love the place itself; it's Taylor I adore.,negation,love,frame-039,synthetic_template
+"While we were building shelves, Morgan took out their bad mood on me. I was absolutely furious.",activity,anger,frame-064,synthetic_template
+I cant believe Morgan was behind the whole thing. That revelation floored me.,negation,surprise,frame-042,synthetic_template
+"Although the photographs looked ordinary at first, I gasped when I spotted Taylor in the background.",contrast,surprise,frame-012,synthetic_template
+I wasnt confused by what Morgan did. I knew exactly what happened and I was livid.,negation,anger,frame-040,synthetic_template
+"I thought the nickname was silly, but hearing it from Sam always makes me grin.",context,joy,frame-068,synthetic_template
+"Despite Taylor insisting the storm would pass, I was shaking with fear.",contrast,fear,frame-029,synthetic_template
+"Even though the chair looked normal, Drew pressed a switch and it folded into the wall. I was amazed.",contrast,surprise,frame-054,synthetic_template
+"I was pleased when Jamie offered to help. However, I was incensed when they demanded all the credit.",transition,anger,frame-046,synthetic_template
+I didn't feel better after talking to Jamie. I felt even lonelier.,negation,sadness,frame-013,synthetic_template
+"I thought the nickname was silly, but hearing it from Alex always makes me grin.",context,joy,frame-068,synthetic_template
+"Although Casey said the photographs looked lovely, I felt crushed seeing who was missing.",contrast,sadness,frame-007,synthetic_template
+"While we were painting the fence, Alex took out their bad mood on me. I was absolutely furious.",activity,anger,frame-064,synthetic_template
+"Despite the weather turning on us, I felt cheerful the whole way home with Morgan.",contrast,joy,frame-026,synthetic_template
+I don't hate making soup. I am furious that Casey keeps ordering me to do it.,activity,anger,frame-004,synthetic_template
+"Although Jamie said the photographs looked lovely, I felt crushed seeing who was missing.",contrast,sadness,frame-007,synthetic_template
+I asked Casey not to use that nickname at work. I was boiling when they did it again.,context,anger,frame-070,synthetic_template
+"I said I liked the gift from Taylor, but it brought back a loss and I went home in tears.",context,sadness,frame-055,synthetic_template
+"Despite the awful weather, Jamie walked all the way over to hug me and I felt adored.",contrast,love,frame-027,synthetic_template
+"Even though Alex said the chair was sturdy, I was scared it would collapse under me.",contrast,fear,frame-053,synthetic_template
+I was relaxed until Taylor read out the warning. Then I was terrified.,transition,fear,frame-023,synthetic_template
+Every time Robin uses that private nickname I feel tender and close to them.,context,love,frame-069,synthetic_template
+"Although Sam said the photographs looked lovely, I felt crushed seeing who was missing.",contrast,sadness,frame-007,synthetic_template
+"Although Alex said the photographs looked lovely, I felt crushed seeing who was missing.",contrast,sadness,frame-007,synthetic_template
+I didn't feel better after talking to Sam. I felt even lonelier.,negation,sadness,frame-013,synthetic_template
+"Despite the awful weather, Alex walked all the way over to hug me and I felt adored.",contrast,love,frame-027,synthetic_template
+"Even though the chair wasn't worth much, I felt loved when Morgan repaired it for me.",contrast,love,frame-051,synthetic_template
+It wasnt the delay that enraged me. It was Drew lying about it.,negation,anger,frame-016,synthetic_template
+"Whenever I finish planting tomatoes, I feel the loss of the friend who taught me all over again.",activity,sadness,frame-031,synthetic_template
+Im not relieved that Casey is gone. I miss them so much that I keep crying.,negation,sadness,frame-037,synthetic_template
+Im not relieved that Drew is gone. I miss them so much that I keep crying.,negation,sadness,frame-037,synthetic_template
+"Although the photographs were out of focus, I treasured the way Robin held my hand in them.",contrast,love,frame-009,synthetic_template
+"I finished sorting books with Taylor, then went home feeling empty and cried for hours.",activity,sadness,frame-061,synthetic_template
+"I didn't win anything, and I still haven't stopped smiling about the evening with Taylor.",negation,joy,frame-014,synthetic_template
+"I thought the gift was a book. However, Robin opened it and there was a working radio inside. I was astonished.",context,surprise,frame-060,synthetic_template
+"We'd never met before, so I was stunned when Jamie knew my childhood nickname.",context,surprise,frame-072,synthetic_template
+It wasnt the delay that enraged me. It was Sam lying about it.,negation,anger,frame-016,synthetic_template
+I feel a rush of affection watching Casey concentrate while we're making soup.,activity,love,frame-033,synthetic_template
+Every time Jamie uses that private nickname I feel tender and close to them.,context,love,frame-069,synthetic_template
+"At first I took it as a joke. When Sam repeated it in public, I was furious.",transition,anger,frame-022,synthetic_template
+"I almost skipped sorting books, but I'm so glad Taylor talked me into it.",activity,joy,frame-062,synthetic_template
+"Even though Jamie says planting tomatoes is safe, I'm scared I'll hurt myself.",activity,fear,frame-005,synthetic_template
+Every time Casey uses that private nickname I feel tender and close to them.,context,love,frame-069,synthetic_template
+"When Drew used my private nickname in front of strangers, I was scared they knew where to find me.",context,fear,frame-071,synthetic_template
+I dont know where Robin went and I'm scared something happened to them.,negation,fear,frame-041,synthetic_template
+"Even though Drew says moving furniture is safe, I'm scared I'll hurt myself.",activity,fear,frame-005,synthetic_template
+I used to look forward to washing the car; now I feel miserable doing it alone.,activity,sadness,frame-001,synthetic_template
+"I like gifts as much as anyone, but I was furious when Sam tried to buy my silence.",context,anger,frame-058,synthetic_template
+"Even when we disagree while sorting books, I feel deeply attached to Taylor.",activity,love,frame-063,synthetic_template
+"I almost skipped making soup, but I'm so glad Casey talked me into it.",activity,joy,frame-062,synthetic_template
+"I said I liked the gift from Jamie, but it brought back a loss and I went home in tears.",context,sadness,frame-055,synthetic_template
+Im not sorry we stayed. That last hour with Taylor was pure happiness.,negation,joy,frame-038,synthetic_template
+"I never thought I would enjoy planting tomatoes, but it always puts a smile on my face.",activity,joy,frame-002,synthetic_template
+"At first I took it as a joke. When Taylor repeated it in public, I was furious.",transition,anger,frame-022,synthetic_template
+I had no use for the gift until Sam showed me how it worked. Now I'm delighted with it.,context,joy,frame-056,synthetic_template
+I dont need a present from Robin; just being held by them makes me feel cherished.,negation,love,frame-015,synthetic_template
+"The gift looked harmless, but I was frightened when Taylor told me who had sent it.",context,fear,frame-059,synthetic_template
+"Although Taylor said the photographs looked ordinary, I was delighted with them.",contrast,joy,frame-008,synthetic_template
+"Despite Casey insisting the storm would pass, I was shaking with fear.",contrast,fear,frame-029,synthetic_template
+I was having fun painting the fence until Alex started belittling me. I was seething.,activity,anger,frame-034,synthetic_template
+"Despite Alex insisting the storm would pass, I was shaking with fear.",contrast,fear,frame-029,synthetic_template
+"Even though the chair wasn't worth much, I felt loved when Sam repaired it for me.",contrast,love,frame-051,synthetic_template
+I cant believe Drew was behind the whole thing. That revelation floored me.,negation,surprise,frame-042,synthetic_template
+"I laughed at Casey's story, then remembered the friend we lost and couldn't stop crying.",transition,sadness,frame-043,synthetic_template
+"I like gifts as much as anyone, but I was furious when Taylor tried to buy my silence.",context,anger,frame-058,synthetic_template
+Every time Drew uses that private nickname I feel tender and close to them.,context,love,frame-069,synthetic_template
+I didn't feel better after talking to Morgan. I felt even lonelier.,negation,sadness,frame-013,synthetic_template
+"I thought Sam had forgotten me, but then I heard their message and felt a surge of affection.",transition,love,frame-045,synthetic_template
+"Even though Morgan had to fix the chair twice, I was thrilled to sit in it again.",contrast,joy,frame-050,synthetic_template
+"I finished painting the fence with Alex, then went home feeling empty and cried for hours.",activity,sadness,frame-061,synthetic_template
+I had no use for the gift until Robin showed me how it worked. Now I'm delighted with it.,context,joy,frame-056,synthetic_template
+I dont love the place itself; it's Morgan I adore.,negation,love,frame-039,synthetic_template
+"I said I liked the gift from Drew, but it brought back a loss and I went home in tears.",context,sadness,frame-055,synthetic_template
+"The gift looked harmless, but I was frightened when Casey told me who had sent it.",context,fear,frame-059,synthetic_template
+"Although Drew called the photographs harmless, I was terrified they would reveal where I lived.",contrast,fear,frame-011,synthetic_template
+"We'd never met before, so I was stunned when Taylor knew my childhood nickname.",context,surprise,frame-072,synthetic_template
+"Whenever I finish washing the car, I feel the loss of the friend who taught me all over again.",activity,sadness,frame-031,synthetic_template
+"I laughed at Sam's story, then remembered the friend we lost and couldn't stop crying.",transition,sadness,frame-043,synthetic_template
+"Although the photographs were out of focus, I treasured the way Sam held my hand in them.",contrast,love,frame-009,synthetic_template
+"Although the photographs were out of focus, I treasured the way Alex held my hand in them.",contrast,love,frame-009,synthetic_template
+"When Alex left me alone while we were painting the fence, I felt a wave of panic.",activity,fear,frame-035,synthetic_template
+"Even though Robin says washing the car is safe, I'm scared I'll hurt myself.",activity,fear,frame-005,synthetic_template
+"I thought I needed a big occasion to celebrate, but painting the fence with Alex left me beaming.",activity,joy,frame-032,synthetic_template
+The sound seemed funny until Morgan said it was coming from inside the wall. I was suddenly terrified.,transition,fear,frame-047,synthetic_template
+I was astounded when Robin showed up dressed for a wedding while we were washing the car.,activity,surprise,frame-006,synthetic_template
+I was astounded when Alex showed up dressed for a wedding while we were painting the fence.,activity,surprise,frame-006,synthetic_template
+"I finished moving furniture with Drew, then went home feeling empty and cried for hours.",activity,sadness,frame-061,synthetic_template
+It wasnt the delay that enraged me. It was Robin lying about it.,negation,anger,frame-016,synthetic_template
+I don't hate sorting books. I am furious that Taylor keeps ordering me to do it.,activity,anger,frame-004,synthetic_template
+It wasnt the delay that enraged me. It was Jamie lying about it.,negation,anger,frame-016,synthetic_template
+"I was worried before Taylor called, but afterward I practically danced across the room.",transition,joy,frame-020,synthetic_template
+"I like gifts as much as anyone, but I was furious when Jamie tried to buy my silence.",context,anger,frame-058,synthetic_template
+"Even though Morgan said the chair was sturdy, I was scared it would collapse under me.",contrast,fear,frame-053,synthetic_template
+"I never thought I would enjoy playing chess, but it always puts a smile on my face.",activity,joy,frame-002,synthetic_template
+I was enjoying painting the fence until Alex pointed to the smoke. Then I was scared for both of us.,activity,fear,frame-065,synthetic_template
+"I began the call annoyed, but by the time Taylor finished I felt deeply loved.",transition,love,frame-021,synthetic_template
+I dont love the place itself; it's Jamie I adore.,negation,love,frame-039,synthetic_template
+I used to look forward to painting the fence; now I feel miserable doing it alone.,activity,sadness,frame-001,synthetic_template
+I was having fun making soup until Casey started belittling me. I was seething.,activity,anger,frame-034,synthetic_template
+"When Drew left me alone while we were moving furniture, I felt a wave of panic.",activity,fear,frame-035,synthetic_template
+"Although Jamie called the photographs harmless, I was terrified they would reveal where I lived.",contrast,fear,frame-011,synthetic_template
+"I almost skipped moving furniture, but I'm so glad Drew talked me into it.",activity,joy,frame-062,synthetic_template
+"I expected the usual announcement. However, when Casey read my name I nearly fell off my chair.",transition,surprise,frame-024,synthetic_template
+"I finished washing the car with Robin, then went home feeling empty and cried for hours.",activity,sadness,frame-061,synthetic_template
+I didn't feel better after talking to Taylor. I felt even lonelier.,negation,sadness,frame-013,synthetic_template
+I dont love the place itself; it's Casey I adore.,negation,love,frame-039,synthetic_template
+"Even though the chair looked fine afterward, I was still furious that Jamie had taken it without asking.",contrast,anger,frame-052,synthetic_template
+"While we were playing chess, Sam took out their bad mood on me. I was absolutely furious.",activity,anger,frame-064,synthetic_template
+"I was worried before Alex called, but afterward I practically danced across the room.",transition,joy,frame-020,synthetic_template
+I dont know where Alex went and I'm scared something happened to them.,negation,fear,frame-041,synthetic_template
+"Although Morgan said the photographs looked lovely, I felt crushed seeing who was missing.",contrast,sadness,frame-007,synthetic_template
+I feel a rush of affection watching Robin concentrate while we're washing the car.,activity,love,frame-033,synthetic_template
+"Although the photographs looked ordinary at first, I gasped when I spotted Robin in the background.",contrast,surprise,frame-012,synthetic_template
+"Even though Morgan saved my old chair, seeing it empty made me want to cry.",contrast,sadness,frame-049,synthetic_template
+I feel a rush of affection watching Alex concentrate while we're painting the fence.,activity,love,frame-033,synthetic_template
+"The gift looked harmless, but I was frightened when Sam told me who had sent it.",context,fear,frame-059,synthetic_template
+The sound seemed funny until Alex said it was coming from inside the wall. I was suddenly terrified.,transition,fear,frame-047,synthetic_template
+"Even when we disagree while washing the car, I feel deeply attached to Robin.",activity,love,frame-063,synthetic_template
+I used to look forward to playing chess; now I feel miserable doing it alone.,activity,sadness,frame-001,synthetic_template
+"Despite the storm warning, Alex arrived exactly on time. I couldn't believe it.",contrast,surprise,frame-030,synthetic_template
+I wish I liked hearing my old nickname from Morgan. Since the funeral all it brings is grief.,context,sadness,frame-067,synthetic_template
+"Despite promising to wait out the storm, Morgan left us outside. I was enraged.",contrast,anger,frame-028,synthetic_template
+I was hopeful before Morgan called. Afterward I sat down and cried.,transition,sadness,frame-019,synthetic_template
+"Although Sam said the photographs looked ordinary, I was delighted with them.",contrast,joy,frame-008,synthetic_template
+"At first I took it as a joke. When Morgan repeated it in public, I was furious.",transition,anger,frame-022,synthetic_template
+I cant believe Alex was behind the whole thing. That revelation floored me.,negation,surprise,frame-042,synthetic_template
+"Even when we disagree while planting tomatoes, I feel deeply attached to Jamie.",activity,love,frame-063,synthetic_template
+I never expected Alex to remember the exact date. I was genuinely astonished.,negation,surprise,frame-018,synthetic_template
+"Even though Alex saved my old chair, seeing it empty made me want to cry.",contrast,sadness,frame-049,synthetic_template
+"When Jamie left me alone while we were planting tomatoes, I felt a wave of panic.",activity,fear,frame-035,synthetic_template
+"I dreaded the meeting with Taylor; once we agreed, I walked home grinning.",transition,joy,frame-044,synthetic_template
+"Although Jamie said the photographs looked ordinary, I was delighted with them.",contrast,joy,frame-008,synthetic_template
+The sound seemed funny until Sam said it was coming from inside the wall. I was suddenly terrified.,transition,fear,frame-047,synthetic_template
+I had no use for the gift until Drew showed me how it worked. Now I'm delighted with it.,context,joy,frame-056,synthetic_template
+I used to look forward to sorting books; now I feel miserable doing it alone.,activity,sadness,frame-001,synthetic_template
+We were washing the car when Robin pulled a letter from a pocket with my name on it. That stunned me.,activity,surprise,frame-036,synthetic_template
+I can't see Alex anywhere and I'm terrified to make the crossing alone.,negation,fear,frame-017,synthetic_template
+"I thought the nickname was silly, but hearing it from Robin always makes me grin.",context,joy,frame-068,synthetic_template
+"Despite the storm warning, Casey arrived exactly on time. I couldn't believe it.",contrast,surprise,frame-030,synthetic_template
+I had no use for the gift until Jamie showed me how it worked. Now I'm delighted with it.,context,joy,frame-056,synthetic_template
+"Despite the good weather, I was down all day after Robin left.",contrast,sadness,frame-025,synthetic_template
+"Despite the good weather, I was down all day after Taylor left.",contrast,sadness,frame-025,synthetic_template
+"When Taylor used my private nickname in front of strangers, I was scared they knew where to find me.",context,fear,frame-071,synthetic_template
+I dont love the place itself; it's Sam I adore.,negation,love,frame-039,synthetic_template
+"Despite promising to wait out the storm, Alex left us outside. I was enraged.",contrast,anger,frame-028,synthetic_template
+Every time Morgan uses that private nickname I feel tender and close to them.,context,love,frame-069,synthetic_template
+"Even though the chair wasn't worth much, I felt loved when Taylor repaired it for me.",contrast,love,frame-051,synthetic_template
+I was halfway through building shelves when Morgan started speaking my childhood dialect. I stared in amazement.,activity,surprise,frame-066,synthetic_template
+I dont know where Sam went and I'm scared something happened to them.,negation,fear,frame-041,synthetic_template
+"Although everyone praised the photographs, I was livid that Morgan published them without asking.",contrast,anger,frame-010,synthetic_template
+"Although Alex said the photographs looked ordinary, I was delighted with them.",contrast,joy,frame-008,synthetic_template
+I had no use for the gift until Alex showed me how it worked. Now I'm delighted with it.,context,joy,frame-056,synthetic_template
+I don't hate painting the fence. I am furious that Alex keeps ordering me to do it.,activity,anger,frame-004,synthetic_template
+"Even though Jamie saved my old chair, seeing it empty made me want to cry.",contrast,sadness,frame-049,synthetic_template
+I wish I liked hearing my old nickname from Sam. Since the funeral all it brings is grief.,context,sadness,frame-067,synthetic_template
+"I thought I needed a big occasion to celebrate, but moving furniture with Drew left me beaming.",activity,joy,frame-032,synthetic_template
+I feel a rush of affection watching Drew concentrate while we're moving furniture.,activity,love,frame-033,synthetic_template
+"Although the photographs were out of focus, I treasured the way Morgan held my hand in them.",contrast,love,frame-009,synthetic_template
+"Even when we disagree while building shelves, I feel deeply attached to Morgan.",activity,love,frame-063,synthetic_template
+"I expected the usual announcement. However, when Sam read my name I nearly fell off my chair.",transition,surprise,frame-024,synthetic_template
+"Despite the weather turning on us, I felt cheerful the whole way home with Drew.",contrast,joy,frame-026,synthetic_template
+Im not sorry we stayed. That last hour with Jamie was pure happiness.,negation,joy,frame-038,synthetic_template
+I asked Robin not to use that nickname at work. I was boiling when they did it again.,context,anger,frame-070,synthetic_template
+"Despite promising to wait out the storm, Robin left us outside. I was enraged.",contrast,anger,frame-028,synthetic_template
+Im not sorry we stayed. That last hour with Robin was pure happiness.,negation,joy,frame-038,synthetic_template
+The envelope looked empty until Morgan shook it and a diamond fell out. I stared in disbelief.,transition,surprise,frame-048,synthetic_template
+I can't see Morgan anywhere and I'm terrified to make the crossing alone.,negation,fear,frame-017,synthetic_template
+"When Robin left me alone while we were washing the car, I felt a wave of panic.",activity,fear,frame-035,synthetic_template
+We were making soup when Casey pulled a letter from a pocket with my name on it. That stunned me.,activity,surprise,frame-036,synthetic_template
+The envelope looked empty until Taylor shook it and a diamond fell out. I stared in disbelief.,transition,surprise,frame-048,synthetic_template
+It wasnt the delay that enraged me. It was Morgan lying about it.,negation,anger,frame-016,synthetic_template
+I wish I liked hearing my old nickname from Jamie. Since the funeral all it brings is grief.,context,sadness,frame-067,synthetic_template
+I can't see Casey anywhere and I'm terrified to make the crossing alone.,negation,fear,frame-017,synthetic_template
+I was enjoying planting tomatoes until Jamie pointed to the smoke. Then I was scared for both of us.,activity,fear,frame-065,synthetic_template
+"Despite the storm warning, Jamie arrived exactly on time. I couldn't believe it.",contrast,surprise,frame-030,synthetic_template
+I cant believe Sam was behind the whole thing. That revelation floored me.,negation,surprise,frame-042,synthetic_template
+"The gift looked harmless, but I was frightened when Drew told me who had sent it.",context,fear,frame-059,synthetic_template
+"The gift itself was tiny, but I felt cherished when I saw how carefully Drew had chosen it.",context,love,frame-057,synthetic_template
+"Despite the weather turning on us, I felt cheerful the whole way home with Jamie.",contrast,joy,frame-026,synthetic_template
+"I thought I needed a big occasion to celebrate, but making soup with Casey left me beaming.",activity,joy,frame-032,synthetic_template
+I cant believe Casey was behind the whole thing. That revelation floored me.,negation,surprise,frame-042,synthetic_template
+"I finished making soup with Casey, then went home feeling empty and cried for hours.",activity,sadness,frame-061,synthetic_template
+"I almost skipped washing the car, but I'm so glad Robin talked me into it.",activity,joy,frame-062,synthetic_template
+"I thought the nickname was silly, but hearing it from Taylor always makes me grin.",context,joy,frame-068,synthetic_template
+"The gift itself was tiny, but I felt cherished when I saw how carefully Alex had chosen it.",context,love,frame-057,synthetic_template
+Im not relieved that Jamie is gone. I miss them so much that I keep crying.,negation,sadness,frame-037,synthetic_template
+"I finished planting tomatoes with Jamie, then went home feeling empty and cried for hours.",activity,sadness,frame-061,synthetic_template
+"The gift looked harmless, but I was frightened when Robin told me who had sent it.",context,fear,frame-059,synthetic_template
+"I didn't win anything, and I still haven't stopped smiling about the evening with Drew.",negation,joy,frame-014,synthetic_template
+"Even though Sam says playing chess is safe, I'm scared I'll hurt myself.",activity,fear,frame-005,synthetic_template
+I never expected Sam to remember the exact date. I was genuinely astonished.,negation,surprise,frame-018,synthetic_template
+"Despite the weather turning on us, I felt cheerful the whole way home with Taylor.",contrast,joy,frame-026,synthetic_template
+"I began the call annoyed, but by the time Sam finished I felt deeply loved.",transition,love,frame-021,synthetic_template
+"Even though the chair looked fine afterward, I was still furious that Drew had taken it without asking.",contrast,anger,frame-052,synthetic_template
+I don't care how long we spend painting the fence; I treasure every moment with Alex.,activity,love,frame-003,synthetic_template
+"Even though Drew said the chair was sturdy, I was scared it would collapse under me.",contrast,fear,frame-053,synthetic_template
+I dont need a present from Taylor; just being held by them makes me feel cherished.,negation,love,frame-015,synthetic_template
+I don't hate moving furniture. I am furious that Drew keeps ordering me to do it.,activity,anger,frame-004,synthetic_template
+"Even though Taylor had to fix the chair twice, I was thrilled to sit in it again.",contrast,joy,frame-050,synthetic_template
+"Even though Sam had to fix the chair twice, I was thrilled to sit in it again.",contrast,joy,frame-050,synthetic_template
+"Even though the chair looked normal, Casey pressed a switch and it folded into the wall. I was amazed.",contrast,surprise,frame-054,synthetic_template
+I was enjoying making soup until Casey pointed to the smoke. Then I was scared for both of us.,activity,fear,frame-065,synthetic_template
+"I dreaded the meeting with Morgan; once we agreed, I walked home grinning.",transition,joy,frame-044,synthetic_template
+I dont need a present from Alex; just being held by them makes me feel cherished.,negation,love,frame-015,synthetic_template
+We were sorting books when Taylor pulled a letter from a pocket with my name on it. That stunned me.,activity,surprise,frame-036,synthetic_template
+"I thought the nickname was silly, but hearing it from Drew always makes me grin.",context,joy,frame-068,synthetic_template
+I dont know where Casey went and I'm scared something happened to them.,negation,fear,frame-041,synthetic_template
+"I thought the gift was a book. However, Sam opened it and there was a working radio inside. I was astonished.",context,surprise,frame-060,synthetic_template
+"While we were planting tomatoes, Jamie took out their bad mood on me. I was absolutely furious.",activity,anger,frame-064,synthetic_template
+I never expected Jamie to remember the exact date. I was genuinely astonished.,negation,surprise,frame-018,synthetic_template
+"Despite the good weather, I was down all day after Jamie left.",contrast,sadness,frame-025,synthetic_template
+"Despite the storm warning, Drew arrived exactly on time. I couldn't believe it.",contrast,surprise,frame-030,synthetic_template
+"I began the call annoyed, but by the time Casey finished I felt deeply loved.",transition,love,frame-021,synthetic_template
+"We'd never met before, so I was stunned when Drew knew my childhood nickname.",context,surprise,frame-072,synthetic_template
+"At first I took it as a joke. When Casey repeated it in public, I was furious.",transition,anger,frame-022,synthetic_template
+"Although everyone praised the photographs, I was livid that Sam published them without asking.",contrast,anger,frame-010,synthetic_template
+"When Sam left me alone while we were playing chess, I felt a wave of panic.",activity,fear,frame-035,synthetic_template
+"Despite the awful weather, Morgan walked all the way over to hug me and I felt adored.",contrast,love,frame-027,synthetic_template
+"I was pleased when Robin offered to help. However, I was incensed when they demanded all the credit.",transition,anger,frame-046,synthetic_template
+The envelope looked empty until Robin shook it and a diamond fell out. I stared in disbelief.,transition,surprise,frame-048,synthetic_template
+"I began the call annoyed, but by the time Morgan finished I felt deeply loved.",transition,love,frame-021,synthetic_template
+The sound seemed funny until Taylor said it was coming from inside the wall. I was suddenly terrified.,transition,fear,frame-047,synthetic_template
+"The gift looked harmless, but I was frightened when Alex told me who had sent it.",context,fear,frame-059,synthetic_template
+Every time Taylor uses that private nickname I feel tender and close to them.,context,love,frame-069,synthetic_template
+"I thought the nickname was silly, but hearing it from Casey always makes me grin.",context,joy,frame-068,synthetic_template
+I didn't feel better after talking to Casey. I felt even lonelier.,negation,sadness,frame-013,synthetic_template
+"When Sam used my private nickname in front of strangers, I was scared they knew where to find me.",context,fear,frame-071,synthetic_template
+"Although Sam called the photographs harmless, I was terrified they would reveal where I lived.",contrast,fear,frame-011,synthetic_template
+Im not sorry we stayed. That last hour with Alex was pure happiness.,negation,joy,frame-038,synthetic_template
+"Despite the storm warning, Sam arrived exactly on time. I couldn't believe it.",contrast,surprise,frame-030,synthetic_template
+I was astounded when Morgan showed up dressed for a wedding while we were building shelves.,activity,surprise,frame-006,synthetic_template
+"Although the photographs were out of focus, I treasured the way Casey held my hand in them.",contrast,love,frame-009,synthetic_template
+"Despite the good weather, I was down all day after Drew left.",contrast,sadness,frame-025,synthetic_template
+The sound seemed funny until Jamie said it was coming from inside the wall. I was suddenly terrified.,transition,fear,frame-047,synthetic_template
+Im not sorry we stayed. That last hour with Drew was pure happiness.,negation,joy,frame-038,synthetic_template
+"Although Alex called the photographs harmless, I was terrified they would reveal where I lived.",contrast,fear,frame-011,synthetic_template
+"Even though Robin saved my old chair, seeing it empty made me want to cry.",contrast,sadness,frame-049,synthetic_template
+It wasnt the delay that enraged me. It was Casey lying about it.,negation,anger,frame-016,synthetic_template
+"The gift looked harmless, but I was frightened when Morgan told me who had sent it.",context,fear,frame-059,synthetic_template
+I was astounded when Drew showed up dressed for a wedding while we were moving furniture.,activity,surprise,frame-006,synthetic_template
+I was having fun building shelves until Morgan started belittling me. I was seething.,activity,anger,frame-034,synthetic_template
+"I thought Alex had forgotten me, but then I heard their message and felt a surge of affection.",transition,love,frame-045,synthetic_template
+"I was pleased when Casey offered to help. However, I was incensed when they demanded all the credit.",transition,anger,frame-046,synthetic_template
+I didn't feel better after talking to Robin. I felt even lonelier.,negation,sadness,frame-013,synthetic_template
+"Even though Taylor saved my old chair, seeing it empty made me want to cry.",contrast,sadness,frame-049,synthetic_template
+"Although the photographs looked ordinary at first, I gasped when I spotted Morgan in the background.",contrast,surprise,frame-012,synthetic_template
+"We'd never met before, so I was stunned when Sam knew my childhood nickname.",context,surprise,frame-072,synthetic_template
+"I dreaded the meeting with Alex; once we agreed, I walked home grinning.",transition,joy,frame-044,synthetic_template
+"Despite promising to wait out the storm, Drew left us outside. I was enraged.",contrast,anger,frame-028,synthetic_template
+"I was worried before Casey called, but afterward I practically danced across the room.",transition,joy,frame-020,synthetic_template
+I asked Jamie not to use that nickname at work. I was boiling when they did it again.,context,anger,frame-070,synthetic_template
+"I dreaded the meeting with Drew; once we agreed, I walked home grinning.",transition,joy,frame-044,synthetic_template
+"When Morgan used my private nickname in front of strangers, I was scared they knew where to find me.",context,fear,frame-071,synthetic_template
+"I began the call annoyed, but by the time Robin finished I felt deeply loved.",transition,love,frame-021,synthetic_template
+I used to look forward to building shelves; now I feel miserable doing it alone.,activity,sadness,frame-001,synthetic_template
+We were moving furniture when Drew pulled a letter from a pocket with my name on it. That stunned me.,activity,surprise,frame-036,synthetic_template
+"I like gifts as much as anyone, but I was furious when Robin tried to buy my silence.",context,anger,frame-058,synthetic_template
+"Despite Sam insisting the storm would pass, I was shaking with fear.",contrast,fear,frame-029,synthetic_template
+"Even though the chair looked normal, Taylor pressed a switch and it folded into the wall. I was amazed.",contrast,surprise,frame-054,synthetic_template
+"Despite the weather turning on us, I felt cheerful the whole way home with Robin.",contrast,joy,frame-026,synthetic_template
+I don't hate washing the car. I am furious that Robin keeps ordering me to do it.,activity,anger,frame-004,synthetic_template
+I was enjoying sorting books until Taylor pointed to the smoke. Then I was scared for both of us.,activity,fear,frame-065,synthetic_template
+"Despite the storm warning, Morgan arrived exactly on time. I couldn't believe it.",contrast,surprise,frame-030,synthetic_template
+"Despite promising to wait out the storm, Casey left us outside. I was enraged.",contrast,anger,frame-028,synthetic_template
+"Although the photographs looked ordinary at first, I gasped when I spotted Casey in the background.",contrast,surprise,frame-012,synthetic_template
+I don't hate building shelves. I am furious that Morgan keeps ordering me to do it.,activity,anger,frame-004,synthetic_template
+"Even though Alex says painting the fence is safe, I'm scared I'll hurt myself.",activity,fear,frame-005,synthetic_template
+"I said I liked the gift from Alex, but it brought back a loss and I went home in tears.",context,sadness,frame-055,synthetic_template
+"Although the photographs looked ordinary at first, I gasped when I spotted Sam in the background.",contrast,surprise,frame-012,synthetic_template
+I asked Morgan not to use that nickname at work. I was boiling when they did it again.,context,anger,frame-070,synthetic_template
+"I didn't win anything, and I still haven't stopped smiling about the evening with Alex.",negation,joy,frame-014,synthetic_template
+I never expected Morgan to remember the exact date. I was genuinely astonished.,negation,surprise,frame-018,synthetic_template
+"Despite Drew insisting the storm would pass, I was shaking with fear.",contrast,fear,frame-029,synthetic_template
+"I thought I needed a big occasion to celebrate, but planting tomatoes with Jamie left me beaming.",activity,joy,frame-032,synthetic_template
+We were playing chess when Sam pulled a letter from a pocket with my name on it. That stunned me.,activity,surprise,frame-036,synthetic_template
+I don't hate playing chess. I am furious that Sam keeps ordering me to do it.,activity,anger,frame-004,synthetic_template
+I dont need a present from Jamie; just being held by them makes me feel cherished.,negation,love,frame-015,synthetic_template

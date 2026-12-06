@@ -2,6 +2,11 @@
 
 ## Unreleased, since `43d7e75`
 
+- Reproduced the two T14 confidence diagnostics and recorded the exact token IDs, vocabulary coverage and official training class distributions.
+- Added a grouped 159-row robustness challenge, 576 targeted augmentation rows, a frozen input manifest and an exact and normalized overlap audit.
+- Added four CPU continuation experiments from the frozen T14 checkpoint to test augmentation and label smoothing, plus validation calibration and locked challenge evaluation after candidate selection.
+- Added a restartable Windows runner, a robustness analysis notebook, and PNG and vector PDF figure generation. Full experiment results are generated locally.
+- Extended Streamlit with optional adjusted-model comparison, validation-scaled confidence and detailed single-label text and clause predictions.
 - Froze the held-out protocol and evaluated the five primary models and three T14 seeds on the official 2,000-example test split.
 - Added the final evaluation notebook, reusable evaluator, machine-readable results, and PNG and vector PDF figures.
 - Finalized the 12-run reproducibility analysis and exported seed comparison figures.

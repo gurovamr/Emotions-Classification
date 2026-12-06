@@ -1,0 +1,53 @@
+# split|category|label|sentence|label|sentence
+development|negation|joy|I am happy with the result.|sadness|I am not happy with the result and feel disappointed.
+development|activity|joy|I love jogging because it makes me feel happy.|sadness|I feel miserable whenever I have to go jogging.
+development|negation|fear|I'm not sure the ice will hold me.|joy|I'm not worried about the ice now and I'm glad I can skate.
+development|contrast|love|Her teasing always leaves me feeling close to her.|anger|Her teasing in front of my friends made me furious.
+development|transition|fear|I was afraid of the exam.|joy|I was afraid of the exam but felt relieved when I passed.
+development|contrast|surprise|The early delivery caught me completely off guard.|anger|The early delivery woke me up and I was furious.
+development|negation|anger|I can't forgive him for breaking his promise again.|love|I can't stay mad at him when he holds me like that.
+development|activity|sadness|Doing the crossword alone makes me miss my father terribly.|joy|Doing the crossword with my father makes my whole day.
+development|contrast|fear|The lights went out and I thought someone was in the house.|surprise|The lights went out and suddenly everyone shouted my name.
+development|transition|anger|I was livid that she ignored my request for help.|love|I was livid at first but then she came back and held my hand and I felt so loved.
+development|negation|sadness|I don't feel proud of the work anymore, just deeply disappointed.|joy|I don't feel ashamed of the work anymore and I am proud of it.
+development|contrast|surprise|The guest knew my name, which I never expected.|love|The guest remembered my name and spoke to me with such warmth that I felt loved.
+evaluation|negation|joy|I'm delighted that we get to keep the garden.|sadness|I'm not delighted to lose the garden. I will miss it terribly.
+evaluation|negation|anger|I don't care how popular he is. I'm furious he took credit for my work.|joy|I don't care how popular he is. I'm delighted he got the job on his own merits.
+evaluation|negation|fear|I don't think the railing is safe and I'm scared to lean on it.|surprise|I didn't think the railing would slide away at a touch. It startled me.
+evaluation|negation|love|I don't mind the long ride because I get to sit next to the person I adore.|sadness|I don't mind the long ride itself, but I miss having her next to me.
+evaluation|negation|anger|I won't laugh at another cruel joke about my sister. I'm furious.|surprise|I won't forget how stunned I was when my sister told the joke herself.
+evaluation|negation|fear|I am not convinced the alarm is broken. I'm scared there's smoke downstairs.|joy|I am not afraid of the alarm now that we've fixed it. What a relief!
+evaluation|contrast|love|When my aunt called me stubborn, I heard the affection in her voice.|anger|When my boss called me stubborn in front of the team, I felt insulted and angry.
+evaluation|contrast|surprise|The key was inside the loaf. I stared at it in disbelief.|fear|The key was inside the loaf. I was terrified someone had been in my kitchen.
+evaluation|contrast|joy|I grinned at the empty seat because I finally had the bus to myself.|sadness|I cried at the empty seat because my brother used to sit there.
+evaluation|contrast|anger|The applause for his lie made my blood boil.|joy|The applause for his apology made me smile from ear to ear.
+evaluation|contrast|fear|That scratching at the window kept me awake and terrified.|love|That scratching at the window was my old cat asking to come inside. I adore her.
+evaluation|contrast|surprise|My quiet neighbor stepped up to sing and left me speechless.|sadness|My quiet neighbor sang the song they played at our friend's funeral and I wept.
+evaluation|activity|joy|I feel cheerful when I fold clothes with the radio on.|anger|I am sick of folding everyone's clothes while they sit around.
+evaluation|activity|sadness|I stopped baking on Sundays because it reminds me how much I miss Dad.|love|I bake on Sundays because it's how I show Dad how much he means to me.
+evaluation|activity|fear|I dread every ferry ride because I am afraid of deep water.|joy|I look forward to every ferry ride because being out on the water makes me happy.
+evaluation|activity|anger|I was livid when our coach mocked us during warmups.|surprise|I was stunned when our coach joined us during warmups in a clown suit.
+evaluation|activity|love|I love packing lunches for him and imagining him opening my note.|sadness|Packing lunches makes me miserable since he moved out.
+evaluation|activity|surprise|I was astonished to find a pearl while washing dishes.|anger|I was enraged to find another cracked plate while washing dishes.
+evaluation|transition|fear|The door jammed and I panicked that I would be trapped.|joy|The door jammed and I panicked, but when it opened I laughed with relief.
+evaluation|transition|joy|I was thrilled when I saw her name on the list.|sadness|I was thrilled when I saw her name on the list, but then I realized she could never come and cried.
+evaluation|transition|anger|I stayed furious about the missing letter all evening.|love|I was furious about the letter until he read it aloud from memory and I was overcome with affection.
+evaluation|transition|sadness|I left the station in tears, sure I would never see him again.|surprise|I left the station in tears, then to my astonishment he was already waiting in the car.
+evaluation|transition|surprise|When the lift opened onto a rooftop I stood there stunned.|fear|When the lift opened onto a rooftop I was startled, then terrified I might fall.
+evaluation|transition|love|I kept holding her coat because I felt so close to her.|anger|I felt close to her at first, but then I read what she wrote about me and I was furious.
+# split|category|descriptive emotions|sentence|annotation note
+development|ambiguous||i dont like jogging|Observed diagnostic. Dislike alone does not establish a target.
+development|mixed|sadness;relief;gratitude|After the critic of my mother i was relieved to hear that she supports me anyway|Observed diagnostic. Relief is explicit and the emotional effect of criticism is underspecified.
+development|mixed|sadness;gratitude|I was hurt by her criticism but grateful for her support.|Both feelings are explicit.
+development|neutral||I jog around the park on Thursdays.|Routine statement.
+development|ambiguous||Well, that's one way to do it.|Tone depends on delivery.
+evaluation|mixed|joy;sadness|I'm thrilled to graduate and heartbroken that my friends are leaving.|Concurrent feelings with distinct causes.
+evaluation|mixed|fear;joy|I am scared of the waves and excited to try the board.|Simultaneous apprehension and excitement.
+evaluation|mixed|love;anger|I adore my brother and I'm furious he lied to me.|Both feelings are directed at the same person.
+evaluation|mixed|surprise;sadness|I am stunned by the result and crushed by what it means.|Surprise and sadness are explicit.
+evaluation|neutral||The bus timetable lists three routes.|Factual statement.
+evaluation|neutral||I put the notebook beside the lamp before lunch.|Ordinary action.
+evaluation|neutral||The front desk opens at eight.|Factual statement.
+evaluation|ambiguous||I didn't expect to feel like this today.|Feeling unspecified.
+evaluation|ambiguous||What a day.|Polarity depends on context.
+evaluation|ambiguous||Right, of course she did.|Tone and emotional meaning depend on delivery.

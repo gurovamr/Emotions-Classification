@@ -73,13 +73,9 @@ python -m notebook
 
 The first dataset load needs Hugging Face access or a populated cache. Model checkpoints are not included in the repository snapshot; place them at the paths in the frozen protocol or reproduce training. With checkpoints available, launch the interface using `python -m streamlit run app_presentation.py`.
 
-See the [changelog](changelog.md) for development history.
-
 ## Limitations
 
 Five distinct normalized texts overlap between training and validation; eleven overlap between training and test. Official splits are retained for comparability, but overlap may inflate scores. Class imbalance, short English texts and single-label annotations limit interpretation; neutral and mixed emotions are outside the label space. Robustness results use synthetic examples and a single continuation seed. Softmax confidence is not necessarily calibrated.
-
-The baseline approach was inspired by [Emotion-Detection](https://github.com/roshiiiz/Emotion-Detection).
 
 ## References
 

@@ -71,9 +71,9 @@ python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 python -m notebook
 ```
 
-The first dataset load needs Hugging Face access or a populated cache. Model checkpoints are not included in the repository snapshot; place them at the paths in the frozen protocol or reproduce training. With checkpoints available, launch the interface using `python -m streamlit run app.py`.
+The first dataset load needs Hugging Face access or a populated cache. Model checkpoints are not included in the repository snapshot; place them at the paths in the frozen protocol or reproduce training. With checkpoints available, launch the interface using `python -m streamlit run app_presentation.py`.
 
-See the [detailed reproduction guide](REPRODUCTION.md) for local and ZHAW cluster instructions, checkpoint paths, smoke tests and figure regeneration. See the [changelog](changelog.md) for development history.
+See the [changelog](changelog.md) for development history.
 
 ## Limitations
 

@@ -18,6 +18,7 @@ METRICS = ("accuracy", "macro_f1", "weighted_f1")
 
 
 def evaluate():
+    """Evaluate the final models on the held-out test set."""
     torch.set_num_threads(min(4, torch.get_num_threads()))
     for checkpoint in CHECKPOINTS.values():
         if not checkpoint.is_file():

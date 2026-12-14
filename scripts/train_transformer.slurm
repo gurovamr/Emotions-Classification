@@ -11,7 +11,7 @@
 
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from the repository root}"
-if [[ ! -f train_transformer.py || ! -f .venv/bin/activate ]]; then
+if [[ ! -f scripts/train_transformer.py || ! -f .venv/bin/activate ]]; then
     echo "Submit from the repository root with an existing .venv." >&2
     exit 1
 fi
@@ -23,7 +23,7 @@ export HF_DATASETS_OFFLINE=1
 export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
 export MKL_NUM_THREADS="$OMP_NUM_THREADS"
 
-if ! python -m pip check || ! python train_transformer.py --help >/dev/null; then
+if ! python -m pip check || ! python scripts/train_transformer.py --help >/dev/null; then
     echo "Check the Python dependencies in .venv." >&2
     exit 1
 fi
@@ -32,4 +32,4 @@ if [[ ! -d "$HF_HOME" ]] || ! python -c 'from src.emotion_data import load_emoti
     exit 1
 fi
 
-python -u train_transformer.py --device cpu --output-dir results/transformer
+python -u scripts/train_transformer.py --device cpu --output-dir results/transformer

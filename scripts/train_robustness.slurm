@@ -28,7 +28,7 @@ echo "Starting $experiment"
 echo "Node: $(hostname)"
 echo "CPU threads: $SLURM_CPUS_PER_TASK"
 
-exec .venv/bin/python -u train_robustness.py \
+exec .venv/bin/python -u scripts/train_robustness.py \
     --configuration "$experiment" \
     --device cpu \
     --seed 42 \

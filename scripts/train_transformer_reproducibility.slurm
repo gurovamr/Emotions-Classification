@@ -21,7 +21,7 @@ experiments=(T00 T05 T13 T14)
 experiment=${experiments[task / 2]}
 seed=$((43 + task % 2))
 echo "$experiment seed $seed starts in array ${SLURM_ARRAY_JOB_ID} at index $task"
-if [[ ! -f train_transformer.py || ! -x .venv/bin/python ]]; then
+if [[ ! -f scripts/train_transformer.py || ! -x .venv/bin/python ]]; then
     echo "Submit from the repository root with the existing .venv." >&2
     exit 1
 fi
@@ -36,4 +36,4 @@ if [[ ! -d "$HF_HOME" ]]; then
     echo "Missing the pinned dataset cache at $HF_HOME." >&2
     exit 1
 fi
-exec .venv/bin/python -u train_transformer.py --device cpu --experiment "$experiment" --reproducibility --seed "$seed"
+exec .venv/bin/python -u scripts/train_transformer.py --device cpu --experiment "$experiment" --reproducibility --seed "$seed"

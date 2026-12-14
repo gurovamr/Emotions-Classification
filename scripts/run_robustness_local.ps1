@@ -49,9 +49,9 @@ try {
 
     $common = @('--cpu-threads', "$CpuThreads", '--output-dir', $output)
     $trainingArgs = if ($Smoke) { $common + '--smoke' } else { $common }
-    Invoke-RobustnessStep 'preflight' (@('train_robustness.py', '--preflight') + $trainingArgs)
+    Invoke-RobustnessStep 'preflight' (@('scripts/train_robustness.py', '--preflight') + $trainingArgs)
     foreach ($arm in 'T18A', 'T18B', 'T18C', 'T18D') {
-        Invoke-RobustnessStep $arm (@('train_robustness.py', '--configuration', $arm) + $trainingArgs)
+        Invoke-RobustnessStep $arm (@('scripts/train_robustness.py', '--configuration', $arm) + $trainingArgs)
     }
     if (-not $Smoke) {
         Invoke-RobustnessStep 'evaluation' (@('-m', 'scripts.evaluate_robustness') + $common)

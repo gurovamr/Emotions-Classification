@@ -16,12 +16,13 @@ from src.robustness_data import (
     CONFIG, OUTPUT, load_frozen, official_hashes, official_splits, read_json, sha256, write_json,
 )
 from src.robustness_metrics import batch_logits, calibration, challenge_report, fit_temperature
-from train_robustness import loader, source_model
+from scripts.train_robustness import loader, source_model
 
 COLORS = ("#3d5875", "#277c72", "#c77634", "#785ca3", "#9e495d")
 
 
 def select(reports, tolerance):
+    """Select the best candidate model based on validation and development performance."""
     baseline = reports["T14"]
     floor = baseline["validation"]["raw"]["macro_f1"] - tolerance
     baseline_dev = baseline["development"]["scored"]["macro_f1"]
@@ -38,6 +39,7 @@ def select(reports, tolerance):
 
 
 def compare_rows(original, candidate):
+    """Compare the predictions of the original and candidate models row by row."""
     changes = {"improvements": [], "regressions": [], "qualitative": []}
     for first, second in zip(original["predictions"], candidate["predictions"], strict=True):
         target = first["target_emotion"]
@@ -60,6 +62,7 @@ def compare_rows(original, candidate):
 
 
 def figures(summary, output):
+    """Create figures of the robustness evaluation."""
     output.mkdir(exist_ok=True)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "pdf.fonttype": 42,
                          "axes.spines.top": False, "axes.spines.right": False})

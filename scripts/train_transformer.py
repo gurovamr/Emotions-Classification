@@ -19,7 +19,7 @@ from src.inference import load_classifier
 from src.models import TransformerClassifier
 from src.text_input import MAX_LENGTH, TextEncoder, collate_texts
 from src.training import evaluate, fit, seed_everything
-from train_bigru import save_plots
+from scripts.train_bigru import save_plots
 
 EXPERIMENTS = Path(__file__).resolve().parent / "configs" / "transformer_experiments.json"
 REPRODUCIBILITY_EXPERIMENTS = ("T00", "T05", "T13", "T14")

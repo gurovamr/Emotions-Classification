@@ -1,6 +1,6 @@
 # Emotions-Classification
 
-Advanced Deep Learning semester project comparing TF-IDF logistic regression, BiGRU and a Transformer encoder trained from scratch for six-class emotion classification. The study evaluates sequence modeling, Transformer optimization, seed variation and held-out performance.
+Advanced Deep Learning semester project comparing TF-IDF logistic regression, BiGRU and a Transformer encoder trained from scratch for six-class emotion classification. The project evaluates sequence modeling, Transformer optimization, seed variation and held-out performance.
 
 ## Dataset and method
 
@@ -57,7 +57,7 @@ Four continuation experiments from T14 seed 42 test synthetic augmentation (576 
 | [07](notebooks/07_final_evaluation.ipynb) | Held-out evaluation |
 | [08](notebooks/08_robustness_analysis.ipynb) | Robustness and calibration |
 
-`src/`: preprocessing, models, training, evaluation and inference. `configs/` and `scripts/`: experiment settings and execution. `results/`: saved metrics and figures. `app.py`: Streamlit interface.
+`src/`: preprocessing, models, training, evaluation and inference. `configs/` and `scripts/`: experiment settings and execution. `results/`: saved metrics and figures. `app_presentation.py`: Streamlit interface.
 
 ## Run locally
 

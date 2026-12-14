@@ -29,6 +29,7 @@ def save(fig, filename):
 
 
 def grouped_metrics(models, title, filename, colors):
+    """Create grouped bar plots for model validation metrics."""
     fig, ax = plt.subplots(figsize=(9, 4.7))
     x = np.arange(len(METRICS))
     width = .76 / len(models)
@@ -44,6 +45,7 @@ def grouped_metrics(models, title, filename, colors):
 
 
 def sensitivity(runs, ids, key, xlabel, title, filename, log=False):
+    """Plot the sensitivity of the macro F1 score to a hyperparameter."""
     points = sorted((runs[id_] for id_ in ids if id_ in runs), key=lambda row: row[key])
     fig, ax = plt.subplots(figsize=(7, 4))
     ax.plot([row[key] for row in points], [row["macro_f1"] for row in points], "o-", color=BLUE)
@@ -59,6 +61,7 @@ def sensitivity(runs, ids, key, xlabel, title, filename, log=False):
 
 
 def annotate_points(ax, points):
+    """Annotate points on a scatter plot to avoid overlapping labels."""
     placed = []
     for x, y, label in sorted(points, key=lambda point: (point[1], point[0])):
         position = ax.transData.transform((x, y))
@@ -71,6 +74,7 @@ def annotate_points(ax, points):
 
 
 def cost_plot(runs, key, scale, xlabel, title, filename):
+    """Plot the cost function against the validation macro F1 score."""
     fig, ax = plt.subplots(figsize=(9, 5))
     points = []
     for row in runs.values():
@@ -86,6 +90,7 @@ def cost_plot(runs, key, scale, xlabel, title, filename):
 
 
 def architecture_diagrams():
+    """Generate diagrams illustrating the model architectures."""
     fig, ax = plt.subplots(figsize=(12, 6))
     ax.set(xlim=(0, 3), ylim=(0, 6))
     ax.axis("off")

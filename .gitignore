@@ -16,7 +16,7 @@ models/
 *.safetensors
 *.pt
 *.pth
-results/bigru*/
+results/bigru_smoke*/
 results/transformer_smoke*/
 results/transformer/*.tmp
 results/transformer_optimization/*/*.tmp
@@ -34,5 +34,15 @@ logs/transformer_optimization/
 .DS_Store
 
 logs/reproducibility/
-results/reproducibility/
-/results/robustness/
+
+# Local submission and review artifacts
+/repo_cleanup.zip
+/repo_review.zip
+/notebook_review.txt
+/check.txt
+/presentation_material.zip
+
+# Local robustness test runs
+/results/robustness/aggregation-fixture/
+/results/robustness/smoke/
+/results/robustness/verified-smoke/
